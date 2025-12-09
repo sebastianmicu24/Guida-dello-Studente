@@ -1,0 +1,714 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>FAQs - Domande frequenti</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="2b806772-f7fb-8193-8e20-dc2b697d0850" class="page sans"><header><img class="page-cover-image" src="rr_page-0001%2012.jpg" style="object-position:center 50%"/><div class="page-header-icon page-header-icon-with-cover"><span class="icon">❓</span></div><h1 class="page-title" dir="auto">FAQs - Domande frequenti</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="ltr"><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="2b806772-f7fb-8175-a18f-db55bb34bc61"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8195-bc40-fb0decf8f748" class="">Queste sono le domande più frequenti che abbiamo ricevuto nel corso degli anni. Se hai una domanda/dubbio, ma la risposta non è in questa guida, puoi contattare i rappresentanti (di cui trovi qui l’indirizzo email) o il borsista responsabile della guida, provvederemo a risponderti e poi ad aggiornare la guida! </p></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81f2-ab86-ef3fd92b34fe" class="toggle"><li><details open=""><summary>Contatti rappresentanti degli studenti </summary><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-818d-8390-d81dea56d1b8" class="numbered-list" start="1"><li>3 ANNO<div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8133-9747-f56fbbf75f14" class="numbered-list" start="1"><li><a href="mailto:maresca.2059561@studenti.uniroma1.it">maresca.2059561@studenti.uniroma1.it</a></li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-81c6-9e16-e4e382ec3634" class="numbered-list" start="2"><li><a href="mailto:marrelli.2147784@studenti.uniroma1.it">marrelli.2147784@studenti.uniroma1.it</a></li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-81bf-bac5-e56008372f8b" class="numbered-list" start="2"><li>4 ANNO<div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8114-ac3c-f8f19407e23e" class="numbered-list" start="1"><li><a href="mailto:panariello.1980130@studenti.uniroma1.it">panariello.1980130@studenti.uniroma1.it</a></li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-818d-9376-ec60a7b589d7" class="numbered-list" start="3"><li>5 ANNO<div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-81e2-b718-f19cca918ad5" class="numbered-list" start="1"><li><a href="mailto:nada.1889071@studenti.uniroma1.it">nada.1889071@studenti.uniroma1.it</a></li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-818d-87de-d195a4f74fbe" class="numbered-list" start="2"><li><a href="mailto:pasquini.2003872@studenti.uniroma1.it">pasquini.2003872@studenti.uniroma1.it</a></li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-81e2-9315-c1b69dca56e0" class="numbered-list" start="4"><li>6 ANNO<div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8155-8f08-f215ab0ee93b" class="numbered-list" start="1"><li><a href="mailto:morella.1883653@studenti.uniroma1.it">morella.1883653@studenti.uniroma1.it</a></li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-81e7-94ea-c558ad97ea98" class="numbered-list" start="2"><li><a href="mailto:pontecorvo.1929021@studenti.uniroma1.it">pontecorvo.1929021@studenti.uniroma1.it</a></li></ol></div></li></ol></div></details></li></ul></div></div></figure></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8194-811c-cdb0791b3f46" class="toggle"><li><details open=""><summary><strong>Libretto, Ade ed esami</strong></summary><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-8182-b8cc-ca25018d332b" class="numbered-list" start="1"><li>A cosa serve il libretto? <div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-812a-9f37-ef2b4a07dc90" class="numbered-list" start="1"><li>a certificare frequenze ai corsi, svolgimento di attività didattiche elettive (ADE), idoneità, prove d’esame, prove in itinere, attività pratiche professionalizzanti (APP)</li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-81b0-9d5b-c07dea11212c" class="numbered-list" start="2"><li><strong>Quali campi vanno compilati obbligatoriamente? </strong><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8171-acf2-f5694c712656" class="numbered-list" start="1"><li><strong>L’unico campo che va obbligatoriamente compilato è quello riguardante lo svolgimento delle ADE (Attività didattiche elettive)</strong></li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-81f3-b442-e2b49a2b7d3c" class="numbered-list" start="3"><li>Come vanno compilate le ADE? <div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8113-92fc-c63a70b8c39d" class="numbered-list" start="1"><li>Per ogni ADE va indicata data di svolgimento, corso di pertinenza e professore, numero di CFU rilasciati. <div style="display:contents" dir="ltr"><figure id="2b806772-f7fb-8175-9409-c17e6af202c4" class="image"><a href="Screenshot_2024-09-21_alle_16.42.10.png"><img style="width:624px" src="Screenshot_2024-09-21_alle_16.42.10.png"/></a></figure></div></li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-81b6-871c-dc2b7383de20" class="numbered-list" start="4"><li>Come vanno firmate le ADE e da chi? <div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8169-828a-c969da987021" class="numbered-list" start="1"><li>Sono necessarie due firme <div style="display:contents" dir="auto"><ol type="i" id="2b806772-f7fb-816a-9984-fe1ad53c0d6f" class="numbered-list" start="1"><li>La prima è quella del professore da cui è stata certificata l’ADE</li></ol></div><div style="display:contents" dir="auto"><ol type="i" id="2b806772-f7fb-81fe-9b13-eed3fc3053cd" class="numbered-list" start="2"><li>La seconda è quella della chiusura del semestre in cui è stata svolta l’ADE, apposta dal coordinatore di semestre insieme al suo timbro. <div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-817f-b3f3-ceca2c34d2ef" class="numbered-list" start="1"><li>Qualora il coordinatore di semestre non possedesse il timbro si potrà richiedere l’apposizione del solo timbro in segreteria (è comunque <strong><span style="border-bottom:0.05em solid">necessaria la firma</span></strong> del coordinatore)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-8190-89f4-e6c692d1f162" class="numbered-list" start="2"><li>è necessaria la firma dell’<strong><span style="border-bottom:0.05em solid">attuale </span></strong>coordinatore di semestre <div style="display:contents" dir="ltr"><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="2b806772-f7fb-818e-af72-ca99c425d16d"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81b4-b2f4-eb64e493f10e" class="">E.g. se adesso sei in quinto anno ed hai bisogno della chiusura del primo e secondo semestre del terzo anno, hai bisogno della firma dei coordinatori di quei semestri per l’anno accademico attualmente in corso. Potrebbero essere rispetto rispetto a quali erano quando tu frequentavi il terzo anno, ne trovi la lista aggiornata su questa guida. </p></div></div></figure></div></li></ol></div></li></ol></div></li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-81bc-9788-ff858608e004" class="numbered-list" start="5"><li>Come e quando si prenotano gli esami? <div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8113-b66d-c73365baf7f4" class="numbered-list" start="1"><li>tramite il sistema Infostud, al quale si accede tramite le credenziali di ateneo, dopo aver frequentato le lezioni ed averne certificato la presenza.  </li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-81a6-971e-dead6357b962" class="numbered-list" start="6"><li>La ricevuta dell&#x27;esame è obbligatoria?<div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-812a-a5b7-ed4551eecd44" class="numbered-list" start="1"><li>No, ma può essere portata all’esame e firmata dal professore con la valutazione, in quanto può fare da certificazione provvisoria in attesa dell’avvenuta verbalizzazione dell’esame sui sistemi informatici (INFOSTUD) <div style="display:contents" dir="ltr"><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="2b806772-f7fb-810e-b462-d293efcadf45"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81a1-9f44-caee9ac93942" class="">esempio: hai sostenuto tutte le patologie integrate e tutti gli esami dei primi 4 anni, tranne pato 5. vai a fare pato 5 il 18 luglio e la superi con 30L. Il prof però non ha ancora verbalizzato e non sai quando lo farà, ma tu vuoi ugualmente contattare la segreteria per essere assegnato ai TPVES il prima possibile. In questo frangente la ricevuta d’esame firmata con il voto può tornare utile </p></div></div></figure></div></li></ol></div></li></ol></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8123-85d8-c902ca81fcb3" class="toggle"><li><details open=""><summary><strong>Segreterie</strong></summary><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-81c6-9925-cb628ac86408" class="numbered-list" start="1"><li>Quali sono le segreterie? <div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8119-9089-d4a4087a8908" class="numbered-list" start="1"><li>Segreteria didattica e amministrativa </li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-816d-a654-e4b7a192c5c3" class="numbered-list" start="2"><li>Di cosa si occupa la segreteria amministrativa? <div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-81b2-8c70-e81b6fa81279" class="numbered-list" start="1"><li>Si occupa della gestione delle carriere degli studenti dall&#x27;immatricolazione alla laurea.</li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-817d-aa66-ef8d09391002" class="numbered-list" start="2"><li>E&#x27; la struttura di riferimento a cui rivolgersi per:<div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81f3-91d4-d3befc7b70de" class="bulleted-list"><li style="list-style-type:disc"><strong>Procedure di</strong><strong><span style="border-bottom:0.05em solid"> Immatricolazione</span></strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8186-a5db-f7093e8b40e4" class="bulleted-list"><li style="list-style-type:disc"><strong>Procedure di </strong><strong><span style="border-bottom:0.05em solid">Laurea</span></strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8152-a1a1-d049e19482ed" class="bulleted-list"><li style="list-style-type:disc">Informazioni generali</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8120-a3d2-f535fe709daa" class="bulleted-list"><li style="list-style-type:disc">Controllo e modifiche della carriera (passaggi, trasferimenti, interruzioni, ecc.)</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81bb-a807-dbf79eb96286" class="bulleted-list"><li style="list-style-type:disc">Contributi di iscrizione (pagamenti, rimborsi, ecc.)</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81d9-a365-d830a5301e53" class="bulleted-list"><li style="list-style-type:disc">Certificati</li></ul></div></li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-81b1-a6b9-f7330e3ac19e" class="numbered-list" start="3"><li>Di cosa si occupa la segreteria didattica? <div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-81ef-b3b6-c8e28bd02e0d" class="numbered-list" start="1"><li>Si occupa di fornire informazioni di carattere didattico, tra cui: orari delle lezioni, orari ed informazioni di ricevimento docenti, percorsi di eccellenza, inserimento negli elenchi degli assegnisti </li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-81d8-9181-f6d542317b56" class="numbered-list" start="4"><li>Cos’è la segreteria del TPV? <div style="display:contents" dir="auto"><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8147-bf14-dd0c34664922" class="toggle"><li><details open=""><summary>TPV - Tirocinio Abilitante</summary></details></li></ul></div></div></li></ol></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-814d-bb2b-ef9e5d233f54" class="toggle"><li><details open=""><summary><strong>Tirocini</strong></summary><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-81d0-8311-f786dfe9418b" class="numbered-list" start="1"><li>Quando iniziano i tirocini? <div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8130-9c14-d82218ac535c" class="numbered-list" start="1"><li>Si inizia a frequentare i reparti dalla fine del terzo/inizio del quarto anno, in modo tale da aver correttamente e completamente acquisito le conoscenze di base delle materie precliniche ed essersi approcciati inizialmente alle materie cliniche </li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-81c4-bc47-ef4479f7ccd8" class="numbered-list" start="2"><li>Altre attività pratiche come il corso BLSD (Basic Life Support - Defibrillator) e gli skill labs, nonché tirocini nelle materie precliniche iniziano invece già dai primi anni </li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-8145-ad4f-f6fcab835436" class="numbered-list" start="2"><li>Cosa sono gli skill lab? Dove e quando si svolgono? Sono obbligatori?<div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-81a3-be9b-c143006473af" class="numbered-list" start="1"><li>Sono dei laboratori con esercitazioni pratiche tra studenti o su manichino, volti all’apprendimento di alcune skills pratiche fondamentali. Si svolgono a piccoli gruppi, in orari al di fuori di quelli delle lezioni frontali e degli altri tirocini, negli appositi skill labs. Sono obbligatori.<div style="display:contents" dir="auto"><div style="display:contents" dir="ltr"><figure id="2b806772-f7fb-8181-9de0-f4b700a59247" class="link-to-page"><a href="Luoghi%20e%20mappe%202b806772f7fb81819de0f4b700a59247.html"><span class="icon">📚</span>Luoghi e mappe</a></figure></div></div></li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-81ed-a36b-d002ca1fb942" class="numbered-list" start="3"><li>Cosa sono gli internati elettivi? <div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-81aa-8c31-fbd824ba0acc" class="numbered-list" start="1"><li>Sono dei periodi di frequenza in un reparto a scelta dello studente, della durata di 25 ore, da svolgersi al di fuori dell&#x27;orario di lezione frontale. Si svolgono a discrezione dello studente, previa richiesta formale al professore il cui reparto si vuole frequentare, <div style="display:contents" dir="auto"><ol type="i" id="2b806772-f7fb-81f7-8776-d657228a7a93" class="numbered-list" start="1"><li>La richiesta va effettuata tramite mail o apposita modulistica. </li></ol></div><div style="display:contents" dir="auto"><ol type="i" id="2b806772-f7fb-8173-83e2-df3f49c97596" class="numbered-list" start="2"><li>Vengono certificati come attività didattica elettive per il valore di 1 CFU. Per ottenere il CFU è necessario scrivere l’internato elettivo sul libretto e farlo firmare dal professore</li></ol></div><div style="display:contents" dir="auto"><ol type="i" id="2b806772-f7fb-81dd-b807-c0df1c990525" class="numbered-list" start="3"><li>Si può certificare un internato elettivo per reparto al massimo. <div style="display:contents" dir="ltr"><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="2b806772-f7fb-81f3-a92c-ca7ec84b57d5"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81b8-b573-e142ff833c85" class="">Se fai internato a endocrinologia a ottobre 2022 e poi ne fai un altro sempre a endocrinologia a marzo 2023, nello stesso servizio/ambulatorio NON puoi certificarli entrambi separatamente come ADE per il valore di 1 CFU ciascuna, ma vale semplicemente 1 CFU. <div class="indented"><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8176-9f94-d9a81746ceed" class="bulleted-list"><li style="list-style-type:disc">Viceversa, se fai due internati a endocrinologia, ma ne fai uno a diabetologia e uno in ambulatorio tiroide (due servizi diversi) è possibile certificarli separatamente</li></ul></div></div></p></div></div></figure></div></li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-811d-8c74-dd034c012c24" class="numbered-list" start="2"><li>Sono obbligatori?<div style="display:contents" dir="auto"><ol type="i" id="2b806772-f7fb-815f-88c8-c51ba1753e1b" class="numbered-list" start="1"><li>No, ma sono uno strumento utile e il loro svolgimento soprattutto negli ultimi anni è fortemente consigliato.</li></ol></div></li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-8129-9248-c00ac7e7f964" class="numbered-list" start="4"><li>Cosa sono i tirocini pratici? (AFP)<div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8118-8ca3-f73daa0feb65" class="numbered-list" start="1"><li>Tirocini obbligatori il cui svolgimento avviene durante il periodo delle lezioni, organizzati dai professori di un determinato corso integrato, da svolgere obbligatoriamente prima di poter sostenere l&#x27;esame.</li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8127-a4d5-d1bbfcd367b8" class="numbered-list" start="2"><li>Si chiamano anche AFP - Attività formative professionalizzanti. </li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-81b3-be22-ff9066bf90cf" class="numbered-list" start="5"><li>TPV<div style="display:contents" dir="auto"><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8147-bf14-dd0c34664922" class="toggle"><li><details open=""><summary>TPV - Tirocinio Abilitante</summary></details></li></ul></div></div></li></ol></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81ef-b80c-e321145090d7" class="toggle"><li><details open=""><summary><strong>Sistemi informatici</strong></summary><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-81fa-bd9b-fd89884db746" class="numbered-list" start="1"><li>Quali sono i principali sistemi informatici che si usano al Canale C Sapienza? <div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8143-b6ee-ec009ecd88fd" class="numbered-list" start="1"><li>Infostud, Catalogo dei corsi, Elearning Moodle, Prodigit, sito della facoltà, Google classroom. </li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-815b-b995-c9d26a8ea4b1" class="numbered-list" start="2"><li>Su quale devo andare per trovare ciò che mi serve?<div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-81ac-81eb-d8b67e37d85c" class="numbered-list" start="1"><li>Infostud serve per prenotare gli esami, svolgere gli OPIS, iscriversi agli anni di corso, presentare la domanda di laurea, generare bollettini e certificazioni, e numerose altre funzioni di tipo principalmente amministrativo</li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-812e-bf50-ea9d91a7e099" class="numbered-list" start="2"><li>Il catalogo dei corsi è una risorsa nella quale trovi le informazioni più aggiornate riguardanti il tuo corso di laurea, incluso piano degli studi, luoghi, docenti, documentazioni utili, eccetera</li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-814d-a928-e91819d68a38" class="numbered-list" start="3"><li>Elearning è una risorsa a cui si accede con le credenziali istituzionali (Matricola e password) ed ha una funzione principalmente didattica, i professori la utilizzano per pubblicare diapositive delle lezioni e altra documentazione utile, nonché pubblicare esercitazioni, eventuali moduli di prenotazione per idoneità ed altre informazioni utili. Trovi una pagina elearning dedicata ad ogni singolo corso integrato (esame) a cui puoi iscriverti e accedere a tutta la documentazione rilevante.<div style="display:contents" dir="auto"><ol type="i" id="2b806772-f7fb-8159-8ef8-f54139761498" class="numbered-list" start="1"><li>Elearning si basa sul sistema Moodle. Il suo nome completo infatti sarebbe “Elearning Moodle”. Tuttavia alcuni professori lo chiamano semplicemente “Moodle” o “Elearning”, quindi sappi che entrambi i nomi si riferiscono allo stesso sistema. </li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8190-8eed-e6af99729ae8" class="numbered-list" start="4"><li>Prodigit è un sistema dedicato alla prenotazione del posto in aula che è stato utilizzato principalmente durante il periodo COVID, attualmente non è molto utilizzato</li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-817b-8875-fd38b9b94a31" class="numbered-list" start="5"><li>Google Classroom è una risorsa le cui funzionalità sono simili a Elearning, ma basata sul sistema Google. Pertanto vi si accede con l&#x27;account Google collegato alla mail istituzionale.anche questa viene utilizzata dai professori per fornire agli studenti documentazione, diapositive, informazioni, eccetera </li></ol></div></li></ol></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81c2-8c64-f9b3abc4a845" class="toggle"><li><details open=""><summary><strong>Laurea e Tesi</strong></summary><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-81df-af5c-c94cffd615bc" class="numbered-list" start="1"><li>quando iniziare a chiedere la tesi? <div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8161-bcd3-dcc73f7f54ad" class="numbered-list" start="1"><li>Si consiglia di chiedere alla tesi non prima del quarto anno, quindi in quarto, quinto o sesto anno. La tesi va richiesta entro il 30 novembre dell&#x27;anno accademico durante il quale lo studente prevede di laurearsi, quindi idealmente entro il 30 novembre del sesto anno. Si consiglia tuttavia, soprattutto se lo studente ha già scelto presso quale reparto svolgere l&#x27;internato ai fini della tesi di chiederla il prima possibile, così da avere più tempo a disposizione per frequentare il suddetto reparto e per raccogliere dati finalizzati alla stesura della tesi.</li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-813c-8a2f-c8ba295c23a2" class="numbered-list" start="2"><li>come si scrive una tesi? <div style="display:contents" dir="auto"><div style="display:contents" dir="ltr"><figure id="2b806772-f7fb-811c-ac3a-fd002e140dfe" class="link-to-page"><a href="Laurearsi%202b806772f7fb811cac3afd002e140dfe.html"><span class="icon">🚨</span>Laurearsi</a></figure></div></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-8151-9d2d-f4b56c04780a" class="numbered-list" start="1"><li>Le due parti fondamentali della scrittura di una tesi sono la ricerca bibliografica (studio della letteratura scientifica più importante riguardante l’argomento su cui si basa la tesi) e la raccolta dati (rilevante soprattutto per la stesura di una tesi sperimentale). <div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8187-adaf-c0085de66323" class="numbered-list" start="1"><li>La ricerca bibliografica consiste nel leggere e consultare studi scientifici riguardo l’argomento della tua tesi, in modo da raccogliere dati ed evidenze aggiornate</li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-817a-9949-dcdf904d0ca2" class="numbered-list" start="2"><li>La raccolta dati e la compilazione di un database sono fondamentali per la stesura di una tesi sperimentale, in quanto è su quelli che si baserà l’analisi statistica finale<div style="display:contents" dir="auto"><ol type="i" id="2b806772-f7fb-8137-bc6d-e142b81722e1" class="numbered-list" start="1"><li>Quali dati raccogliere? Dipende da quali sono gli obiettivi della tua tesi. Includono dati anagrafici ma soprattutto dati clinici rilevanti. Ti aiuterà a selezionarli il tuo relatore e correlatore</li></ol></div><div style="display:contents" dir="auto"><ol type="i" id="2b806772-f7fb-81df-9c29-e0349565678c" class="numbered-list" start="2"><li>Dove trovarli? Dalle cartelle cliniche, archivi oppure da database del reparto </li></ol></div></li></ol></div></li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-8129-a2b2-efbd49db6a6f" class="numbered-list" start="3"><li>Qual è la differenza tra esposizione, discussione e proclamazione? <div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-812c-8c94-dd3a120f4bc1" class="numbered-list" start="1"><li>Esposizione<div style="display:contents" dir="auto"><ol type="i" id="2b806772-f7fb-8110-8c2f-f1ece9bebaf6" class="numbered-list" start="1"><li>Il giorno della laurea il laureando è inizialmente chiamato ad esporre, con l&#x27;aiuto di una presentazione PowerPoint, il contenuto della sua tesi di laurea di fronte a una commissione, composta dal presidente di facoltà, dai relatori di tutti i laureandi previsti per quella sessione di laurea e da altre figure istituzionali. In questo momento, che ha durata generalmente inferiore ai 10 minuti, il candidato espone il suo lavoro liberamente e senza interruzioni.</li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-81c6-9036-e15a9add2415" class="numbered-list" start="2"><li>Discussione <div style="display:contents" dir="auto"><ol type="i" id="2b806772-f7fb-816e-97c2-c93d16e072d8" class="numbered-list" start="1"><li>Successivamente all&#x27;esposizione il candidato è tenuto a discutere con i membri della commissione il contenuto della sua tesi, rispondendo ad eventuali loro domande e mettendone in risalto i punti principali. Sulla base della discussione e dell’ esposizione, oltre che della struttura e del contenuto della tesi di laurea il laureando viene valutato. il punteggio attribuito in questa occasione, insieme alla base di laurea (che dipende dalla media e da altri fattori) costituisce il voto finale di laurea.</li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8163-9f2a-d54ce21617db" class="numbered-list" start="3"><li>Proclamazione<div style="display:contents" dir="auto"><ol type="i" id="2b806772-f7fb-81c6-a194-d8963045968e" class="numbered-list" start="1"><li>Successivamente all&#x27;esposizione delle tesi da parte di tutti i laureandi la commissione di laurea si riunisce per discutere circa la valutazione di ognuno di essi. Infine il presidente di commissione proclama formalmente la laurea di ciascun candidato, insieme alla valutazione.</li></ol></div></li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-813b-b6bf-d7626dbaf036" class="numbered-list" start="4"><li>Quali sono i ruoli del relatore e del correlatore? <div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8120-b858-d42f7ae7c194" class="numbered-list" start="1"><li>Il relatore è il professore a cui si fa formalmente richiesta di svolgimento di internato e tesi di laurea, è la figura che sceglie insieme al candidato l&#x27;argomento e i metodi, ed in sede di laurea è la figura che presenta il candidato alla commissione di laurea formalmente, introducendo brevemente la sua tesi.</li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-816f-9f06-f5d7e1355b5f" class="numbered-list" start="2"><li>Il correlatore è una figura ulteriore che può essere un professore, un dottorando, un assistente che durante la stesura della tesi segue e fornisce ulteriore supporto allo studente.</li></ol></div></li></ol></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-813c-bc86-e0bb7fbc7241" class="toggle"><li><details open=""><summary><strong>Specializzazione</strong></summary><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-8156-af8b-f50a317c8912" class="numbered-list" start="1"><li>Cosa sono le scuole di specializzazione?<div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-81e1-bbb6-d7a8571a6d46" class="numbered-list" start="1"><li>Le scuole di specializzazione sono corsi universitari a cui si accede da medici abilitati, della durata variabile di quattro o cinque anni, al termine dei quali il medico consegue il diploma di specialista. </li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-813f-8ce4-ef8f907aa521" class="numbered-list" start="2"><li>Hanno l&#x27;obiettivo di rendere il medico un professionista autonomo e con competenze specialistiche, superiori a quelle di un medico neolaureato. Essere specialista è obbligatorio per poter partecipare ai concorsi pubblici di una determinata area e lavorare come medico in quell&#x27;area nel sistema sanitario nazionale</li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-81a7-a4a6-c7402c9efdea" class="numbered-list" start="2"><li>Quali e quante sono le scuole di specializzazione? <div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-813f-8722-dea31254f9c2" class="numbered-list" start="1"><li>Attualmente esistono 51 scuole di specializzazione suddivise in tre categorie principali ovvero specializzazioni di area medica clinica, di area chirurgica e dei servizi<div style="display:contents" dir="auto"><ol type="i" id="2b806772-f7fb-816f-b019-e41f2af6d2d5" class="numbered-list" start="1"><li> Le <em>scuole di specialità chirurgiche</em> hanno una durata di 5 anni complessivi (ad eccezione di Oftalmologia ed Otorinolaringoiatria che ne durano 4)<div style="display:contents" dir="auto"><p id="2b806772-f7fb-81a6-b25c-fe6b77de327d" class=""><strong>Classe delle chirurgie generali e specialistiche</strong></p></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8102-b612-f60bc10976ff" class="bulleted-list"><li style="list-style-type:disc">Chirurgia generale</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81c2-903b-d517701e6325" class="bulleted-list"><li style="list-style-type:disc">Chirurgia pediatrica</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81bb-9eb7-fd761e5935d0" class="bulleted-list"><li style="list-style-type:disc">Chirurgia plastica, ricostruttiva ed estetica</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81f2-9803-c72b99e019e3" class="bulleted-list"><li style="list-style-type:disc">Ginecologia ed ostetricia</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-819f-97a8-dbf661473ccf" class="bulleted-list"><li style="list-style-type:disc">Ortopedia e traumatologia</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-815d-9829-dcb2cba9d4da" class="bulleted-list"><li style="list-style-type:disc">Urologia</li></ul></div><div style="display:contents" dir="auto"><hr id="2b806772-f7fb-81b5-a4a3-dd6046bbe2e0"/></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8185-ad61-ca847a50506a" class=""><strong>Classe delle chirurgie del distretto testa e collo</strong></p></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81fa-9ff6-de0b714a8433" class="bulleted-list"><li style="list-style-type:disc">Chirurgia maxillo-facciale</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8146-bc4d-df51bc6aa1ae" class="bulleted-list"><li style="list-style-type:disc">Neurochirurgia</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-818f-a6ad-dbdc36ad138d" class="bulleted-list"><li style="list-style-type:disc">Oftalmologia</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8163-bb8b-f445fc2246e2" class="bulleted-list"><li style="list-style-type:disc">Otorinolaringoiatria</li></ul></div><div style="display:contents" dir="auto"><hr id="2b806772-f7fb-818a-9bfc-dbda9160422c"/></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8176-8b04-d49f92a0db23" class=""><strong>C</strong>l<strong>asse delle chirurgie cardio-toraco-vascolari</strong></p></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8126-b47b-eb22a5565fad" class="bulleted-list"><li style="list-style-type:disc">Cardiochirurgia</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-812f-9363-eaff15d9d57b" class="bulleted-list"><li style="list-style-type:disc">Chirurgia toracica</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81c8-bd48-da9e50eb2488" class="bulleted-list"><li style="list-style-type:disc">Chirurgia vascolare</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="i" id="2b806772-f7fb-811b-ad23-d6ef79b66724" class="numbered-list" start="2"><li>Le scuole di specialità cliniche hanno una durata di 4 anni complessivi (ad eccezione di Medicina Interna e Pediatria che ne durano 5)<div style="display:contents" dir="auto"><h3 id="2b806772-f7fb-811e-858a-f62d4d53cffc" class=""><strong>Classe della medicina clinica generale e specialistica</strong></h3></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-813a-b97e-c274ba689dbd" class="bulleted-list"><li style="list-style-type:disc">Medicina interna</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8189-abc4-e73f1f8cc689" class="bulleted-list"><li style="list-style-type:disc">Medicina d’emergenza-urgenza</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81ad-a00d-eac1f6f22af0" class="bulleted-list"><li style="list-style-type:disc">Geriatria</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81c8-a5ad-e9d775ee13f8" class="bulleted-list"><li style="list-style-type:disc">Medicina dello sport e dell’esercizio fisico</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81bc-bb19-dc0f217679c3" class="bulleted-list"><li style="list-style-type:disc">Medicina termale</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-818a-bebd-cfc606d2b59f" class="bulleted-list"><li style="list-style-type:disc">Oncologia medica</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81a4-b0b6-f26213e98383" class="bulleted-list"><li style="list-style-type:disc">Medicina di comunità e delle cure primarie</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81b0-b685-f78770b38d0a" class="bulleted-list"><li style="list-style-type:disc">Allergologia ed immunologia clinica</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81e3-bccf-c2cb9ddb992a" class="bulleted-list"><li style="list-style-type:disc">Dermatologia e venereologia</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8199-a25d-f71416330a8c" class="bulleted-list"><li style="list-style-type:disc">Ematologia</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81fd-b21e-fc22993d651b" class="bulleted-list"><li style="list-style-type:disc">Endocrinologia e malattie del metabolismo</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81b9-b1ed-d8527eb2303c" class="bulleted-list"><li style="list-style-type:disc">Scienza dell’alimentazione</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-815e-99b6-c87b9fe352bf" class="bulleted-list"><li style="list-style-type:disc">Malattie dell’apparato digerente</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81cf-aec9-f53a07ae3430" class="bulleted-list"><li style="list-style-type:disc">Malattie dell’apparato cardiovascolare</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81f1-9098-c261c54f27ed" class="bulleted-list"><li style="list-style-type:disc">Malattie dell’apparato respiratorio</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8101-87e2-fd726b35e0c8" class="bulleted-list"><li style="list-style-type:disc">Malattie infettive e tropicali</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8182-91e2-dc010c8b4b07" class="bulleted-list"><li style="list-style-type:disc">Nefrologia</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81f5-b5ce-e96f521870ff" class="bulleted-list"><li style="list-style-type:disc">Reumatologia</li></ul></div><div style="display:contents" dir="auto"><hr id="2b806772-f7fb-81e4-bca6-f747c41965ce"/></div><div style="display:contents" dir="auto"><h3 id="2b806772-f7fb-81bf-868d-f531bceb73b3" class=""><strong>Classe delle neuroscienze e scienze cliniche del comportamento</strong></h3></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-813f-984b-d01c2fa4f959" class="bulleted-list"><li style="list-style-type:disc">Neurologia</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81ac-87d0-d63e282fc324" class="bulleted-list"><li style="list-style-type:disc">Neuropsichiatria infantile</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81d0-a8fc-ddd711429bff" class="bulleted-list"><li style="list-style-type:disc">Psichiatria</li></ul></div><div style="display:contents" dir="auto"><hr id="2b806772-f7fb-8181-9b47-ee516e4a7164"/></div><div style="display:contents" dir="auto"><h3 id="2b806772-f7fb-814a-b914-ee04339f8488" class=""><strong>Classe della medicina clinica dell’età evolutiva</strong></h3></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81ab-babe-f51a5e52cfc2" class="bulleted-list"><li style="list-style-type:disc">Pediatria</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="i" id="2b806772-f7fb-816d-8874-f754fdc970a1" class="numbered-list" start="3"><li>Le scuole dell’area dei servizi hanno una durata complessiva di 4 anni (ad eccezione di Anestesia, 5 anni)<div style="display:contents" dir="auto"><p id="2b806772-f7fb-8112-b1b7-ed667276fc65" class=""><strong>Classe della medicina diagnostica e di laboratorio</strong></p></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81f4-bf15-e8d2f1d589e5" class="bulleted-list"><li style="list-style-type:disc">Anatomia patologica</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81f6-ba7d-c73fdf7f0e86" class="bulleted-list"><li style="list-style-type:disc">Microbiologia e virologia</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8159-b5ec-c03327af07d0" class="bulleted-list"><li style="list-style-type:disc">Patologia clinica e biochimica clinica</li></ul></div><div style="display:contents" dir="auto"><hr id="2b806772-f7fb-8154-813c-e8ffa8cfc906"/></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81e3-81e9-ed12e35af35c" class=""><strong>Classe della diagnostica per immagini e radioterapia</strong></p></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81c0-bd01-cc9720a014fc" class="bulleted-list"><li style="list-style-type:disc">Radiodiagnostica</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8130-9559-e1ec183d77f8" class="bulleted-list"><li style="list-style-type:disc">Radioterapia</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8105-9e6e-f86f26da369e" class="bulleted-list"><li style="list-style-type:disc">Medicina nucleare</li></ul></div><div style="display:contents" dir="auto"><hr id="2b806772-f7fb-81b8-970a-fb0a2d0a94bc"/></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8133-917d-d0e771aac0b3" class=""><strong>Classe dei servizi clinici specialistici</strong></p></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81b5-94f6-e78aa9f1a0ae" class="bulleted-list"><li style="list-style-type:disc">Anestesia, rianimazione e terapia intensiva e del dolore</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-811f-b279-caf50a179819" class="bulleted-list"><li style="list-style-type:disc">Audiologia e foniatria</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81e3-8fd3-c7e18166a4ea" class="bulleted-list"><li style="list-style-type:disc">Medicina fisica e riabilitativa</li></ul></div><div style="display:contents" dir="auto"><hr id="2b806772-f7fb-81a6-96fd-fb9aba742e6a"/></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8111-90b9-cec725b6e68c" class=""><strong>Classe dei servizi clinici specialistici biomedici</strong></p></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8163-938a-fde5863f8ed7" class="bulleted-list"><li style="list-style-type:disc">Farmacologia e tossicologia clinica</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81d9-87be-c117c8a43ee9" class="bulleted-list"><li style="list-style-type:disc">Genetica medica</li></ul></div><div style="display:contents" dir="auto"><hr id="2b806772-f7fb-819c-8a1b-d201d319870d"/></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8198-9d17-d184e58e1fc2" class=""><strong>Classe della sanità pubblica</strong></p></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81c9-988f-ecf4e7d22a18" class="bulleted-list"><li style="list-style-type:disc">Igiene e medicina preventiva</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8171-b855-f2785f946ca4" class="bulleted-list"><li style="list-style-type:disc">Medicina del lavoro</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8127-a853-f17a6750cc0f" class="bulleted-list"><li style="list-style-type:disc">Medicina legale</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81ac-8446-cf9b17013484" class="bulleted-list"><li style="list-style-type:disc">Statistica sanitaria e biometria</li></ul></div></li></ol></div></li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-81e3-91de-ed15c0fac415" class="numbered-list" start="3"><li>Come si accede alle scuole di specializzazione? <div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8176-8fcf-de4125fa8e95" class="numbered-list" start="1"><li>È necessario innanzitutto soddisfare alcuni requisiti fondamentali, quali essere in possesso del titolo di laurea in medicina chirurgia, essere abilitati alla professione (attualmente la laurea in medicina è una laurea abilitante e quindi l&#x27;abilitazione si consegue al conseguimento della laurea), essere iscritti all&#x27;albo professionale dei medici di tua competenza.</li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-813a-96b1-f99cc736d4e3" class="numbered-list" start="2"><li>Successivamente è necessario svolgere un concorso nazionale chiamato SSM, che che sta per scuole di specializzazione in medicina. In base ai risultati di questo concorso viene stilata una graduatoria (similmente a quanto succede per il test di medicina). I candidati possono scegliere la scuola di specializzazione a cui iscriversi secondo la posizione ottenuta nella graduatoria nazionale del test SSM. </li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-8145-9de7-d0b5dc73786b" class="numbered-list" start="4"><li>Quando si tiene questo test? <div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-81ad-b987-d76067a1963f" class="numbered-list" start="1"><li>A fine luglio di ogni anno</li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-8163-bd86-c6d1ddae8a22" class="numbered-list" start="5"><li>Dove si svolge questo test? <div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8165-a803-ef4987c9fc9f" class="numbered-list" start="1"><li> la sede di esecuzione del concorso viene comunicata su Universitaly sulla pagina riservata del candidato circa 2 settimane prima della prova stessa.</li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-81ec-82ac-f554fbb7a799" class="numbered-list" start="6"><li>Come ci si iscrive? <div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8125-b1cb-eb2e28a8281f" class="numbered-list" start="1"><li>Tramite portale universitaly (lo stesso utilizzato per iscriversi al test di medicina) </li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-8172-ab4d-db5ef95795dd" class="numbered-list" start="7"><li>Come è strutturato questo test?<div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8175-9556-fce7a9694b85" class="numbered-list" start="1"><li>Il test consta di 140 domande a cui rispondere in 210 minuti. Le domande sono strutturate come quiz a risposta multipla con una sola alternativa corretta tra le cinque proposte. Le domande sono di natura medica, e coprono ogni branca della medicina. <div style="display:contents" dir="auto"><ol type="i" id="2b806772-f7fb-81df-b009-c5012cb3126b" class="numbered-list" start="1"><li>Alcuni quesiti sono posti sottoforma di casi clinici, altri sono domande più nazionalistiche e mnemonica, riguardanti ad esempio iter diagnostico, epidemiologia, gold standard terapeutico per una determinata patologia.</li></ol></div><div style="display:contents" dir="auto"><ol type="i" id="2b806772-f7fb-816a-b117-f7699815bc09" class="numbered-list" start="2"><li>Possono essere presenti delle immagini a cui il candidato dovrà rispondere interpretandole, ad esempio esami radiografici o elettrocardiografici</li></ol></div><div style="display:contents" dir="auto"><ol type="i" id="2b806772-f7fb-814e-babe-f874c3e65c68" class="numbered-list" start="3"><li>il test si svolge interamente al <strong>computer</strong> ed è identico per tutti i candidati. Si può usare solo il mouse durante lo svolgimento del test. </li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-817e-8bc6-f89ebefdbd2a" class="numbered-list" start="2"><li>Si ottiene un punto per ogni risposta giusta e ne vengono sottratti 0,25 per ogni risposta sbagliata. Non vengono sottratti i punti in caso di risposta non data.</li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-81d8-a4d4-e56446c189c0" class="numbered-list" start="3"><li>Ai punti totalizzati rispondendo correttamente alle domande del test (che possono essere al massimo 140, ipotizzando di rispondere correttamente a 140 domande su 140) vanno aggiunti un massimo di sette punti denominati &quot;punti curriculum”<div style="display:contents" dir="auto"><ol type="i" id="2b806772-f7fb-8173-aa5a-cc50d718f62a" class="numbered-list" start="1"><li>I punti curriculum vengono assegnati in base a<div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-8187-a2df-c42f1df5387f" class="numbered-list" start="1"><li>Voto di laurea, fino a un massimo di 2 punti</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-816b-94fa-c74a220f7b2e" class="numbered-list" start="2"><li>Media dei voti degli esami sostenuti, fino a un massimo di 3 punti</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-818d-ba51-e1893573801c" class="numbered-list" start="3"><li>1,5 punti se il candidato possiede un dottorato di ricerca in ambito medico sanitario</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-81f1-9d21-c052aa1e6031" class="numbered-list" start="4"><li>0,5 punti se il candidato si è laureato con una tesi sperimentale</li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="i" id="2b806772-f7fb-810d-811f-f9f860c8bbf5" class="numbered-list" start="2"><li>Il punteggio massimo teorico quindi, ipotizzando di prendere il massimo sia al test SSN sia di punti curriculum è di 147 (140 + 7)<div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-8120-9a9e-c2cd5df0c0a5" class="numbered-list" start="1"><li>Il punteggio derivante dalle risposte ai quesiti è immediatamente visualizzabile dopo aver terminato la prova, privo dell’aggiunta dei propri punti curriculum. </li></ol></div></li></ol></div></li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-8155-aa04-c1546e3b8ed1" class="numbered-list" start="8"><li>Come ci si prepara per questo test?<div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-816c-a1bd-df1f2f70c881" class="numbered-list" start="1"><li>Il ministero indicava il contenuto del <em>test SSM</em> come: “argomenti caratterizzanti il Corso di Laurea Magistrale in Medicina e Chirurgia e argomenti legati ai settori scientifico disciplinari di riferimento delle diverse tipologie di scuola”. pertanto gran parte della preparazione per questo test avviene studiando correttamente e approfonditamente per gli esami, da fonti aggiornate quali linee guida e testi di riferimento</li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-81b4-b7b6-fbacc5926d65" class="numbered-list" start="2"><li>Il candidato tuttavia non può prescindere da esercitarsi in maniera pratica sui quesiti, a tal proposito si consiglia la visione delle prove degli anni precedenti (consultabili pubblicamente) ed il sistema SAPIS - Sapienza Preparazione Ingresso Specializzazioni. <div style="display:contents" dir="ltr"><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="2b806772-f7fb-81fe-8983-ec105759a41d"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><div style="display:contents" dir="ltr"><figure id="2b806772-f7fb-816f-8f02-f55621fef06e"><a href="https://sapis.med.uniroma1.it/login.html" class="bookmark source"><div class="bookmark-info"><div class="bookmark-text"><div class="bookmark-title">login</div></div><div class="bookmark-href"><img src="https://sapis.med.uniroma1.it/media/template/sapis/images/index.ico" class="icon bookmark-icon"/>https://sapis.med.uniroma1.it/login.html</div></div></a></figure></div></div></figure></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8129-b2f7-de808fee831b" class="">Qua trovi un database di domande inedite tramite le quali è possibile esercitarsi gratuitamente. </p></div></li></ol></div></li></ol></div></details></li></ul></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8152-a7f3-ee1b37ec8ae0" class="">
+</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

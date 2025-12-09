@@ -1,0 +1,716 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Corsi, esami e calendari</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="2b806772-f7fb-816e-b64b-f767f97ed10e" class="page sans"><header><img class="page-cover-image" src="rr_page-0001%2013.jpg" style="object-position:center 50%"/><div class="page-header-icon page-header-icon-with-cover"><span class="icon">🚐</span></div><h1 class="page-title" dir="auto">Corsi, esami e calendari</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><details open=""><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0">Calendario dei corsi </summary><div class="indented"><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8180-9fa9-ea0266be864e" class="">
+</p></div><div style="display:contents" dir="ltr"><table id="2b806772-f7fb-8124-b5d2-de41286a33b7" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="2b806772-f7fb-81b3-a94c-f502beb3bcc0"><td id="X&lt;eH" class=""><strong>Anno</strong></td><td id="zAtD" class=""><strong>I semestre</strong></td><td id="tRW=" class="" style="width:196.796875px"><strong>II semestre</strong></td></tr></div><div style="display:contents" dir="ltr"><tr id="2b806772-f7fb-8156-a309-f352719a7dfc"><td id="X&lt;eH" class=""><strong>I</strong></td><td id="zAtD" class="">1   Sett 25– 7 Nov 25</td><td id="tRW=" class="" style="width:196.796875px">02 MAR 26– 29 MAG 26</td></tr></div><div style="display:contents" dir="ltr"><tr id="2b806772-f7fb-81c5-b97a-d65fea3ca7d1"><td id="X&lt;eH" class=""><strong>II</strong></td><td id="zAtD" class="">01 OTT 25 – 12/12 16 GEN 26</td><td id="tRW=" class="" style="width:196.796875px">02 MAR 26– 29 MAG 26</td></tr></div><div style="display:contents" dir="ltr"><tr id="2b806772-f7fb-81e1-8fb2-d2b7fa6fcb79"><td id="X&lt;eH" class=""><strong>III</strong></td><td id="zAtD" class="">01 OTT 24 – 12/12 16 GEN 26</td><td id="tRW=" class="" style="width:196.796875px">02 MAR 26– 29 MAG 26</td></tr></div><div style="display:contents" dir="ltr"><tr id="2b806772-f7fb-8194-bc2a-e3873d5f9e0c"><td id="X&lt;eH" class=""><strong>IV</strong></td><td id="zAtD" class="">01 OTT 24 – 12/12 16 GEN 26</td><td id="tRW=" class="" style="width:196.796875px">02 MAR 26– 29 MAG 26</td></tr></div><div style="display:contents" dir="ltr"><tr id="2b806772-f7fb-81fa-a9d3-e05884291d02"><td id="X&lt;eH" class=""><strong>V</strong></td><td id="zAtD" class="">01 OTT 24 – 12/12 16 GEN 26</td><td id="tRW=" class="" style="width:196.796875px">02 MAR 26– 29 MAG 26</td></tr></div><div style="display:contents" dir="ltr"><tr id="2b806772-f7fb-81ac-92ad-c8cce1bf3ac3"><td id="X&lt;eH" class=""><strong>VI</strong></td><td id="zAtD" class="">01 OTT 24 – 12/12 16 GEN 26</td><td id="tRW=" class="" style="width:196.796875px">02 MAR 26–  08 MAG 26</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81aa-ad0b-ff979f356d5a" class="">L’attività didattica di ogni anno è organizzata in semestri. L’attività didattica di ogni semestre è organizzata dal <a href="Struttura%20del%20Canale%20C%202b806772f7fb81f3b9a8f7eb7b41dbe7.html">Coordinatore di Semestre (CS)</a> in accordo con i Coordinatori Didattici di Corsi Integrato (CD) che a loro volta coordinano i Docenti di ciascun corso.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81a8-819f-e1a006a927e7" class="">La maggior parte dei corsi integrati occupa un solo semestre, ma alcuni si articolano in due o più semestri successivi. <em>In questo caso può essere prevista una prova in itinere certificativa alla fine di ogni modulo semestrale e un esame di profitto finale alla fine dell’intero corso. </em></p></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-819f-9e6d-cc5fc6e15bc2" class="toggle"><li><details open=""><summary>Frequenza ai corsi</summary><div style="display:contents" dir="ltr"><figure class="block-color-yellow_background callout" style="white-space:pre-wrap;display:flex" id="2b806772-f7fb-8158-9abe-fbc8ad824026"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%">Lo Studente è tenuto alla <strong>frequenza ad almeno il 67% </strong>delle ore previste per ciascun Corso Integrato.</div></figure></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8174-82e3-ea9354609593" class="">Lo Studente è tenuto a frequentare le attività didattiche del corso di laurea per un numero massimo di 5500 ore.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8123-858f-d712a203f628" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81db-a903-cda720c3f438" class="">I Coordinatori e i Docenti di ciascun Corso Integrato sono responsabili delle modalità di rilevazione delle frequenze e della loro successiva certificazione e annotazione sul libretto diario dello studente da effettuare<span style="border-bottom:0.05em solid"> a richiesta dello studente</span>, alla fine del corso. </p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8154-8dab-e64c31d5b4c6" class="">L’attestazione di frequenza alle attività didattiche obbligatorie di un Corso d’insegnamento <mark class="highlight-yellow"><strong>è necessaria allo Studente per sostenere il relativo esame,</strong></mark><em><mark class="highlight-yellow"><strong> </strong></mark></em><em>eventualmente anche in un CL diverso da quello di appartenenza (vedi trasferimenti e cambi di corso).</em></p></div><div style="display:contents" dir="auto"><div style="display:contents" dir="ltr"><figure id="2b806772-f7fb-818f-a7e8-ddc08d0c9ab0" class="link-to-page"><a href="Trasferimenti%20e%20cambi%20di%20corso%202b806772f7fb818fa7e8ddc08d0c9ab0.html"><span class="icon">🌓</span>Trasferimenti e cambi di corso</a></figure></div></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81a2-92ba-d099c04b7a04" class="">Per gravi documentati motivi di salute può essere concesso recupero delle presenze mancanti nel corso dell&#x27;anno accademico immediatamente successivo. A seguito di verbalizzazione dell’esame su infostud,<mark class="highlight-yellow"><strong> non è più necessario richiedere ai docenti la firma di frequenza sul libretto </strong></mark>(<em>vd. CTP 12/09/2023).</em></p></div></details></li></ul></div></div></details></div><div style="display:contents" dir="auto"><details open=""><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0"><strong>Esami</strong> e calendario degli esami </summary><div class="indented"><div style="display:contents" dir="ltr"><figure id="2b806772-f7fb-8193-ac93-f35a9ec11692" class="image"><a href="Screenshot_2024-06-18_alle_13.00.10.png"><img style="width:728px" src="Screenshot_2024-06-18_alle_13.00.10.png"/></a><figcaption>Calendario delle sessioni d’esame per l’AA 2023-2024. </figcaption></figure></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81e2-85b7-d8ed5abb846f" class="toggle"><li><details open=""><summary><strong>Sessioni d&#x27;esame</strong></summary><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81ce-9ae3-f4bd63c73f93" class="bulleted-list"><li style="list-style-type:disc"><strong> I° Semestre:</strong> la sessione ordinaria è fissata al termine del ciclo didattico corrispondente (Gennaio- Febbraio), le sessioni di recupero nei mesi di Giugno, Luglio e Settembre.</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81e4-b03c-dc0959ea14ac" class="bulleted-list"><li style="list-style-type:disc"><strong> II° Semestre:</strong> la sessione ordinaria è fissata al termine del ciclo didattico corrispondente (Giugno/Luglio), la sessione di recupero nel mese di Settembre.</li></ul></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-815e-ba37-ea68efd7c2a5" class="">In ogni sessione sono definite le date di inizio degli appelli. Il numero degli appelli è fissato in almeno due per ogni sessione di esame.</p></div><div style="display:contents" dir="ltr"><figure class="block-color-yellow_background callout" style="white-space:pre-wrap;display:flex" id="2b806772-f7fb-81d1-bf43-e2e17ea2573b"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><strong>Gli esami non possono in alcun modo essere effettuati nei periodi nei quali si svolgono i corsi, </strong>né in altri periodi che comunque possano limitare la partecipazione degli Studenti a tali attività </div></figure></div></details></li></ul></div><div style="display:contents" dir="ltr"><figure class="block-color-yellow_background callout" style="white-space:pre-wrap;display:flex" id="2b806772-f7fb-812e-9400-d24768be8ace"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%">Il calendario degli esami sarà pubblicato con adeguato anticipo nella pagina web del corso di laurea. Le date per tutti gli appelli d’esame (non straordinari) sono reperibili su INFOSTUD. </div></figure></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8185-bfaa-fdb270e590ad" class="">La verifica dell&#x27;apprendimento può avvenire attraverso <strong>prove in itinere</strong> ed <strong>esami di profitto</strong>.<div class="indented"><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81f8-a202-c42270986e21" class="toggle"><li><details open=""><summary>Prove in itinere</summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81f6-995b-cf027370a820" class="">Si dividono in:<div class="indented"><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-81dc-9cf2-d5f098650251" class="numbered-list" start="1"><li><strong>prove in itinere valutative </strong><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-81a2-848e-c018c069dc7d" class="numbered-list" start="1"><li><strong>(non idoneative/</strong><mark class="highlight-yellow"><strong>non esonerative)</strong></mark><mark class="highlight-yellow"> </mark></li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8155-9af3-cb6cdfbfdd7f" class="numbered-list" start="2"><li>hanno come unico scopo quello di aiutare lo studente a controllare lo stato della sua preparazione e, quando attuate, non hanno valore certificativo, non sono obbligatorie e <mark class="highlight-yellow"><strong>non esonerano lo studente dal presentare tutta la materia </strong></mark>del Corso Integrato <mark class="highlight-yellow"><strong>in sede di esame</strong></mark><strong> di profitto</strong>.</li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-8196-ae3e-fed3a963868a" class="numbered-list" start="2"><li><mark class="highlight-teal"><strong>Esoneri</strong></mark><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8128-9eb7-fa24ff1fe6cb" class="numbered-list" start="1"><li>sono propri dei corsi che si svolgono nell’ambito di più semestri. </li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-81c0-9839-c0b48c84fe3a" class="numbered-list" start="2"><li><strong>Le date degli esoneri ricadono </strong><mark class="highlight-teal"><strong>nella finestra temporale dedicata alle sessioni d’esame. </strong></mark></li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-81b8-b7fd-d1de4e6ab34b" class="numbered-list" start="3"><li>L’esito è annotato (con timbro e firma del docente) <strong>sull’apposito libretto-diario</strong> con votazione in trentesimi o idoneità e, <mark class="highlight-teal"><strong>qualora superato, esonera lo studente da quella parte del programma in sede di esame di profitto,</strong></mark> che quindi verterà esclusivamente sulla parte del programma svolto nei semestri successivi. </li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8184-9c42-dc016d65307b" class="numbered-list" start="4"><li><strong>Lo studente sarà comunque tenuto a dimostrare la padronanza degli argomenti oggetto dei precedenti esoneri, </strong><mark class="highlight-teal"><strong>che possono venire eventualmente richiamati come riferimenti</strong></mark><strong> in sede di esame di profitto</strong>.</li></ol></div><div style="display:contents" dir="ltr"><figure class="block-color-yellow_background callout" style="white-space:pre-wrap;display:flex" id="2b806772-f7fb-81ca-a695-c4dfe26bccf1"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><strong>Gli esoneri non possono in alcun modo essere effettuati nei periodi nei quali si svolgono i cors</strong>i, né in altri periodi che comunque possano limitare la partecipazione degli Studenti a tali attività</div></figure></div></li></ol></div></div></p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8169-bc5c-fb6b74e3cc8d" class="toggle"><li><details open=""><summary>Esami di profitto </summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81fc-814b-dee95751d131" class="">Gli esami di profitto sono finalizzati a valutare, e quantificare con un voto, il conseguimento degli obiettivi dei corsi, certificando il grado di preparazione individuale degli Studenti.</p></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81d7-80d2-d5ee8ad58be9" class="toggle"><li><details open=""><summary>Ripetizione di un esame di profitto (<strong>rifiutare</strong>)</summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8115-9b19-cb5e1e9800ef" class="">La Carta dei Diritti degli studenti e la Carta dei Diritti e dei Doveri delle Studentesse e degli Studenti dell’Università degli Studi di Roma “la Sapienza” (in allegato) recitano: “Se l’esito dell’esame non è soddisfacente per lo studente, questi ha diritto a ritirarsi senza conseguenze per il suo curriculum accademico (l’esame, in tal caso, può essere annotato come non concluso soltanto per fini statistici, garantendo l’anonimato dello studente). Lo stesso esame può essere ripetuto nell’appello successivo della stessa sessione di esame.</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-819a-952b-fadc5fb7d71d" class="toggle"><li><details open=""><summary><mark class="highlight-yellow"><strong>Modalità e tipologia di valutazione</strong></mark></summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-819a-8bc6-c68bef470d7e" class="">Gli esami di profitto possono essere composti da una prova scritta, una prova pratica, una prova orale, e dalla valutazione del “portfolio” dello studente. </p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81f4-a59d-c3f24ebcb1a8" class=""><mark class="highlight-yellow"><strong>Per ciascun esame di profitto, la tipologia, il numero e l’articolazione delle prove sono stabilite</strong></mark> dal Presidente della Commissione di esame, d’intesa con i<br/>docenti della Commissione e con la C.T.P<mark class="highlight-yellow"><strong> e comunicate nei particolari agli studenti all’inizio del Corso </strong></mark>e illustrate con apposito spazio nella bacheca (virtuale) di ciascun Corso.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81ba-bb32-f44a6d3f82a2" class="">Le differenti modalità di valutazione:<div class="indented"><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-81f9-a78f-f263c834d843" class="numbered-list" start="1"><li>prove orali e scritte oggettive e strutturate (per la valutazione di obiettivi cognitivi) <div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8193-84fd-cdd770a3cd3b" class="toggle"><li><details open=""><summary>Prove scritte </summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8110-b3f5-d27e384c23e9" class="">Le prove scritte sono fortemente raccomandate dal C.C.L.M.”C” per tutti i corsi, come forma di valutazione riproducibile e oggettiva e di “allenamento” e per i test d’ingresso alla Scuole di Specializzazione che sono esclusivamente basati su prove scritte.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81e8-9335-c42d13fedb67" class=""><mark class="highlight-yellow"><strong>Una prova scritta si compone di un numero congruo di domande a scelta multipla (eventualmente con risposta motivata) e/o a tipo Vero/Falso e/o a risposta aperta breve</strong></mark> adatto a valutare la maggior parte del programma del Corso anche e specialmente in rapporto alla multidisciplinarità dei Corsi Integrati. </p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8175-8127-d0129b143938" class="">La prova scritta deve intendersi superata se lo studente ha risposto a una percentuale di domande prefissata dalla Commissione (in genere il 50%, con eventuali fattori di correzione), e/o a un lotto predeterminato di domande-soglia. Le modalità di superamento della prova devono essere esplicitate in anticipo agli studenti specie per quanto riguarda la multidisciplinarità del compito e le eventuali soglie di sbarramento in rapporto alle varie discipline dei corsi integrati.</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8150-8bbc-f9b00ba954c0" class="toggle"><li><details open=""><summary>Prove orali</summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8100-93df-ce22a6fa2b32" class="">La <strong>prova orale</strong>, qualora prevista dal corso integrato,<strong> </strong>contribuisce al voto finale, tenendo in debito conto i risultati delle eventuali prove scritta e pratica. Nei corsi integrati, la prova orale deve avere carattere interdisciplinare e vagliare non solo l’acquisizione di competenze conoscitive e la capacità di interpretare dati, ma anche la capacità di risolvere problemi e prendere decisioni.</p></div></details></li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-8189-83c6-f56863eb0bad" class="numbered-list" start="2"><li>prove pratiche (per la valutazione delle competenze cliniche e delle capacità relazionali)<div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81ed-9ff4-f67a81d020f4" class="toggle"><li><details open=""><summary>Prove pratiche</summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8136-8680-e4b93cac266e" class="">Le<strong> prove pratiche</strong> sono da ritenersi obbligatorie per tutti i corsi che prevedono laboratori di attività pratiche o attività didattiche professionalizzanti. La prova pratica può assumere le caratteristiche dell’Esame Clinico Obiettivo Strutturato (OSCE) o di una prova pratica strutturata da svolgersi in ambiente di simulazione durante le sessioni di esame. L’elenco delle abilità essenziali di ciascun corso verrà comunicato formalmente agli studenti tra gli obiettivi del corso. L’acquisizione da parte dello studente delle abilità essenziali di ciascun Corso Integrato è certificata dal tutor in sede di “prova pratica” e annotata sul libretto diario delle abilità pratiche. La prova pratica può limitarsi alla verifica “a campione” dell’acquisizione di un numero limitato di abilità essenziali, scelti di volta in volta dalla Commissione d’esame tra quelle proprie del corso.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81ac-b811-c34cf7a39157" class="">Per sostenere l’esame di profitto finale del corso integrato (esame scritto e/o orale), ogni studente deve dimostrare di aver superato la prova pratica sulle abilità essenziali relative al corso.11</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-814c-8cdb-ebdbefe477ff" class="">Una volta superate, la prova pratica decade qualora lo studente non si presentasse all’esame finale nella stessa sessione. Il risultato della prova pratica può essere invece mantenuto nel caso lo studente, presentatosi all’esame finale nel corso della stessa sessione, non lo superasse.</p></div></details></li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-8129-9489-d4d3d7d04483" class="numbered-list" start="3"><li>prove di simulazione nello skill lab (per la valutazione della abiltà manuali),</li></ol></div></div></p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-818d-b914-deeafb84d686" class="">anche se consistenti in fasi successive del medesimo esame, queste modalità sono tutte consentite e anzi fortemente consigliate al fine di valutare i diversi ambiti (conoscenze, competenze cliniche e relazionali e abilità) di cui una disciplina è in genere costituita.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-816f-8715-f1b29c5c3dd7" class="">Il carattere oggettivo e pertinente delle prove di valutazione è perseguito al massimo e potrebbe essere oggetto di verifica da parte della CTP.</p></div></details></li></ul></div></details></li></ul></div></div></p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8191-8d03-c208498ded44" class="">Il numero complessivo degli esami curriculari non può superare quello dei corsi ufficiali stabiliti dall’ordinamento ed è in numero di 36 nei sei anni di corso.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81d3-9b97-db7626f73e38" class="">Il CCLM, su indicazione della CTP, stabilisce le tipologie e il numero delle prove di esame necessarie per valutare l&#x27;apprendimento degli Studenti nonché, su proposta dei Coordinatori dei Corsi, la composizione delle relative Commissioni.</p></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-819c-b028-dd5839ae3ed6" class="toggle"><li><details open=""><summary>Crediti formativi universitari (CFU) e obsolescenza dei crediti</summary><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8157-8006-fd0626744e28" class="toggle"><li><details open=""><summary><strong>CFU - Crediti formativi universitari</strong></summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8126-8487-d0f6af16d0af" class="">L&#x27;unità di misura del lavoro richiesto allo studente per l&#x27;espletamento di ogni attività formativa prescritta dall&#x27;Ordinamento didattico per conseguire il titolo di studio è il Credito Formativo Universitario (CFU).</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-816a-aea9-db8c91a1e043" class=""><mark class="highlight-yellow"><strong>A ogni CFU corrisponde un impegno-studente di 25 ore,</strong></mark> di cui di norma non più di 12 ore di lezione frontale (attività formative di base), oppure 12,5 ore di didattica teorico-pratica (attività formative caratterizzanti e affini), oppure 25 ore di impegno all&#x27;interno della struttura di riferimento e/o del territorio (attività formative professionalizzanti, elettive, per la prova finale).</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81b9-9d2a-c7dcf290a624" class="toggle"><li><details open=""><summary>Obsolescenza dei crediti</summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8130-95ce-c3d5feb94ec8" class="">Dal Regolamento Didattico dei Consigli di Corso di Laurea Magistrale in Medicina e Chirurgia: Gli studenti fuori corso iscritti a Corsi di studio di vecchio ordinamento decadono dalla qualità di studente <mark class="highlight-yellow"><strong>se non sostengono esami per otto anni accademici consecutivi</strong></mark>, sia per gli studenti a tempo pieno che per quelli a tempo parziale.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81ef-b006-f8fc6669dc53" class=""><mark class="highlight-yellow"><strong>Gli studenti fuori</strong></mark> corso iscritti a tempo pieno o a tempo parziale a Corsi di studio di Ordinamento ex D.M. 509/99 e D.M. 270/04 <mark class="highlight-yellow">devono superare le prove mancanti</mark> al completamento della propria carriera universitaria <mark class="highlight-yellow">entro un termine pari al doppio della durata normale del Corso di studio</mark>, se non altrimenti stabilito dai regolamenti didattici di Facoltà [esempio per studente a tempo pieno: uno studente iscritto ad un Corso di laurea magistrale deve superare le prove previste dal suo corso entro 6 anni (durata legale del Corso) + 12 (il doppio della durata legale)<mark class="highlight-yellow"><strong> quindi entro 18 anni complessivi</strong></mark>]. </p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81e3-8ed8-da32f0847f15" class="">La sospensione della frequenza per un numero di anni superiore a sei impone l&#x27;iscrizione ad un anno di corso deliberato dal competente Consiglio della Struttura didattica, sia per gli studenti a tempo pieno che per quelli a tempo parziale.</p></div></details></li></ul></div></details></li></ul></div></div></details></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8146-8add-e14de2ade061" class="toggle"><li><details open=""><summary><strong>Appelli straordinari</strong></summary><div style="display:contents" dir="ltr"><figure class="block-color-yellow_background callout" style="white-space:pre-wrap;display:flex" id="2b806772-f7fb-8147-a695-ecb1bf9c1c3e"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%">Gli appelli straordinari sono per definizione al di fuori del periodo dedicato agli appelli ordinari. Il calendario degli esami sarà pubblicato con adeguato anticipo nella pagina web del corso di laurea. Le date per tutti gli appelli d’esame (non straordinari) sono reperibili su INFOSTUD. </div></figure></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-819e-981e-daa14a014688" class="">Sono riservati a studenti <strong>fuoricorso</strong>, come riportato nella carta dei diritti dello studente MUR e nella<a href="https://www.uniroma1.it/it/content/esami-di-profitto"> carta dei diritti approvata da Sapienza.</a> </p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-819d-b347-c26d9dea9e61" class=""><strong>Tuttavia la CTP estende tali appelli straordinari anche a </strong><div class="indented"><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-81b9-99d2-f0ccbcc7d1d8" class="numbered-list" start="1"><li><strong>studenti del VI anno </strong>che abbiano assistito a tutte le lezioni</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-81b8-b93c-eb4486a40741" class="numbered-list" start="2"><li><strong>studenti genitori e le studentesse in stato di gravidanza</strong><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8146-a488-c322e8c35789" class="">Gli appelli straordinari per i suddetti studenti possono essere programmati in qualunque momento dell’anno accademico anche durante i periodi dedicati all’attività didattica, previa richiesta da parte degli studenti al coordinatore di corso integrato che avrà cura di verificare la documentazione certificante l’appartenenza dello studente alle suddette categorie.</p></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-8189-90c8-fe51e108254f" class="block-color-orange_background numbered-list" start="3"><li><strong>studenti IN CORSO</strong>, allo scopo, ad esempio, di facilitare il superamento delle propedeuticità culturali. <div style="display:contents" dir="auto"><p id="2b806772-f7fb-8132-b0b1-d97eea2ccd7f" class="block-color-orange_background">Questi appelli straordinari aggiuntivi possono essere programmati, sempre previa richiesta da parte degli studenti al coordinatore di corso integrato <strong>esclusivamente</strong> <strong>nei periodi liberi da attività didattica</strong> e quindi solo durante le vacanze di Natale o di Pasqua identificati secondo il calendario accademico. </p></div></li></ol></div></div></p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-819f-bdbf-fde577712b6e" class="">al fine di agevolare gli studenti <mark class="highlight-yellow"><strong>al recupero di eventuali esami arretrati</strong></mark> la CTP decide di adottare le seguenti regole:<div class="indented"><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-814e-ae5d-db0587f9e1fe" class="bulleted-list"><li style="list-style-type:disc">Accettare richiesta di appelli straordinari (<em>vedi paragrafo successivo</em>)<mark class="highlight-yellow"><strong> solo se fatta da almeno 5 studenti, non necessariamente fuoricorso, </strong></mark>tenendo conto che l’accettazione di tale richiesta è una <mark class="highlight-yellow"><strong>prerogativa insindacabile</strong></mark> del presidente della commissione d’esame o di un suo delegato tra i docenti del corso, una volta verificata la possibilità di formare una commissione di esame valida.</li></ul></div></div></p></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8135-8c5e-f4ec289c1419" class="bulleted-list"><li style="list-style-type:disc"><strong> </strong>Calendarizzare gli appelli straordinari al di fuori del periodo di lezioni ordinarie</li></ul></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81b7-a55e-d8da3a58c266" class="">Tutti gli appelli entro il 15 gennaio si riferiscono all’AA precedente.</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8169-9b35-f4bb6bb23bcf" class="toggle"><li><details open=""><summary><mark class="highlight-red"><strong>Requisiti per sostenere gli esami - propedeuticità. </strong></mark></summary><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-813a-8240-f7fa4ec315fd" class="toggle"><li><details open=""><summary>Propedeuticità temporali</summary><div style="display:contents" dir="ltr"><figure id="2b806772-f7fb-8146-8210-fb9c05a414a0" class="image"><a href="Screenshot_2024-06-18_alle_16.17.40.png"><img style="width:653.9375px" src="Screenshot_2024-06-18_alle_16.17.40.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure class="block-color-yellow_background callout" style="white-space:pre-wrap;display:flex" id="2b806772-f7fb-811a-8238-ced6edf88a5d"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%">è consentito il passaggio da un anno al successivo a prescindere dal numero di esami sostenuti, ma <strong>la possibilità di sostenere gli esami per gli anni successivi è determinata dalle regole</strong> di cui alla tabella, </div></figure></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8148-920d-e7ba817ae586" class="toggle"><li><details open=""><summary>Propedeuticità culturali</summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81ad-80df-eed352e87c8e" class="">La propedeuticità culturale esprime la necessità di aver sostenuto e superato un esame precedente per sostenere un esame successivo. </p></div><div style="display:contents" dir="ltr"><figure id="2b806772-f7fb-813a-b56f-f98d06dd06de" class="image"><a href="Screenshot_2024-06-18_alle_16.23.20.png"><img style="width:653.984375px" src="Screenshot_2024-06-18_alle_16.23.20.png"/></a><figcaption>Tabella delle propedeuticità culturali</figcaption></figure></div></details></li></ul></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81f9-97a7-d14967461acf" class="">Dato che la verifica del rispetto della propedeuticità viene - generalmente - effettuata nel momento in cui si richiede un certificato degli esami sostenuti o nel momento in cui si chiede di sostenere l&#x27;esame di laurea, è interesse, oltre che responsabilità, dello studente il rispetto delle norme sopra riportate.</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8104-8825-f3b7ace7295d" class="toggle"><li><details open=""><summary>Commissione d’esame</summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81e7-bc67-dbcde5af6374" class=""><strong>La Commissione di esame è costituita dai Docenti impegnati nel Corso integrato, dai Cultori della Materia ed è presieduta dal Coordinatore del Corso integrato.</strong></p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8185-9e44-fd7b78367dbf" class="">Nel caso di assenza di uno o più componenti di una Commissione alla data di un appello d’esame, il Presidente della Commissione può disporre la sostituzione dei membri ufficiali con i membri supplenti della stessa, tutti <em><strong>esclusivamente scelti tra i docenti del Corso o tra i Cultori della Materia ufficialmente inseriti nel Corso</strong></em>.</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8184-8dd4-d2f75e3b67fc" class="toggle"><li><details open=""><summary>Esami integrati</summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81a5-96d3-ec66a055ff5b" class="">Il superamento degli esami integrati nel CLMMC C richiede di sostenere e superare con valutazione idonea tutte le parti di cui è composta la prova d’esame, e.g. diversi colloqui, ognuno dei quali facente riferimento a una singola materia tra quelle di cui è composto il corso integrato. </p></div><div style="display:contents" dir="ltr"><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="2b806772-f7fb-815a-aba9-c9688175a7f1"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81a4-a9ef-f3088f948316" class="">Esempio: l’esame di Patologia degli organi di senso si compone di 4 colloqui: Oftalmologia, Otorinolaringoiatria, Chirurgia Maxillo-Facciale e Odontostomatologia. Ciascuno di questi, in data d’esame, va sostenuto e superato. </p></div></div></figure></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8171-9d3d-c122a5081abe" class="">Non è possibile superare l’esame parzialmente, ovvero non è possibile, al mancato superamento di una o più parti, conservare la valutazione delle restanti per i successivi appelli o sessioni d’esame. Il mancato superamento di una parte comporta quindi il mancato superamento dell’intero esame. </p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81ae-8dce-c057660f02cc" class="">Il candidato dovrà pertanto, nelle successive occasioni, sostenere l’esame integralmente. </p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8117-bc36-d51d1e858053" class="toggle"><li><details open=""><summary>Erogazione didattica per l’AA 23-24 e coordinatori di corso integrato</summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81bf-9304-de4e3148d272" class="">
+</p></div></details></li></ul></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

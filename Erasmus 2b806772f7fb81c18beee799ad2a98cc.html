@@ -1,0 +1,713 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Erasmus</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="2b806772-f7fb-81c1-8bee-e799ad2a98cc" class="page sans"><header><img class="page-cover-image" src="rr_page-0001%204.jpg" style="object-position:center 50%"/><div class="page-header-icon page-header-icon-with-cover"><span class="icon">🌎</span></div><h1 class="page-title" dir="auto">Erasmus</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="ltr"><figure class="block-color-yellow_background callout" style="white-space:pre-wrap;display:flex" id="2b806772-f7fb-8119-887a-f96b2751d51f"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%">L’obiettivo del programma ERASMUS+ è di promuovere la mobilità individuale per l’apprendimento, con l’obiettivo di accrescere le opportunità di formazione all’estero per gli studenti, acquisendo le abilità necessarie per favorire la transizione verso il mondo del lavoro. Gli studenti candidati possono  svolgere mobilità Erasmus+ <strong>per un periodo complessivo che non superi i 24 mesi</strong> <strong>per ogni ciclo di studi. </strong></div></figure></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8141-9a5e-c10d5f33c42f" class="toggle"><li><details open=""><summary>Requisiti </summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81d6-8ec3-f2cac7d5cee8" class="">Le borse di mobilità potranno essere assegnate solo agli studenti:</p></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81d1-95ba-fd93a31d543b" class="bulleted-list"><li style="list-style-type:disc">iscritti almeno al II anno di corso, </li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81e9-a2d3-d3fb8be00410" class="bulleted-list"><li style="list-style-type:disc">che abbiano acquisito un <mark class="highlight-yellow"><strong>numero di CFU non inferiore ad 1/5</strong></mark> di quelli acquisibili fino alla data di scadenza del bando (e per anni successivi, aver sostenuto tutti gli esami del I anno). </li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81a2-b0c3-c00aae5311ea" class="bulleted-list"><li style="list-style-type:disc">Erasmus considera di fondamentale importanza il possesso dei requisiti linguistici per lo svolgimento di una mobilità di qualità.</li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81be-8142-c2d68dd5a8e2" class="toggle"><li><details open=""><summary>Criteri per la selezione </summary><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-8192-887e-c7617d20d0bf" class="numbered-list" start="1"><li><mark class="highlight-yellow"><strong>Numero degli esami sostenuti</strong></mark> al momento della domanda fino all’anno di corso in cui si è iscritti, escluso le idoneità <div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8189-954f-da52037c9785" class="numbered-list" start="1"><li> (punteggio max 5)</li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-8191-ab5d-c259376e5c29" class="numbered-list" start="2"><li><mark class="highlight-yellow"><strong>Media aritmetica precisa (con due decimali)</strong></mark> dei voti degli esami superati, considerando 30 e lode = 31. <div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-816a-b5ad-d96516dc6178" class="numbered-list" start="1"><li>In riferimento a questo requisito il punteggio complessivo (punteggio max 5) viene calcolato utilizzando la seguente formula: 5 x (media dei voti) /31.</li></ol></div></li></ol></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81a0-8ac0-e56a406d5d63" class="">Per gli studenti iscritti al Corso di Laurea Magistrale in Medicina e Chirurgia<mark class="highlight-yellow"><strong> è obbligatorio indicare il Corso di Laurea (A-B-C-D-E-F). </strong></mark></p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-817a-8008-dcfdf9df17fb" class="">È altresì obbligatorio <mark class="highlight-yellow"><strong>dichiarare nel modulo ordinamento</strong></mark> (come specificato nell’art. 7.2) e <mark class="highlight-yellow"><strong>l’anno di prima immatricolazione </strong></mark>al corso di Laurea in cui si è iscritti al momento della domanda, che sarà utilizzato per calcolare gli anni effettivi d’iscrizione.</p></div><div style="display:contents" dir="ltr"><figure class="block-color-yellow_background callout" style="white-space:pre-wrap;display:flex" id="2b806772-f7fb-8166-af02-d704193909d5"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%">Il punteggio massimo raggiungibile dallo studente è 10.</div></figure></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-819c-a435-d1362c5b6e89" class="toggle"><li><details open=""><summary>Contributi economici alla mobilità </summary><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-81cb-8c9b-f46145d733b8" class="numbered-list" start="1"><li>Contributi europei <div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8148-8ede-db390ee193c1" class="numbered-list" start="1"><li>Il contributo per la mobilità è da intendersi come un <strong>supporto economico per le maggiori spese</strong> legate al soggiorno all&#x27;estero: <mark class="highlight-yellow"><strong>non sono quindi finalizzati a coprire per intero le spese sostenute.</strong></mark></li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-81da-b518-d5f80bf73a04" class="numbered-list" start="2"><li>La fruizione del contributo Erasmus+ è incompatibile con ulteriori sovvenzioni derivanti da altri programmi/azioni finanziati dall’Unione Europea. </li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-818b-9f01-c9b7aefcdf8a" class="numbered-list" start="3"><li><mark class="highlight-yellow"><strong>L’importo del contributo varia a seconda del Paese di destinazione</strong></mark>,<mark class="highlight-yellow"><strong> rapportato al costo della vita del Paese di destinazione</strong></mark> e ai giorni di frequenza certificati dall’Ateneo partner:<div style="display:contents" dir="ltr"><figure id="2b806772-f7fb-811f-a3c9-feb989c9d964" class="image"><a href="Screenshot_2024-06-23_alle_17.29.12.png"><img style="width:768px" src="Screenshot_2024-06-23_alle_17.29.12.png"/></a></figure></div></li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-81cc-b27e-fcebbb9417e5" class="numbered-list" start="4"><li>In caso di esaurimento dei fondi Erasmus+ o qualora lo studente fruisca di contemporanea assegnazione di altri finanziamenti di ateneo o comunitari, sarà possibile attribuire allo studente lo status di “Erasmus <em>zero eu-grant”: </em>in tal modo lo studente potrà fruire delle agevolazioni legate alla mobilità, senza percepire il contributo comunitario.</li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-81e5-ab8d-e6470377b38f" class="numbered-list" start="2"><li>Contributi integrativi Sapienza e MUR per condizioni economiche svantaggiate <div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-81b5-a0b0-fb695a6374c6" class="numbered-list" start="1"><li></li></ol></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-818a-8922-feeaf49cb236" class="">I beneficiari di mobilità potranno ricevere, in aggiunta al contributo UE, ulteriori contributi integrativi</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-819a-abcf-cd5a540d4603" class="">da parte di Sapienza e del Ministero dell’’Università e della Ricerca (M.U.R.). L’assegnazione del</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-814f-b01e-d5372861c572" class=""><strong>contributo M.U.R.</strong> sarà graduata <strong>in base alla condizione economica dello studente</strong> che è obbligato</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81da-9960-f69b6422affb" class="">a comprovarla tramite ISEE (ISEE per il diritto allo studio universitario DPCM 159/2013). <strong>Il dato</strong></p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8110-b3f4-fe23342ccb35" class=""><strong>dovrà essere disponibile su Infostud </strong>prima dell’accettazione dei termini del Contratto finanziario e</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81fd-a7aa-cd0735b32908" class="">comunque non oltre la scadenza riportata sul bando. in caso contrario la quota ministeriale non potrà</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8157-a728-e59312a4bfd7" class="">essere attribuita. I contributi M.U.R. potranno essere erogati solo qualora lo studente abbia rinnovato</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-816f-87d9-f9c8f5792524" class="">l’iscrizione a Sapienza per l’a.a. di riferimento salvo che si trovi nella condizione di laureando.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81b9-b99d-dab85e318e83" class="">● Tutti gli studenti che <strong>a qualunque titolo siano esonerati dal presentare l’ISEE</strong> ai fini del</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-811f-8a20-cb32823db29a" class="">pagamento delle tasse, <strong>per beneficiare del contributo integrativo M.U.R., dovranno</strong></p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8133-a503-e11eaac154f0" class=""><strong>comunque richiedere l’ISEE per il diritto allo studio universitario</strong>;</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81ed-94a8-e93ffd946d5c" class="">● I contributi M.U.R. <strong>non verranno erogati</strong> <strong>agli studenti che risultino iscritti oltre il primo anno</strong></p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81aa-b64f-e457313eceec" class=""><strong>fuori corso </strong>(per il conteggio si farà riferimento all’anno d’immatricolazione a Sapienza, anche in</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8189-bddc-ece3bba21eec" class="">caso di trasferimento di corso).</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8159-add8-cbb7fe270513" class="">Per i partecipanti con residenza fiscale all’estero il contributo M.U.R. sarà differenziato in base alle</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8133-9de8-e23ccc613e61" class="">fasce contributive del Paese di appartenenza, in base alla delibera del Consiglio di Amministrazione</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81e8-9b3f-f1a1395dfe09" class="">n. 455<strong>/</strong>2022 del 19.12.2022.</p></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-8173-9c76-d44f741fd15b" class="numbered-list" start="3"><li>Integrazioni per studenti diversamente abili e/o con esigenze speciali <div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8111-abcf-f2607e0d2605" class="numbered-list" start="1"><li></li></ol></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81db-8767-c4de9c9303f0" class="">Al fine di consentire una più ampia partecipazione alla mobilità da parte degli studenti, <strong>l’Agenzia</strong></p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8176-a8cb-d9931cba9de6" class=""><strong>Nazionale Erasmus+ INDIRE, eroga ulteriori fondi destinati al sostegno degli studenti</strong></p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8146-8e47-cda759012310" class=""><strong>diversamente abili e/o con esigenze speciali. </strong>Gli studenti interessati dovranno segnalare la</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-811c-bc1c-e4891ba315ba" class="">disabilità/esigenza speciale, <strong>sia in fase di candidatura sia in fase di accettazione della mobilità.</strong></p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81b7-9d65-d4b763ae2482" class="">Gli studenti che intendano usufruire del contributo esigenze speciali riceveranno informazioni circa</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-819e-bf11-c0b2ac5fc80a" class="">le modalità di richiesta non appena l’Agenzia Nazionale Erasmus+ INDIRE fornirà dettagli, la nota</p></div></li></ol></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8105-a816-e790e8adf9fa" class="toggle"><li><details open=""><summary><strong>Learning agreement</strong></summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-812a-942e-e6475d42cc4e" class="">I beneficiari di mobilità, devono compilare il piano di studio ufficiale <strong>Learning Agreement (L.A.) </strong>con cui <mark class="highlight-yellow"><strong>si definisce l’attività didattica da svolgere all’estero e che garantisce il riconoscimento dei crediti ottenuti con il superamento degli esami/ricerca tesi all’estero.</strong></mark> <strong>La definizione e la conseguente approvazione del L.A. sono obbligatorie e vincolanti ai fini della fruizione della mobilità, </strong><mark class="highlight-yellow"><strong>pena l’esclusione dalla fruizione della mobilità.</strong></mark><mark class="highlight-yellow"> </mark></p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-817c-8cfd-d9ea7f8d1931" class="">Il L.A. dovrà prevedere esami o attività didattiche finalizzate al conseguimento e <mark class="highlight-yellow">riconoscimento di </mark><mark class="highlight-yellow"><strong>almeno 6 CFU </strong></mark>(non meno di 3 CFU in caso di mobilità per sola ricerca tesi).<strong> </strong></p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8132-b06e-e2ae9fa3f0df" class=""><strong>Lo studente che non soddisferà tali condizioni,</strong> se assegnatario di contributo M.U.R., <strong>sarà tenuto a restituire totalmente tale contributo.</strong></p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81d2-ad8d-db4aad0e7a43" class="">Al termine della mobilità, <strong>lo studente dovrà obbligatoriamente</strong><mark class="highlight-yellow"><strong> avviare la procedura di riconoscimento in carriera dell’attività accademica</strong></mark> o <strong>di ricerca</strong> svolta presso l’ateneo estero. La procedura digitalizzata dovrà essere completata <strong>esclusivamente tramite la pagina personale Erasmus.</strong> In caso contrario, lo studente sarà tenuto alla restituzione totale del contributo M.U.R.</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8184-848e-f9c873cec8b0" class="toggle"><li><details open=""><summary>Informazioni procedurali generali </summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8176-97f2-db129b8ff6c5" class="">Per poter formulare il piano di studio da svolgere presso l’Università di destinazione, gli studenti<br/>dovranno consultare, prima di presentare la candidatura, le informazioni disponibili sulle pagine web<br/>delle sedi ospitanti. Tali informazioni saranno vincolanti anche ai fini dell’assegnazione della<br/>mobilità.<br/>Gli studenti Erasmus, alla fine dei corsi, dovranno sostenere gli esami come previsto dall’Ateneo<br/>ospitante. Il riconoscimento delle attività didattiche svolte avverrà come indicato dalla Facoltà e dal<br/>“Regolamento per la Mobilità studentesca e il riconoscimento di periodi di studio e formazione<br/>all’estero”. Gli esami sostenuti all’estero dovranno essere convalidati nel rispetto degli eventuali<br/>vincoli di propedeuticità previsti dall’ordinamento del proprio corso di Laurea.<br/>Lo studente dovrà informarsi autonomamente in merito alle eventuali opportunità di alloggio offerte<br/>dalle Università ospitanti. Dovrà, altresì, informarsi in merito a:<br/>● Assistenza sanitaria nel Paese ospitante, rivolgendosi alla propria ASL o alle rappresentanze<br/>diplomatiche e consultando il link: <a href="http://www.salute.gov.it/">http://www.salute.gov.it/</a>;<br/>● Modalità d’ingresso nel Paese ospitante, se cittadino non comunitario rivolgendosi per tempo<br/>alle rispettive rappresentanze diplomatiche (Ambasciate e Consolati). La legislazione e la normativa,<br/>che regolano l’ingresso degli studenti non comunitari nei Paesi partecipanti al Programma Erasmus+,<br/>sono legate alla nazionalità di tali studenti: è responsabilità dello studente raccogliere, con il<br/>necessario anticipo, le informazioni e procurarsi i documenti che consentiranno l’ingresso e la<br/>permanenza nel Paese di destinazione.<br/>28<br/>L’assicurazione per gli infortuni e la responsabilità civile di cui lo studente beneficia automaticamente<br/>con l’iscrizione a Sapienza viene estesa, con le stesse modalità, per tutto il periodo di permanenza<br/>all’estero presso l’Istituzione ospitante <a href="https://www.uniroma1.it/it/node/24654">https://www.uniroma1.it/it/node/24654</a>.<br/>Si raccomanda tuttavia di valutare l’opportunità di stipulare una copertura assicurativa ulteriore per<br/>viaggio e spese mediche non coperte dalla tessera europea TEAM. Si raccomanda, inoltre, di<br/>iscriversi sul sito del MAECI gestito dall&#x27;Unità di Crisi “Dove siamo nel mondo”<br/>(<a href="http://www.dovesiamonelmondo.it/">www.dovesiamonelmondo.it</a>), indicando chiaramente i dati richiesti: nominativi, città/paese,<br/>università di destinazione, recapiti aggiornati e periodo di permanenza.</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8130-b34f-fdf5a70fb86f" class="toggle"><li><details open=""><summary>Informazioni particolari per le facoltà di area medica </summary><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-816a-8d83-c419899f1dcc" class="numbered-list" start="1"><li>Gli studenti Erasmus sono <mark class="highlight-yellow"><strong>esonerati dalle frequenze</strong></mark> delle lezioni frontali e dalle ADP/APP relative ai corsi che vengono svolti nel periodo di loro permanenza all’estero; pertanto, i docenti interessati sono tenuti ad esaminarli in quanto le presenze sono preventivamente convalidate dalla frequenza all’estero. </li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-813f-83c1-d9e943606b6e" class="numbered-list" start="2"><li>Anche in mancanza di una corrispondenza di ordinamenti con le Università Europee/extra Europee coinvolte nel Programma Erasmus, lo studente ha la possibilità di <mark class="highlight-yellow"><strong>sostenere all’estero esami che corrispondono solo ad alcune parti dei nostri corsi integrati (moduli)</strong></mark>, con l’obbligo di integrare la parte mancante al rientro in Sapienza <strong>e solo dopo che si sia conclusa la procedura di convalida online.</strong></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-8102-b300-fb812d0d04cf" class="numbered-list" start="3"><li>In caso di esami parziali, nella stesura del Learning Agreement lo studente dovrà indicare nell’apposita colonna i moduli che effettuerà all’estero e i relativi CFU parziali - previsti dall’ordinamento didattico di sua afferenza.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-81cd-b794-c31835f8e6b0" class="numbered-list" start="4"><li>Gli studenti possono <mark class="highlight-yellow"><strong>sostenere all’estero gli esami degli anni successivi a quello di iscrizione, salvo il rispetto delle propedeuticità</strong></mark><strong> previste nell’ordinamento didattico di appartenenza </strong>(es: uno studente iscritto al IV° anno potrà effettuare all’estero esami compresi nell’ordinamento didattico del suo corso di Laurea del V° e VI° anno).</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-8110-be71-f8d52800e8f8" class="numbered-list" start="5"><li>Gli studenti non possono sostenere all’estero gli esami di Medicina Legale e di Sanità Pubblica.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-81f5-9e03-df5f87750231" class="numbered-list" start="6"><li>Durante il soggiorno all’estero lo studente ha la facoltà di<mark class="highlight-yellow"><strong> ritornare temporaneamente</strong></mark> per sostenere esami presso la Sapienza, solo ed esclusivamente <mark class="highlight-yellow"><strong>durante i periodi di interruzione dell’attività didattica stabiliti dalle sedi ospitanti </strong></mark>e dimostrabili tramite documentazione ufficiale rilasciata dalla sede straniera.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-8162-ab98-dfc19839cad1" class="numbered-list" start="7"><li>Lo studente può <mark class="highlight-yellow"><strong>sostenere all’estero un numero massimo di esami corrispondenti a 60 CFU/anno accademico</strong></mark> relativi all’ordinamento di appartenenza, pari a 30 CFU/semestre.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-8187-a024-f9c754a3730d" class="numbered-list" start="8"><li>Riguardo gli internati elettivi, vengono riconosciuti i CFU nella misura prevista dall’ordinamento didattico vigente. È importante tener conto che si possono assegnare per ADE al massimo 2 CFU per anno, ovvero 1 a semestre e comunque in misura non superiore a quelli espressamente indicati negli ordinamenti.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-81a1-83a4-de32c5384c6f" class="numbered-list" start="9"><li>Gli studenti <mark class="highlight-yellow"><strong>possono decidere di non procedere alla convalida di uno o più esami sostenuti all’estero,</strong></mark> inseriti nel documento ufficiale “transcript of records” rilasciato dalla sede ospitante. Per la procedura di annullamento lo studente dovrà seguire la procedura online disponibile sulla propria pagina personale.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-8171-ac48-cf4859e2bd8d" class="numbered-list" start="10"><li>La votazione del tirocinio svolto all’estero può valere come voto di esame solo nei casi in cui la Facoltà ospitante riconosca questa modalità (tirocinio con valutazione finale) come esclusiva per tutti gli studenti, in assenza di normale attività didattica frontale e relativo esame finale formale. <div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8151-aa82-c7b5e327fd3d" class="numbered-list" start="1"><li>Ogni singolo tirocinio potrà essere utilizzato per la convalida di un unico esame, intero o parziale.</li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-81f7-9ec5-db6777289912" class="numbered-list" start="11"><li><mark class="highlight-yellow"><strong>L’esperienza Erasmus è stata inserita nella valutazione della tesi finale di laurea:</strong></mark> nel calcolo delle mensilità, un mese è calcolato con il superamento del 16mo giorno di mobilità.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-81e3-9c97-fd0879d594be" class="numbered-list" start="12"><li>Gli studenti che intendono svolgere attività di ricerca per tesi di laurea <mark class="highlight-yellow"><strong>devono indicare l’argomento della ricerca e ottenere l’approvazione del relatore italiano e l’indicazione del correlatore estero.</strong></mark> Si riconoscono i crediti previsti per la prova finale dall’ordinamento didattico dei Corsi di Laurea Magistrale a ciclo unico in Medicina e Chirurgia per un massimo di 12 CFU;</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-816b-aefc-cc424d35f90f" class="numbered-list" start="13"><li>Per gli studenti di Medicina e Chirurgia che usufruiscono di una borsa di mobilità Erasmus durante il loro 5° o 6° anno <mark class="highlight-yellow"><strong>le attività formative pratiche svolte all’estero possono essere riconosciute e convalidate come Tirocinio Pratico-Valutativo per Esame di Stato (TPVES)</strong></mark> per l’abilitazione alla professione tramite le stesse modalità di trasferimento crediti ad oggi in vigore purché siano soddisfatte le seguenti condizioni:<div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-81e8-9e9d-e6b0dc984b6f" class="numbered-list" start="1"><li>Inserimento dei tirocini pratico-valutativi all’interno del Learning Agreement;</li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8122-a2f1-d9ac690f4eda" class="numbered-list" start="2"><li>Compilazione in ogni suo campo del libretto di valutazione da parte del Tutor in Università ospitante;</li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8161-b2a2-ef216d539b24" class="numbered-list" start="3"><li>Certificazione dell’avvenuto svolgimento e valutazione dei tirocini nel Transcript of Records o, nel caso in cui ciò non sia possibile, tramite trasmissione formale della certificazione agli Uffici competenti (Relazioni Internazionali, Didattica) da parte degli Uffici preposti dell’Università ospitante;</li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8181-bb98-e3e97f5f2d65" class="numbered-list" start="4"><li>Le attività pratiche relative alla Medicina del territorio NON possono essere svolte all’estero;</li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-8106-90b9-da8ed1a387a8" class="numbered-list" start="14"><li><strong>Gli esami sostenuti parzialmente in Erasmus possono essere integrati in Sapienza solo al termine del periodo di mobilità e soprattutto dopo la conclusione della procedura di convalida online.</strong><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8120-b4da-dd96ff7a7c69" class="">Al termine della procedura di convalida online lo studente riceverà un certificato ufficiale con i voti degli esami interi e parziali svolti in Erasmus convertiti in trentesimi dal RAM di corso di Laurea.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-813a-9c10-db2e5de193a9" class="">La procedura di convalida online prevede che gli esami interi siano verbalizzati immediatamente su INFOSTUD, mentre gli esami parziali rimangono in sospeso e ancoraprenotabili.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8152-849a-ff40ba6fbf47" class="">Per integrare in Sapienza l’esame sostenuto parzialmente in Erasmus, lo studente, dopo essers prenotato regolarmente tramite Infostud, dovrà avere con sé, durante l’esame, il certificato ufficiale di convalida, nel quali risultino i voti in trentesimi degli esami parziali (moduli) ottenuti all’estero, per consentire al docente verbalizzante di mediare i vari voti e procedere con la valutazione complessiva. Così facendo, il docente potrà verbalizzare regolarmente l’intero esame su INFOSTUD.</p></div></li></ol></div></details></li></ul></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

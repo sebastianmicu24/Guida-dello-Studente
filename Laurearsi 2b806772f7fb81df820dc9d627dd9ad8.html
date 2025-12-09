@@ -1,0 +1,714 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Laurearsi</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="2b806772-f7fb-81df-820d-c9d627dd9ad8" class="page sans"><header><img class="page-cover-image" src="rr_page-0001%206.jpg" style="object-position:center 50%"/><div class="page-header-icon page-header-icon-with-cover"><span class="icon">🚨</span></div><h1 class="page-title" dir="auto">Laurearsi</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="ltr"><figure class="block-color-yellow_background callout" style="white-space:pre-wrap;display:flex" id="2b806772-f7fb-8119-8702-e7f141a2e7c2"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%">Per qualunque informazione ulteriore, è consigliabile rivolgersi alla Segreteria Amministrativa, contattandoli alla mail: <a href="mailto:segrstudenti.medicina@uniroma1.it">segrstudenti.medicina@uniroma1.it</a></div></figure></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8168-a853-e43448d247d5" class="toggle"><li><details open=""><summary>Internato ai fini della tesi </summary><div style="display:contents" dir="ltr"><figure class="block-color-yellow_background callout" style="white-space:pre-wrap;display:flex" id="2b806772-f7fb-81e1-a6e0-e3619b5872f3"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%">Lo Studente ha a disposizione 18 crediti finalizzati alla preparazione della tesi di laurea presso strutture universitarie cliniche o di base. Tale attività dello Studente viene definita &quot;Internato ai fini della Tesi”</div></figure></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8187-b0b5-dc7d872c5aa5" class="">questo dovrà essere svolto al di fuori dell’orario dedicato alle altre attività formative, non<br/>dovrà sovrapporsi a quelle a scelta dello studente (ADE) e dovrà essere richiesto, <mark class="highlight-yellow"><strong>di norma, entro il 30 novembre del IV/V anno.</strong></mark></p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-817e-aa7c-c009e878226c" class="">Lo Studente che intenda svolgere l’Internato ai fini della Tesi in un determinato Dipartimento, <mark class="highlight-yellow"><strong>deve presentare al Direttore dello stesso una formale richiesta</strong></mark> corredata del proprio curriculum (elenco degli esami sostenuti e voti conseguiti in ciascuno di essi, elenco delle attività opzionali seguite, stage in laboratori o cliniche o qualsiasi altra attività compiuta ai fini della formazione). </p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81de-b8ac-f47504b7c4b8" class="">Il Direttore del Dipartimento, sentiti i Docenti afferenti e verificata la disponibilità di posti, accoglie la richiesta ed affida ad un Tutor, eventualmente indicato dallo Studente, la responsabilità del controllo e della certificazione delle attività svolte dallo Studente nella struttura. </p></div><div style="display:contents" dir="ltr"><figure class="block-color-yellow_background callout" style="white-space:pre-wrap;display:flex" id="2b806772-f7fb-8155-af9c-c1bf85d4d105"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%">È possibile trovare il modulo sui siti di Dipartimento, o uno generico sul sito del Corso:<br/><a href="https://corsidilaurea.uniroma1.it/sites/default/files/modulointernatotesi_0.pdf">https://corsidilaurea.uniroma1.it/sites/default/files/modulointernatotesi_0.pdf</a> </div></figure></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81de-8211-cbb07c91ceac" class="">L’internato all’estero può, su richiesta, essere computato ai fini del tirocinio per la preparazione della tesi.</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81f6-b22b-cf7da2a0c6f9" class="toggle"><li><details open=""><summary>Domanda di laurea</summary><div style="display:contents" dir="ltr"><figure class="block-color-yellow_background callout" style="white-space:pre-wrap;display:flex" id="2b806772-f7fb-81f7-9904-d903a91c3305"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><strong>LA DOMANDA DI LAUREA POTRÀ ESSERE PRESENTATA SOLO SU INFOSTUD TRAMITE PROCEDURA ONLINE </strong><div style="display:contents" dir="ltr"><figure id="2b806772-f7fb-81f8-9a5f-f212a69b2435"><a href="https://www.uniroma1.it/it/pagina/domanda-di-laurea-online" class="bookmark source"><div class="bookmark-info"><div class="bookmark-text"><div class="bookmark-title">Domanda di laurea online | Sapienza Università di Roma</div><div class="bookmark-description">La domanda di laurea on line si compila sul sistema Infostud dalla funzione Corsi di laurea&gt;Esami&gt;Domanda di laureaCon invio della domanda di laurea on line sei automaticamente prenotato all&#x27;esame di laurea per la sessione che hai scelto.La domanda di laurea dovrà essere accettata dal docente relatore e successivamente dalla segreteria studenti. Puoi verificare su Infostud lo stato della domanda.</div></div><div class="bookmark-href"><img src="https://www.uniroma1.it/favicon.ico" class="icon bookmark-icon"/>https://www.uniroma1.it/it/pagina/domanda-di-laurea-online</div></div></a></figure></div></div></figure></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-816d-b8da-f7a6262c8396" class="">La domanda di laurea va effettuata nei tempi stabiliti, consultabili nel Promemoria Laureandi, pubblicato sul sito del corso di laurea nella sezione laurearsi. </p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-816b-8a2f-e2fc3b732167" class="">Dalla collaborazione tra la Segreteria Didattica e i Rappresentanti degli studenti è stato messo a punto il VADEMECUM LAUREANDI, che puoi trovare qui </p></div><div style="display:contents" dir="ltr"><figure id="2b806772-f7fb-8130-a7b4-c6f467b7f60f"><a href="https://corsidilaurea.uniroma1.it/it/node/2598613" class="bookmark source"><div class="bookmark-info"><div class="bookmark-text"><div class="bookmark-title">VADEMECUM laureandi | Catalogo dei Corsi di studio</div><div class="bookmark-description">IMPORTANTE: Annullamento esami per mancato rispetto dell&#x27;ordine propedeutico e altre irregolarità</div></div><div class="bookmark-href"><img src="https://corsidilaurea.uniroma1.it/favicon.ico" class="icon bookmark-icon"/>https://corsidilaurea.uniroma1.it/it/node/2598613</div></div></a></figure></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-813d-9157-f605f2da8796" class="toggle"><li><details open=""><summary>Esame di laurea </summary><div style="display:contents" dir="ltr"><figure class="block-color-yellow_background callout" style="white-space:pre-wrap;display:flex" id="2b806772-f7fb-8126-801f-eccbc6f63e85"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%">L’esame di Laurea verte sulla discussione di una tesi elaborata in modo originale dallo studente sotto la guida di un relatore; può essere prevista la figura di un docente correlatore e/o di un secondo relatore.</div></figure></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8116-8a96-c82d3eae78b5" class="">L’utilizzazione durante la seduta di laurea di eventuali mezzi tecnici quali diapositive, lucidi, presentazioni in PPT etc. in numero non superiore a 10 “pagine”, dovrà intendersi come ausilio per il laureando a supporto di una migliore comprensione dell’esposizione, pertanto <mark class="highlight-yellow"><strong>non dovrà contenere parti prettamente discorsive, ma unicamente grafici-figure-tabelle, etc.</strong></mark></p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81b6-a92a-c72ab2e6bba5" class="">Per essere ammesso a sostenere l’Esame di Laurea, lo Studente deve:<div class="indented"><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-8159-9ecc-e1d2a115c0d0" class="numbered-list" start="1"><li>aver seguito tutti i Corsi ed avere superato i relativi esami.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-81f5-9bc9-d03327174dc2" class="numbered-list" start="2"><li>aver ottenuto, complessivamente, 360 CFU articolati in 6 anni di corso.</li></ol></div></div></p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81d8-9542-ef2e68f2489e" class="">La tesi cartacea, firmata e timbrata dal Relatore, così come la presentazione in <em>power-point</em> per la discussione della tesi, dovrà essere presentata il giorno stesso della laurea prima dell’inizio della seduta; Il settore Lauree delle Facoltà invierà le indicazioni da seguire a seconda della commissione in cui si viene assegnati, se presieduta dal Preside della Facoltà di Medicina e Odontoiatria o dal Preside della Facoltà di Farmacia e Medicina.</p></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81fc-a7e9-fb9f151cab07" class="toggle"><li><details open=""><summary>Quando ci si laurea </summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-810a-b769-cd4587c9fb5b" class="">L’esame di Laurea generalmente si svolge nei seguenti periodi:<div class="indented"><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-81f3-b0ce-c7b58ece9c26" class="numbered-list" start="1"><li><strong>I sessione (ESTIVA): </strong>GIUGNO, LUGLIO, SETTEMBRE;</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-81c1-8ff9-c4590dc686ef" class="numbered-list" start="2"><li><strong>II sessione (AUTUNNALE): </strong>OTTOBRE, NOVEMBRE;</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-810a-b2e8-e1e74b82794f" class="numbered-list" start="3"><li><strong>III sessione (INVERNALE): </strong>GENNAIO</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-8102-930b-d6929f21dc5c" class="numbered-list" start="4"><li>Può essere prevista un’<strong>ulteriore sessione nel mese di</strong> <strong>MARZO</strong><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-81c5-8209-eb83533f707b" class="numbered-list" start="1"><li>in questo caso gli studenti sono tenuti al pagamento della prima rata di tasse universitarie come previsto dal manifesto degli studi. </li></ol></div></li></ol></div></div></p></div></details></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8169-9288-d1cbc91bfd3a" class="toggle"><li><details open=""><summary>Voto di laurea </summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-813c-986f-c1a830afd4cf" class="">A determinare il voto di laurea, espresso in centodecimi, contribuiscono in modo indicativo i seguenti parametri:</p></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-816d-af71-c4d908c62b12" class="numbered-list" start="1"><li><mark class="highlight-yellow">la </mark><mark class="highlight-yellow"><strong>media aritmetica dei voti</strong></mark> conseguiti negli esami curriculari, espressa in centodecimi - valutazione base, <mark class="highlight-yellow">fino a 110 punti. </mark><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8119-b4de-f114831ff650" class="numbered-list" start="1"><li>Si contano tutte le valutazioni in 30mi degli esami escluse le idoneità. Il punteggio si moltiplica per 110 e si divide per 30. </li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-8132-a13c-de985d00c466" class="numbered-list" start="2"><li>i punti attribuiti dalla Commissione di Laurea in sede di discussione della tesi, per la <mark class="highlight-yellow"><strong>valutazione dell’elaborato della tesi e dello svolgimento della prova finale, </strong></mark> fino ad un <mark class="highlight-yellow">massimo di 7 punti,</mark> sulla base di <div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-814c-907e-d86a891a7499" class="numbered-list" start="1"><li><strong>Tipologia della ricerca</strong> (studio sperimentale; presentazione di casistica; case report; studio compilativo): punteggio massimo 4 punti; il carattere sperimentale della tesi di laurea, che sarà insindacabilmente giudicato dalla commissione, deve essere supportato dalle caratteristiche di originalità e/o innovatività dello studio condotto, oltre che dal rispetto della metodologia scientifica adottata, che deve originare da conclusioni basate su evidenze originali scientificamente valide. <div style="display:contents" dir="auto"><ol type="i" id="2b806772-f7fb-815a-b4a8-eb84573d4c9e" class="numbered-list" start="1"><li>(Possono essere considerate “sperimentali” anche rassegne meta-analitiche, e analisi retrospettive delle casistiche di studi pluricentrici e di ampi database)</li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8144-bf08-e256ddd90682" class="numbered-list" start="2"><li><strong>Qualità della presentazione</strong>: punteggio massimo 1 punto;</li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-81af-a485-e1bc4ace7e52" class="numbered-list" start="3"><li><strong>Padronanza dell’argomento</strong>: punteggio massimo 1 punto;</li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-817b-8029-d4a45a76ee22" class="numbered-list" start="4"><li><strong>Abilità nella discussione</strong>: punteggio massimo 1 punto.</li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-818d-82a2-ed936142532f" class="numbered-list" start="3"><li>i punti attributi per la durata del corso <mark class="highlight-yellow"><strong>(in corso/fuori corso</strong></mark><mark class="highlight-yellow">): </mark>punteggio massimo<mark class="highlight-yellow"> 3 punti;</mark><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-81c9-9916-f46684b4cc10" class="numbered-list" start="1"><li>Studente in corso <strong>(entro la durata legale del corso) </strong><div style="display:contents" dir="auto"><ol type="i" id="2b806772-f7fb-811d-85f5-d46b56b692ca" class="numbered-list" start="1"><li><strong>3</strong> PUNTI entro la sessione estiva (GIUGNO/LUGLIO/SETTEMBRE)</li></ol></div><div style="display:contents" dir="auto"><ol type="i" id="2b806772-f7fb-811b-ab65-d70a3f280e2d" class="numbered-list" start="2"><li><strong>2</strong> PUNTI entro la sessione autunnale (OTTOBRE/NOVEMBRE) </li></ol></div><div style="display:contents" dir="auto"><ol type="i" id="2b806772-f7fb-8136-b30c-d32bd43a939c" class="numbered-list" start="3"><li><strong>1</strong> PUNTO entro la sessione invernale (GENNAIO)</li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-81de-b9e8-ccd81f4c03c5" class="numbered-list" start="2"><li>Studente fuori corso: 0 punti</li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-812c-ab34-f2ffcaa4a716" class="numbered-list" start="4"><li>i <strong>punti per le</strong><mark class="highlight-yellow"><strong> lodi ottenute negli esami di profitto</strong></mark> (almeno 3/6 lodi): punteggio massimo <mark class="highlight-yellow"><strong>2 punti;</strong></mark><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-81eb-89f3-e4e4baa0d4da" class="numbered-list" start="1"><li>≥3 Lodi - 1 punto </li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8133-800a-cb88817a4357" class="numbered-list" start="2"><li>≥6 Lodi - 2 punti</li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-812c-b044-d32fdb27a5e0" class="numbered-list" start="5"><li>i <strong>punti per coinvolgimento in </strong><mark class="highlight-yellow"><strong>programmi di scambio internazionale</strong></mark> con punteggio massimo di <mark class="highlight-yellow">2 punti; </mark><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8183-9c96-efeceb5638e3" class="numbered-list" start="1"><li>n. mesi: 3-5 = 1 PUNTO</li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8158-886a-eaaf0a07eadd" class="numbered-list" start="2"><li>n. mesi 6 o &gt;6= 2 punti </li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-811e-b6fc-c2dffbbebb9f" class="numbered-list" start="3"><li>la permanenza in strutture ospedaliere estere deve essere ufficialmente approvata dal Corso.</li></ol></div></li></ol></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8160-828a-c7de9ac9ecc5" class="">Il voto complessivo, determinato dalla somma dei punteggi previsti dalle voci &quot;a - e&quot; viene<br/>generalmente<mark class="highlight-yellow"><strong> arrotondato per eccesso o per difetto</strong></mark> al numero intero più vicino (es. 100,53 è approssimato a 101).</p></div><div style="display:contents" dir="ltr"><figure class="block-color-yellow_background callout" style="white-space:pre-wrap;display:flex" id="2b806772-f7fb-814b-b93e-e359ee44ef47"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%">La lode può essere attribuita al voto di laurea, con parere unanime della Commissione, ai candidati che conseguano un <mark class="highlight-yellow"><strong>punteggio finale ≥ 113 </strong></mark></div></figure></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8111-bbd6-fc757e403fb5" class="toggle"><li><details open=""><summary>Linee guida per la preparazione della tesi </summary><div style="display:contents" dir="ltr"><figure class="block-color-yellow_background callout" style="white-space:pre-wrap;display:flex" id="2b806772-f7fb-815a-b0e1-c7f41fbe528e"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%">Testo con pagine numerate a piè di pagina, non più di <strong>15.000</strong> parole (il doppio di quelle richieste dalle riviste scientifiche) incluso abstract e letteratura </div></figure></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-814d-a3a7-e49b4d5d6d59" class="toggle"><li><details open=""><summary>Struttura del testo di una tesi di laurea</summary><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81e3-8391-c1e1d3f929b0" class="bulleted-list"><li style="list-style-type:disc"><strong>Pag 1</strong><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-818e-a488-e0d2ce0550b5" class="bulleted-list"><li style="list-style-type:circle"><strong>Titolo</strong>: esplicativo e tale da far capire immediatamente l’argomento in esame/studio</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81f7-9142-f8a854ff4738" class="bulleted-list"><li style="list-style-type:circle">Definizione del tipo di studio:<div style="display:contents" dir="auto"><ul id="2b806772-f7fb-810a-8561-dda57d9e6cab" class="bulleted-list"><li style="list-style-type:square">Studio sperimentale (RCT, studio osservazionale, studio retrospettivo, ecc.)</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81ed-8336-d2bfead41fd0" class="bulleted-list"><li style="list-style-type:square">Revisione sistematica della letteratura, meta-analisi</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8164-b921-e5bfe08302be" class="bulleted-list"><li style="list-style-type:square">Case Report</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81bd-b954-c37acc56c41e" class="bulleted-list"><li style="list-style-type:square">Studio Compilativo</li></ul></div></li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81bc-8727-f6d2bced2ae4" class="bulleted-list"><li style="list-style-type:disc"><strong>Pag 2</strong>: <strong>Indice</strong> dettagliato dei paragrafi del testo</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81f7-b040-cf0c22495886" class="bulleted-list"><li style="list-style-type:disc"><strong>Pag 3</strong>: <strong>Abstract strutturato</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81e5-ac72-c0c92725a075" class="bulleted-list"><li style="list-style-type:disc"><strong>Pag 4</strong>: <strong>Conteggio parole (</strong>max 15000<strong>);</strong> <strong>Parole chiave</strong> (max 5); <strong>Abbreviazioni</strong> presenti nel testo </li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8180-b28e-d89fe531809a" class="bulleted-list"><li style="list-style-type:disc"><strong>Pag 5 e seguenti</strong>: <strong>Testo strutturato </strong>nei seguenti paragrafi (ogni paragrafo riportato in una nuova pagina):<div style="display:contents" dir="auto"><ul id="2b806772-f7fb-815c-96e5-f83e0c408296" class="bulleted-list"><li style="list-style-type:circle">a) Introduzione</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81ac-aa83-dc653528cf51" class="bulleted-list"><li style="list-style-type:circle">b) Obiettivo dello studio</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8115-ac8c-e5b560f4be50" class="bulleted-list"><li style="list-style-type:circle">c) Materiali e Metodi</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81d7-9bb0-d8d6c9a308d5" class="bulleted-list"><li style="list-style-type:circle">d) Analisi statistica</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8130-9afc-c01280db9456" class="bulleted-list"><li style="list-style-type:circle">e) Risultati</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-817c-83af-c3c4ecb7b35c" class="bulleted-list"><li style="list-style-type:circle">f) Conclusioni</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><hr id="2b806772-f7fb-8168-8cac-c2346f2be58b"/></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81aa-a324-ffe0ab9c7117" class="toggle"><li><details open=""><summary>Tabelle e figure</summary><div style="display:contents" dir="ltr"><figure class="block-color-yellow_background callout" style="white-space:pre-wrap;display:flex" id="2b806772-f7fb-81ec-8c9e-c8b7f517b23d"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><strong>Tabelle e figure tutte dopo il testo e ciascuna in pagina separata</strong></div></figure></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81ea-a1ca-ea56b0069fde" class="">Le Tabelle devono riportare chiaramente<div class="indented"><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8140-8aa9-decc3729d7a3" class="bulleted-list"><li style="list-style-type:disc">a) Numerosità del/dei gruppi analizzati </li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81e1-960c-fc5b9813782e" class="bulleted-list"><li style="list-style-type:disc">b) Un indice di dispersione statistico (deviazione standard, errore standard, limiti di confidenza)</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8140-bbb9-efa2b298b674" class="bulleted-list"><li style="list-style-type:disc">c) Il livello di significatività statistica (p=xxx; NS)</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8126-8aef-dd9e6dd05cfc" class="bulleted-list"><li style="list-style-type:disc">d) In nota al piè di tabella: il tipo di analisi statistica da cui l’indice di significatività è ricavato (student t test per dati non appaiati, per dati appaiati, ANOVA, Chi2</li></ul></div></div></p></div><div style="display:contents" dir="auto"><hr id="2b806772-f7fb-814c-8f8a-ebce5dcf2138"/></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8177-96c5-f528fba96c70" class=""><strong>Le figure descriventi i dati analizzati devono riportare chiaramente:</strong><div class="indented"><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8188-a76a-c39f1bf305d8" class="bulleted-list"><li style="list-style-type:disc">a) La numerosità del /dei gruppo/i</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8169-897f-c7d230fdaab2" class="bulleted-list"><li style="list-style-type:disc">b) Eventualmente i pazienti a rischio</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8115-a081-f558652845b7" class="bulleted-list"><li style="list-style-type:disc">c) Un indice di dispersione statistico (deviazione standard, errore standard, limiti di confidenza)</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-810a-b8a0-ff7ab06706e6" class="bulleted-list"><li style="list-style-type:disc">d) Il livello di significatività statistica (p=xxx; NS)</li></ul></div></div></p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81a8-bd6c-dbb2621f0b02" class=""><strong>Le figure descrittive (immagini, ecc.)</strong> devono essere esplicative di per sé, eventualmente con l’aiuto di frecce o altro e corredate la una <strong>legenda descrittiva </strong>contenente tutto ciò che serve a comprendere la figura</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-812d-8895-d746a63a261a" class="toggle"><li><details open=""><summary>Bibliografia </summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-814c-802b-e734588dbfaf" class=""><strong>Bibliografia</strong></p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8191-bc21-ebc2f15dc056" class="">Il riferimento alle voci bibliografiche va riportato nel testo tramite numeri successivi tra parentesi. L’elenco delle citazioni deve essere riportato a fine testo. </p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8101-8fa6-f9a9a4a60105" class="">Per gli articoli su rivista si deve indicare il nome dell’autore/i, il titolo dell’articolo, la rivista con indicato il volume, la pagina iniziale e finale dell’articolo stesso e l’anno di pubblicazione.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-816f-9698-e9324c5afdb5" class="">Di un capitolo di libro vanno riportati l’autore/i, il titolo del capitolo, il nome dell’editor (curatore) del libro, il titolo del libro, la città di edizione, la casa editrice e l’anno di pubblicazione;</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-817a-8d64-e5a3752a223b" class="">Di un libro vanno riportati il nome dell’autore/i, il titolo del libro, la città di edizione, la casa editrice e l’anno di pubblicazione.</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8128-b745-c97a70a26f7a" class="toggle"><li><details open=""><summary>Abstract per le presidenze di facoltà </summary><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-81b7-a958-e56fdebcca14" class="numbered-list" start="1"><li><strong>LAUREANDO – Nome e Cognome</strong></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-819b-a0e9-d1683700fb9d" class="numbered-list" start="2"><li><strong>RELATORE – Nome e Cognome</strong></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-813c-834c-ef3c666700eb" class="numbered-list" start="3"><li>CO-RELATORE- Nome e Cognome</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-8176-b7fd-ce8802095555" class="numbered-list" start="4"><li><strong>DATA SEDUTA DI LAUREA</strong></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-814f-9dac-c02c319f3adc" class="numbered-list" start="5"><li>TITOLO TESI</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-81a0-8a47-fa0ad00fe779" class="numbered-list" start="6"><li><em><strong>ABSTRACT (Minimo 300 - Massimo 400 parole)</strong></em><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8106-bcb5-c75589435fe2" class="numbered-list" start="1"><li>Introduzione </li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-813d-8771-fd1e9576ce9a" class="numbered-list" start="2"><li>Obiettivo dello studio </li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8105-a7e2-dc2754393cbf" class="numbered-list" start="3"><li>materiali e metodi </li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8158-a2de-fdba2ef23896" class="numbered-list" start="4"><li>Risultati </li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-81c8-9395-e5e17d3438d6" class="numbered-list" start="5"><li>Conclusioni</li></ol></div></li></ol></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81ab-8255-cad95b8a0436" class="">
+</p></div></details></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81db-8680-cc16b993e2d6" class="toggle"><li><details open=""><summary><em>Codice dello comportamento per le sedute di laurea </em></summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8149-8b5a-f04de59b5566" class=""><em>(Discusso e approvato dai rappresentanti degli studenti di tutti i corsi di Laurea in MC)</em></p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81f9-b26a-c33f78300e04" class="">Ai laureandi e ai loro familiari:</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8181-9a7f-ed3e7095cad7" class="">La seduta di laurea, pur svolgendosi alla fine di un lungo e faticoso periodo di studio e di sacrifici da parte degli studenti e delle loro famiglie, <mark class="highlight-teal"><strong>è a tutti gli effetti un esame</strong></mark> in cui il candidato deve dimostrare <mark class="highlight-teal"><strong>padronanza nell’argomento della sua tesi.</strong></mark></p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8176-8629-e7bc0d670fd8" class="">Sia la presentazione che la successiva discussione <mark class="highlight-teal"><strong>viene giudicata</strong></mark> in aggiunta al contenuto dell’elaborato e comporta un punteggio che si somma a quello complessivo al fine di determinare il voto di laurea.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8176-84eb-d6054fa1d6b7" class="">La nostra Facoltà ha deliberato di <mark class="highlight-teal"><strong>attuare le sedute di laurea in un clima formale con i commissari togati</strong></mark> al fine di rendere solenne un momento a lungo atteso dai candidati e dalle loro famiglie. Al fine di poter continuare a tenere le nostre sedute di Laurea in questo modo e nell’aula più prestigiosa del nostro Policlinico e al tempo stesso di assicurare la serenità e l’ordine necessari ad un luogo dove sono ricoverati pazienti spesso molto sofferenti, vogliamo chiedere ai laureandi e ai loro familiari di aderire ad un codice di comportamento da tenere in aula durante la seduta e fuori dall’aula dopo la fine della seduta.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8111-a37d-f78f91664f2f" class="">In aula si prega di:<div class="indented"><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8122-9fdd-c48868ce37c8" class="bulleted-list"><li style="list-style-type:disc">Non applaudire e tanto meno vociare alla fine delle presentazioni di tesi</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81cd-983a-d64d1fe5d64b" class="bulleted-list"><li style="list-style-type:disc">Per motivi di sicurezza i bambini, accompagnati, potranno accedere esclusivamente dalla scala centrale e occupare solo i posti adiacenti alla scala centrale</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8107-8c56-edf1bddbb211" class="bulleted-list"><li style="list-style-type:disc">Evitare di raggiungere o lasciare il proprio posto durante la presentazione e la discussione di ogni tesi</li></ul></div></div></p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8145-8f3a-eb8a9a8bd81b" class="">Fuori dall’aula (nell’androne antistante e nei e viali del Policlinico)<div class="indented"><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81ba-b7b3-fcc4ac59f166" class="bulleted-list"><li style="list-style-type:disc">di contenere i festeggiamenti,</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81a4-943b-d45d3641f566" class="bulleted-list"><li style="list-style-type:disc">di evitare le grida e l&#x27;uso di dispositivi rumorosi che possano disturbare i pazienti</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-816f-9117-f9f6dccca579" class="bulleted-list"><li style="list-style-type:disc"> di astenersi dalle manifestazioni di entusiasmo eccessivo</li></ul></div></div></p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8109-aa11-ea6692e5476f" class="">Il Presidente e i commissari prenderanno tutti i provvedimenti necessari a far rispettare tali regole di comportamento</p></div></details></li></ul></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

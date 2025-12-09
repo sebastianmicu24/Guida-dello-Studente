@@ -1,0 +1,715 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>TPV - Tirocinio Abilitante</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="2b806772-f7fb-817f-9021-c2b01560ee21" class="page sans"><header><img class="page-cover-image" src="rr_page-0001%2020.jpg" style="object-position:center 50%"/><div class="page-header-icon page-header-icon-with-cover"><span class="icon">📕</span></div><h1 class="page-title" dir="auto">TPV - Tirocinio Abilitante</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8175-b717-f7d312100c8a" class="toggle"><li><details open=""><summary>Cos’è il TPV</summary><div style="display:contents" dir="ltr"><figure class="block-color-yellow_background callout" style="white-space:pre-wrap;display:flex" id="2b806772-f7fb-81a2-9b5f-fd2fa7b4b09b"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><strong>Tirocinio Pratico Valutativo per Esame di Stato (TPVES)</strong></div></figure></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-811a-b895-d5fb6652f578" class="">Si tratta di un tirocinio pratico valutativo, il cui superamento, insieme al conseguimento della leurea magistrale a ciclo unico in medicina e chirurgia <mark class="highlight-yellow"><strong>Nuovo ordinamento (classe LM-41)</strong></mark>, <mark class="highlight-yellow"><strong>conferisce l’abilitazione all’esercizio della professione a medico chirurgo, </strong></mark>essendo stato abolito l’esame di stato. </p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81cd-9b2a-f2875714884e" class=""><em>Il DM n. 8 del 2 aprile 2020, che mette in atto le disposizioni del D.L. n. 18 del 17 marzo 2020 (in particolare l’art. 102, c. 1 e 2) e che ha trovato compimento nel DR 1098, prot. 28657 del 14 aprile 2020, prevede il conseguimento dell’abilitazione all’esercizio della professione di medico-chirurgoprevia acquisizione del giudizio di idoneità nel Tirocinio Pratico Valutativo. come specifica infatti la circolare ministeriale del 25 marzo 2020, essendo stato abolito l’Esame di Stato per l’abilitazione alla professione medica dal D.L. n. 18 del 17 marzo 2020, i laureati in Medicina in possesso del giudizio di idoneità del tirocinio pratico valutativo sono da &quot;ritenersi abilitati alla professione&quot;.</em></p></div><div style="display:contents" dir="ltr"><figure class="block-color-yellow_background callout" style="white-space:pre-wrap;display:flex" id="2b806772-f7fb-8173-9cdd-e267377ff0a5"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%">Essendo il TPVES riservato per D.M. alla classe LM-41 (nuovo ordinamento), lo studente che avesse Ordinamento 509 (e dunque classe 46/S), o precedente, <mark class="highlight-yellow"><strong>non può sostenerlo a meno di ricorrere ad un cambio di Ordinamento.</strong></mark></div></figure></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81b8-b25c-db0c9327adb6" class="toggle"><li><details open=""><summary>Com’è organizzato il TPVES</summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8160-aad0-db954df0bc09" class="">Il TPVES è costituito da tre periodi pari ad almeno 100 ore di pratica l’uno, da effettuarsi in<br/><mark class="highlight-blue"><strong>Area Medica,</strong></mark> in <mark class="highlight-teal"><strong>Area Chirurgica,</strong></mark> e nell’ambito della <mark class="highlight-yellow"><strong>Medicina Generale</strong></mark>; per chi ha la laurea<br/>abilitante (cod. 30895), le tre Aree corrispondono a 5 CFU ciascuna per un totale di 15 CFU.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81ce-bfb0-c6f65b97b23f" class="">Sulla base di queste direttive ministeriali, discusse e approvate dalla Conferenza Permanente dei Presidenti di Consiglio di Corso di Laurea Magistrale a ciclo unico in Medicina e Chirurgia<br/>(CPPCCLMM&amp;C), il CLMMC C ha adottato la seguente organizzazione:</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-813e-9bc4-d9f543acb586" class="block-color-blue_background">TUTOR COORDINATORE per l’Area Medica, Prof. PASQUALE PIGNATELLI </p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-813c-9f62-d481ff40978b" class="block-color-teal_background">TUTOR COORDINATORE per l’Area Chirurgica, Prof. MARCO BIFFONI </p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81c0-ba1e-df9890e1b2ea" class="block-color-yellow_background">TUTOR COORDINATORE per la Medicina Generale, Prof. LORIS PAGANO </p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81fd-9ccb-c3e082033ed6" class="toggle"><li><details open=""><summary>Valutazione del TPVES </summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-813c-8399-cc4f1e50c63d" class="">La valutazione del tirocinio è prescritta dall’articolo 2 del D.M. 19 ottobre 2001, n. 445. </p></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8146-81e6-e5c3258c8ccc" class="bulleted-list"><li style="list-style-type:disc">Il TPVES è “valutativo”, quindi presuppone il possesso di conoscenze ed abilità che andranno dimostrate durante la pratica <div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81e6-b9d1-f218587d893f" class="bulleted-list"><li style="list-style-type:circle">[poiché il TPVES inizia di norma al V anno, è evidente che nella valutazione i tutor responsabili terranno conto della ovvia gradualità di acquisizione delle conoscenze e competenze. Alcune di esse potranno non essere ancora pienamente valutabili al V anno]</li></ul></div></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81d8-82e8-fd1f7d8fbc33" class="toggle"><li><details open=""><summary>Come iniziare il TPVES </summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81a9-854d-eb39dbb6de30" class="">Il TPVES si effettua al V e VI anno ed ha come condizione obbligatoria che siano stati<br/>sostenuti positivamente tutti gli esami relativi ai primi quattro anni di Corso previsti<br/>dall&#x27;ordinamento della sede dell&#x27;università. </p></div><div style="display:contents" dir="ltr"><figure class="block-color-yellow_background callout" style="white-space:pre-wrap;display:flex" id="2b806772-f7fb-8194-b57e-e6ec0af28199"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%">Lo studente che ha completato gli esami dei primi 4 anni può contattare l’indirizzo  <a href="mailto:corsoc.medicinatpves@uniroma1.it">corsoc.medicinatpves@uniroma1.it</a> per chiedere di essere assegnato ai tirocini </div></figure></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81bb-9056-f1190359fc9a" class="">o compilare un eventuale modulo google inviato in collaborazione con i Rappresentanti degli studenti.</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8100-911b-c48d7f405025" class="toggle"><li><details open=""><summary>Quando fare il TPVES</summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81dd-8f2c-f3180270ff90" class="">I TPVES di Area <mark class="highlight-teal">Chirurgica</mark> e di Area <mark class="highlight-blue">Medica</mark>, senza ordine stabilito, <mark class="highlight-blue"><strong>devono essere<br/>frequentati fra V e VI anno</strong></mark>, e le assegnazioni sono predisposte dalla Segreteria didattica del<br/>Corso C.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81f6-91d9-c38adf0d813a" class="">Il TPVES di<mark class="highlight-yellow"> Medicina Generale </mark>può essere frequentato<mark class="highlight-yellow"> solo al VI anno</mark> e le assegnazioni sono disposte dall’Ufficio TPVES della Facoltà (email:<a href="mailto:tpves.medicinagenerale@uniroma1.it">tpves.medicinagenerale@uniroma1.it</a>): la richiesta avviene tramite la compilazione di un modulo, secondo una specifica calendarizzazione, pubblicata sui siti di Facoltà e sul <a href="https://corsidilaurea.uniroma1.it/it/node/2598614">sito del Corso </a></p></div><div style="display:contents" dir="ltr"><figure class="block-color-yellow_background callout" style="white-space:pre-wrap;display:flex" id="2b806772-f7fb-8134-8e2d-cf7914dee015"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%">Non appena uno studente si trova nella condizione di eleggibilità è conveniente che chieda l’inserimento nei turni, onde evitare ingorghi nell’ultimo semestre del 6° anno. </div></figure></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8193-8ad4-e0e317682c1a" class="">Le assegnazioni del tirocinio di Area Medica e Chirurgica sono generalmente previste in mesi alternati, in modo da salvaguardare eventuali esigenze di studio e onde <strong>evitare la sovrapposizione del periodo dei due tirocini, che li invaliderebbe (è necessario infatti iniziare il II tirocinio solo dopo aver terminato il I)</strong>.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8136-84bd-fb2a1615dd71" class="">
+</p></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8140-ac82-e5b4c03e4e0d" class="toggle"><li><details open=""><summary>Studenti in erasmus</summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8104-b191-fe0ad907b271" class="">Gli studenti che sono in Erasmus saranno prontamente inseriti nei primi turni utili. È<br/>consigliabile che prima della partenza segnalino alla segreteria il loro semestre di assenza eper quale Area dovranno poi fare il TPVES qui a Roma.</p></div></details></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8160-929d-fc89f9c7c93a" class="toggle"><li><details open=""><summary>Come funziona il TPVES</summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81a1-977d-d13c2e5733f8" class="">Gli studenti assegnatari del Tirocinio sono tenuti a presentarsi al docente Tutor nel reparto indicato, <strong>nel primo giorno lavorativo del mese indicato, alle ore 8.00</strong>. Da quel momento sarà il docente Tutor ad organizzare la frequenza del Tirocinio secondo le specifiche esigenze di Tirocinio e le disponibilità del reparto.</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8169-8c49-e9c627190122" class="toggle"><li><details open=""><summary>Libretto del TPVES </summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81d1-9bdd-f3064746bba4" class=""><strong>Il</strong> <strong>Libretto del TPVES</strong>, che contiene date e orari della frequenza, autocertificate dallo studente, e la valutazione del tutor clinico responsabile. </p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-819e-8765-cbafd68230bc" class="">I libretti per le firme di frequenza possono essere ritirati presso la segreteria didattica del Corso C. </p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81dc-96d4-c92b113eabdb" class="">Al termine del mese di tirocinio, <mark class="highlight-yellow"><strong>e non oltre una settimana successiva</strong></mark><mark class="highlight-yellow">, </mark><mark class="highlight-yellow"><strong>gli studenti dovranno premurarsi di ottenere la valutazione del docente Tutor sul libretto (compilato e firmato dal tirocinante)</strong></mark>; i libretti dovranno essere riconsegnati a fine turno alla stessa Segreteria, che si occuperà di sottoporre i libretti alla validazione dei Tutor Coordinatori. </p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-813f-b88c-cef9b9285c5b" class="">In seguito alla validazione dei Tutor Coordinatori, nel mese della seduta di laurea, la Segreteria didattica contatterà i laureandi per il ritiro dei libretti validati, che dovranno essere da loro scansionati, caricati su un drive specifico e inviati in Segreteria Amministrativa. </p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-810e-9e48-c75e88738bd6" class="">per maggiori informazioni, questa pagina è raggiungibile tramite il settore <em>Laurearsi</em> sul sito del Corso </p></div><div style="display:contents" dir="ltr"><figure id="2b806772-f7fb-81da-a141-ea72a9d0925c"><a href="https://corsidilaurea.uniroma1.it/it/node/2538134" class="bookmark source"><div class="bookmark-info"><div class="bookmark-text"><div class="bookmark-title">Procedura Libretti TPVES (per laureandi) | Catalogo dei Corsi di studio</div><div class="bookmark-description">Autocertificazione di effettuato tirocinio pratico valutativo ai fini dell&#x27;esame di Stato (TPVES): in allegato.</div></div><div class="bookmark-href"><img src="https://corsidilaurea.uniroma1.it/favicon.ico" class="icon bookmark-icon"/>https://corsidilaurea.uniroma1.it/it/node/2538134</div></div></a></figure></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8148-af39-c377324bb380" class="">Gli studenti che hanno svolto periodi di TPVES in ERASMUS dovranno allegare la certificazione di valutazione al libretto. Lo studente in possesso del libretto già validato dal Tutor Coordinatore (o dal RAM) può saltare il passaggio della consegna in Segreteria didattica e del successivo ritiro, essenendo già in possesso della versione che dovrà essere caricata sul drive e inviata in Segreteria Amministrativa, quando sarà laureando.</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8192-a53f-d58b6f79d179" class="toggle"><li><details open=""><summary><strong>Consegna dei libretti TPVES</strong></summary><div style="display:contents" dir="auto"><div style="display:contents" dir="ltr"><figure id="2b806772-f7fb-81df-820d-c9d627dd9ad8" class="link-to-page"><a href="Laurearsi%202b806772f7fb81df820dc9d627dd9ad8.html"><span class="icon">🚨</span>Laurearsi</a></figure></div></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81c6-8fb2-deedec467695" class="">In occasione della domanda di laurea (su infostud, lavorata dalla Segreteria Amministrativa) è<br/>richiesta allo studente la <mark class="highlight-yellow"><strong>compilazione di una autocertificazione</strong></mark><strong> </strong>in cui lo studente dichiara di aver svolto (o stare ancora svolgendo) il TPVES o alternativamente di optare per il Tirocinio post lauream. </p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81f0-a867-d403c6ad4413" class="">Per quanto riguarda invece i 3 libretti TPVES (ovvero dei documenti che comprovano il sostenimento e il superamento del TPVES):</p></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-81d1-bf16-eb1ca8223b37" class="numbered-list" start="1"><li>Lo studente, una volta svolto il tirocinio, consegna in Segreteria Didattica il libretto, cosicché la Segreteria possa provvedere a <div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-81b6-87c4-d3c271d83e11" class="numbered-list" start="1"><li>A) verificare che tutte le parti siano compilate, </li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-811b-85bf-c4f8f6d55d12" class="numbered-list" start="2"><li>B) consegnare il libretto al Tutor Coordinatore di Area per la Validazione. (Tutor Coordinatori: <div style="display:contents" dir="auto"><ol type="i" id="2b806772-f7fb-81c3-b670-e62e3ed8e414" class="numbered-list" start="1"><li>per Area Medica: Prof. Pasquale Pignatelli; </li></ol></div><div style="display:contents" dir="auto"><ol type="i" id="2b806772-f7fb-81b8-82b6-f4990380872c" class="numbered-list" start="2"><li>per Area Chirurgica: Prof. Marco Biffoni; </li></ol></div><div style="display:contents" dir="auto"><ol type="i" id="2b806772-f7fb-81eb-96b3-f13b1da7c137" class="numbered-list" start="3"><li>per MMG: Prof. Loris Pagano. </li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8183-a61a-e9a312261f32" class="numbered-list" start="3"><li>Nel caso in cui lo studente fosse già in possesso di un libretto validato può saltare questo punto.</li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-81b7-8f7e-f8e5d580b49a" class="numbered-list" start="2"><li>Nel mese di laurea, la Segreteria Didattica<mark class="highlight-yellow"><strong> contatta i laureandi</strong></mark> per avvisarli che i libretti sono stati validati dai Tutor Coordinatori e dunque possono passare in Segreteria per ritirarli.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-81d8-aa71-d02630e0a172" class="numbered-list" start="3"><li>Il Laureando provvede a<mark class="highlight-yellow"> </mark><mark class="highlight-yellow"><strong>caricare sul Drive della Segreteria Didattica</strong></mark>, attraverso la compilazione di questo MODULO i tre file pdf dei libretti TPVES, rinominati come di seguito: <div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8161-9fc9-d1ed92d1ee96" class="numbered-list" start="1"><li>quello di Area medica: MATRICOLA_COGNOME_MEDICA;</li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-81c4-a543-fb9fe1ba942f" class="numbered-list" start="2"><li>quello di area chirurgica: MATRICOLA_COGNOME_CHIRURGICA;</li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-81be-beb3-c358636ddf48" class="numbered-list" start="3"><li>quello MMG: MATRICOLA_COGNOME_MMG</li></ol></div></li></ol></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-813a-9f9c-e5bb809eebed" class="">Questo caricamento sul drive è importante sia per un controllo di sicurezza (ad esempio per chi ha saltato i punti 1 e 2), sia perché la Segreteria Didattica deve compilare una certificazione di completamento del TPVES da inviare alla Segreteria Amministrativa, e dunque il possesso dei 3 file in archivio drive è condizione necessaria.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8116-98c9-c49205b2969b" class="">4) In seguito al controllo della correttezza del file caricato sul drive, la Segreteria Didattica invierà una mail di autorizzazione all&#x27;invio definitivo dei file da parte dello studente laureando (punto 5).</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-815f-aca8-e44426c360e1" class="">5) Il laureando invia i 3 file approvati (sempre nominati come sopra) all&#x27;indirizzo<mark class="highlight-yellow"><strong> librettitpves.medicina@uniroma1.it</strong></mark></p></div><div style="display:contents" dir="ltr"><figure class="block-color-yellow_background callout" style="white-space:pre-wrap;display:flex" id="2b806772-f7fb-8162-b11d-ff81a621fb20"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><a href="mailto:LibrettiTPVES@uniroma1.it">LibrettiTPVES@uniroma1.it</a> </div></figure></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81f6-9b66-c91195b72f1a" class="toggle"><li><details open=""><summary>Diario del tirocinio</summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81c7-ba07-c828cd88798b" class=""><strong>Il Diario di Tirocinio è un </strong>portfolio in cui vanno raccolti casi clinici e narrazioni di esperienze cliniche significative, è obbligatoria, perché i casi e le procedure descritte e discusse sul Diario costituiranno oggetto di discussione all’esame di Medicina Interna e Chirurgia Generale 3 (MIC3). </p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8189-90f7-e3ae85149e1e" class="">Esso andrà mostrato ai tutor clinici a fine periodo, poiché contribuirà alla valutazione che i tutor stessi faranno degli studenti. La valutazione sarà naturalmente basata anche sull’osservazione diretta durante il tirocinio.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-814b-b64d-efa45cdf8fc0" class="">I tre Diari relativi ai tre periodi di tirocinio potranno essere compilati a mano o come file elettronico poi stampato e saranno conservati a cura dello studente, fino alla consegna definitiva ai Tutor Coordinatori).</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8194-bb52-c54a8b7be8f2" class="toggle"><li><details open=""><summary>TPVES e erasmus</summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-817b-ac86-cb7c23b45a77" class="">La Conferenza Permanente dei Presidenti di CLM ha riconosciuto la possibilità di convalidare come TPVES periodi di tirocinio svolti all’estero durante ERASMUS+ o ERASMUS Traineeship. Tale riconoscimento è soggetto inevitabilmente ad approvazione preventiva nel <em>“Learning Agreement”</em> con la dizione “Tirocinio come parte dell’esame di XXXXX e a valere come TPVES di Area xxx”.  </p></div><div style="display:contents" dir="ltr"><figure class="block-color-yellow_background callout" style="white-space:pre-wrap;display:flex" id="2b806772-f7fb-8199-9cd2-c149479224c0"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%">Per quanto riguarda il CLM C, <mark class="highlight-yellow"><strong>l’esame da indicare è MIC3 </strong></mark></div></figure></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81e7-884d-f83abbc232b0" class="">È necessaria inoltre una certificazione <mark class="highlight-yellow"><strong>VALUTATIVA</strong></mark> (anche senza voto ma con solo giudizio) da parte del docente dell’Università estera presso la quale si è volto il Tirocinio. <div class="indented"><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8180-97b0-e7166bab487c" class="bulleted-list"><li style="list-style-type:disc">Ciò è particolarmente vero per i tirocini svolti in ERASMUS Traineeship. In questo caso, nel modulo di Agreement dovrà essere barrata la voce di richiesta di una valutazione a fine periodo. </li></ul></div></div></p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8155-a906-fd0ca5baf3f7" class="">Gli studenti dovranno comunque portare con sé il libretto e compilarlo per la parte loro spettante. Questo tirocinio viene firmato dalla RAM (Prof. ssa Ilaria Barchetta) che ha firmato il <em>Learning Agreement</em>.</p></div></details></li></ul></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8150-8a80-d739f2b474d3" class="">
+</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

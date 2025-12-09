@@ -1,0 +1,714 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Carte dei diritti e doveri</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="2b806772-f7fb-8186-80f7-d7c5a19a4a3b" class="page sans"><header><img class="page-cover-image" src="rr_page-0001%2010.jpg" style="object-position:center 50%"/><div class="page-header-icon page-header-icon-with-cover"><span class="icon">🕗</span></div><h1 class="page-title" dir="auto">Carte dei diritti e doveri</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8156-a64d-f639642da334" class="toggle"><li><details open=""><summary>Carta dei diritti e doveri delle studentess e degli studenti dell’Università degli studi di Roma “La Sapienza) </summary><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81b6-8d1a-dd5ecef8beba" class="toggle"><li><details open=""><summary><strong>Art. 1 - La Comunità scientifica</strong></summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81ec-8b15-c3514b875da8" class="">Sapienza Università di Roma (denominazione giuridica Università degli Studi di Roma “La Sapienza”, in seguito: l&#x27;Università) è parte della comunità scientifica internazionale e ne condivide i fini, i principi ed il metodo, avendo come obiettivo quello di trasmetterle conoscenze e di concorrere al progresso delle scienze. Essa si costituisce al di sopra dei confini delle nazioni e delle confessioni religiose, di ogni forma di discriminazione di censo, di genere o altro. Ha come metodo il confronto costruttivo, il rigore nella definizione delle ipotesi e nella loro verifica; si caratterizza per l&#x27;integrazione delle diverse componenti universitarie. La comunità scientifica dell&#x27;Università considera la trasmissione e la costruzione del sapere frutto del lavoro comune di docenti, studenti, personale tecnico-amministrativo e di quanti a diverso titolo operano in essa e per essa. La costruzione e la trasmissione del sapere si realizzano attraverso lo studio, l&#x27;insegnamento, la ricerca ed il dialogo costante tra le generazioni e con la comunità territoriale di riferimento. Ciascuna componente è chiamata a contribuire, secondo le sue funzioni e caratteristiche, al conseguimento dei risultati che la comunità si propone; ciascuno è chiamato a partecipare alla vita della comunità, anche attraverso l&#x27;espressione del voto.</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8132-9c6d-ed8a19f3c2a3" class="toggle"><li><details open=""><summary><strong>Art. 2 - Diritti fondamentali</strong></summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-818f-bca0-dfc9e03d15e3" class="">L&#x27;Università considera diritti fondamentali delle sue componenti la libertà di pensiero e d&#x27;espressione, senza distinzione o discriminazione; la possibilità di valutazione e critica esercitate con rispetto, tolleranza e rigore da parte dei componenti della comunità scientifica; la partecipazione alla vita dell&#x27;Università secondo le regole della democrazia e della responsabilità. Sono garantiti i diritti di espressione, di riunione, di associazione e di organizzazione, per il conseguimento dei fini istituzionali dell&#x27;Università, da esercitare nel rispetto della comunità accademica. Ogni studente ha diritto di completare il proprio percorso formativo nei tempi previsti e nel rispetto degli ordinamenti e dei regolamenti didattici dell&#x27;Università.</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8180-8108-db8eb41dcade" class="toggle"><li><details open=""><summary><strong>Art. 3 – Informazione e accoglienza</strong></summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8141-8f85-ee1ee49eb2e7" class="">L&#x27;Università considera di grande valore la possibilità di accogliere ogni anno studenti della più articolata provenienza possibile e garantisce di conseguenza la diffusione di tutte le informazioni utili ad orientare gli studenti all&#x27;inizio del loro percorso universitario e lungo l&#x27;iter degli studi con ogni mezzo opportuno. Nelle azioni rivolte a conseguire tale scopo l&#x27;Università si impegna a coinvolgere istituzioni scolastiche, enti locali, organizzazioni imprenditoriali e forze sociali. L&#x27;Università, gli Atenei federati, le Facoltà, i Corsi di Studio ed i Dipartimenti, ciascuno secondo le proprie specificità, sono impegnati ad utilizzare tutti gli strumenti d&#x27;informazione utili al conseguimento degli enunciati obiettivi. A tal fine essi predispongono centri d&#x27;orientamento che aiutino gli studenti a scegliere con consapevolezza i percorsi di studio, e percorsi d&#x27;accoglienza che aiutino le matricole (in particolare studenti fuori sede e stranieri) ad inserirsi all&#x27;interno della comunità. Le Facoltà fanno conoscere tempestivamente, attraverso apposito materiale informativo, le attività didattiche ed i servizi offerti.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8197-932f-d5f761d14a22" class="">L&#x27;Università agevola l&#x27;accesso alle misure di sostegno economico garantite agli studenti dalle Istituzioni competenti; garantisce agli iscritti l&#x27;accesso alla rete informatica e ai siti d&#x27;informazione curati dall&#x27;Università e dalle Facoltà; trasmette ai mass media un&#x27;informazione corretta e puntuale sui servizi offerti. Facoltà e Corsi di Studio, all&#x27;inizio di ciascun anno accademico, in collaborazione con i rappresentanti degli studenti, organizzano per i nuovi iscritti incontri di introduzione agli studi universitari; forniscono un&#x27;assistenza individualizzata, mediante l&#x27;assegnazione alle matricole di docenti come tutor; organizzano corsi di recupero per colmare eventuali difficoltà che provengano dal percorso di studi precedente. I Dipartimenti organizzano incontri in cui vengono presentati: l&#x27;attività scientifica in corso, i progetti futuri, le possibilità di fruizione di biblioteche, di musei e di laboratori. L&#x27;Università si impegna a rimuovere le barriere architettoniche e strutturali che impediscono la piena fruizione dei servizi e delle attività da parte dei diversamente abili.</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81cd-af35-cc18dd1faedf" class="toggle"><li><details open=""><summary><strong>Art. 4 - Ricerca e didattica</strong></summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8125-85ae-d4c92dd5a0ad" class="">L&#x27;Università favorisce la sinergia di ricerca e didattica. La costante applicazione allo studio e alla ricerca costituiscono ragione e fondamento dell&#x27;autorevolezza del corpo docente. Gli studenti hanno diritto ad una didattica per obiettivi culturali, formativi e professionalizzanti qualificati, nei quali il processo formativo sia affiancato alla ricerca.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8148-be40-eacd791010c6" class="">Ogni studente ha diritto a costruire il proprio sapere critico insieme ai docenti. Al fine di rendere efficace la sinergia tra docenti e studenti, l&#x27;Università predispone spazi e occasioni per la costruzione di un patrimonio di conoscenze condivise.</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81b8-8e61-d499d84f786b" class="toggle"><li><details open=""><summary><strong>Art. 5 - Forme di partecipazione democratica, doveri</strong></summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8165-a6c4-e1ca48ac4432" class="">L&#x27;Università garantisce forme di partecipazione democratica a tutte le componenti accademiche. Università, Atenei federati, Facoltà, Corsi di Studio e Dipartimenti garantiscono l&#x27;attivazione di tutti gli organismi previsti dallo Statuto e dai rispettivi regolamenti; s&#x27;impegnano a condurre le consultazioni elettorali con tempestività e a favorire la massima informazione e partecipazione, anche favorendo l&#x27;associazionismo studentesco. Le elezioni universitarie per il rinnovo delle rappresentanze studentesche è opportuno che siano tenute nello stesso periodo (election day) e secondo modalità comuni tali da garantire la massima affluenza al voto.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8114-9519-c5fed81c2eaf" class="">Gli studenti hanno altresì il diritto di partecipare agli organi competenti per la valutazione del sistema formativo e per le decisioni riguardanti l’organizzazione della didattica, nel rispetto del Regolamento di Ateneo. Ogni organismo elettivo e ciascuno dei suoi membri ha il compito di rappresentare e tutelare interessi, diritti e doveri di tutte le componenti accademiche, di esercitare funzioni propositive nei confronti delle strutture di governo dell&#x27;Università e di promuovere la diffusione delle informazioni relative agli aspetti decisionali dell&#x27;università.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8105-86ec-dad3d73871fe" class="">La partecipazione democratica è garantita anche dall&#x27;efficienza dell&#x27;azione amministrativa, fondata sui principi della trasparenza dei diritti e delle responsabilità, della semplificazione delle procedure e della soddisfazione degli utenti rispetto al servizio offerto. Il diritto d&#x27;accesso è regolato dalle leggi vigenti in materia nell&#x27;ordinamento dello Stato italiano, e dal regolamento adottato dall&#x27;Università.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81b1-8333-d848e86dddf5" class="">Gli studenti partecipano responsabilmente alla vita accademica, sia a titolo individuale, che     eventualmente come rappresentanti negli organi statutari. Essi hanno il dovere di rispettare lo Statuto dell&#x27;Università ed ogni norma regolamentare; essi hanno il dovere di rispettare gli ambienti, le strutture e le attrezzature, condividendo regole di civile convivenza e di rispetto reciproco tra i componenti della comunità accademica.</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8108-a1a3-fe612f5c5db8" class="toggle"><li><details open=""><summary><strong>Art. 6 - Organi di tutela dei diritti:</strong> </summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8175-9bdf-f2776e33456f" class="">Sono organi di tutela degli studenti: il Garante dei diritti e dei doveri degli studenti dell&#x27;Università; il Difensore degli studenti di ciascuna Facoltà; l&#x27;Osservatorio studentesco di Facoltà, da regolamentare da parte dei Consigli di Facoltà. Il Garante dei diritti degli studenti ha la funzione di coordinare l&#x27;azione dei Difensori che agiscono nelle singole Facoltà, consultando in merito i rappresentanti degli studenti negli organi centrali dell&#x27;Università e riferendo periodicamente al Rettore della sua attività e dei problemi insorti. Il Garante è nominato dal Rettore, sentiti i Rappresentanti degli studenti negli organi accademici centrali. Il Difensore degli Studenti di ciascuna Facoltà, scelto dal Preside, consultati i Rappresentanti degli studenti, ha il compito di garantire i diritti degli studenti in tutti gli ambiti della vita universitaria, e di garantire l&#x27;applicazione dei contenuti della presente Carta. Gli studenti, direttamente o tramite i loro rappresentanti negli organi accademici, possono rivolgere richieste e quesiti ai Difensori con ogni garanzia di riservatezza.I Difensori di Facoltà esercitano la propria azione mediante risposte scritte riservate o mediante audizione o convocazione delle parti interessate.</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81a1-a0a3-f6cd48228db6" class="toggle"><li><details open=""><summary><strong>Art. 7 - Inserimento degli studenti nelle attività di ricerca</strong></summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-810a-853d-db012f57c94e" class="">L&#x27;Università considera suo compito primario la ricerca di base e applicata. Per la partecipazione degli studenti alle attività e progetti di ricerca saranno definite norme che ne regolino le condizioni. L&#x27;Università favorisce la partecipazione degli studenti alle attività di ricerca anche con la finalità di preparazione di tesi su basi sperimentali. I regolamenti di Facoltà disciplinano le modalità d&#x27;accesso degli studenti a posti predefiniti di stage per attività di ricerca, anche per la preparazione dell&#x27;elaborato finale dei diversi cicli formativi.</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-817c-b892-c761cc6494b7" class="toggle"><li><details open=""><summary><strong>Art. 8 - Dimensione internazionale, mobilità studentesca</strong></summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81ce-a752-ec2673f1f2a5" class="">L&#x27;Università s&#x27;impegna a favorire la dimensione internazionale degli studi, dell&#x27;insegnamento e della ricerca scientifica, promuovendo programmi di ricerca e di scambio culturale, e agevolando le procedure amministrative che regolano la mobilità di docenti, ricercatori e studenti. L&#x27;Università favorisce la mobilità studentesca valutando la coerenza dei percorsi formativi (tipologia dei corsi e relativi titoli, crediti formativi) ed aderendo a programmi a tal fine predisposti in ambito internazionale per i diversi livelli di formazione, conformemente ai principi fissati dalla Carta di Strasburgo degli studenti europei e dallo specifico Regolamento dell&#x27;Università.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81e1-b06d-f71ed69330e1" class="">Per conseguire la mobilità internazionale, l&#x27;Università promuove iniziative utili al superamento degli ostacoli di natura socio-economica e culturale; tali iniziative comprendono accordi con le istituzioni locali, nazionali e internazionali che prevedano agevolazioni per l&#x27;orientamento, la didattica e il sostegno, e volte a favorire il diritto allo studio anche per gli studenti stranieri.</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-815d-bac5-fc0602457a22" class="toggle"><li><details open=""><summary><strong>Art. 9 - Finalità e contenuti degli insegnamenti</strong></summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81ba-b8ee-e5913d70831d" class="">Finalità dell&#x27;insegnamento universitario è fornire agli studenti gli strumenti di crescita culturale e professionale, integrando le conoscenze da loro acquisite nella complessità dello sviluppo della cultura e della scienza, anche con riferimento alle modifiche delle professionalità e alle dinamiche del mercato del lavoro.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8121-aaa5-ecd8b848ea54" class="">I programmi di studio sono approvati dai consigli dei Corsi di Studio con l&#x27;apporto dei rappresentanti degli studenti nei consigli stessi. I docenti devono essere disponibili a tener conto delle proposte degli studenti in merito ai contenuti e alle modalità di articolazione dell&#x27;insegnamento.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81e0-98c4-e66b196a7016" class="">I docenti sono impegnati a mettere a disposizione degli studenti i sussidi utilizzati nell&#x27;attività didattica. Gli studenti hanno diritto di seguire gli insegnamenti impartiti nell&#x27;Università e di sostenere esami in tutte le Facoltà, entro i limiti stabiliti dalle norme di legge e dai regolamenti, nonché dalle disposizioni del Senato Accademico.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81a9-aad4-f981077786a1" class="">L&#x27;Università promuove la valutazione dell&#x27;efficacia delle attività formative a livello di Università e di Facoltà, coinvolgendo nei Nuclei di Valutazione i rappresentanti degli studenti negli organi accademici. La valutazione comprende anche le modalità adottate per le verifiche di profitto.</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8178-90cf-f713a7e75982" class="toggle"><li><details open=""><summary><strong>Art. 10 - Metodologia ed efficacia della didattica</strong></summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8196-8bb0-ded2c61f5f9d" class="">L&#x27;Università valorizza la qualificazione didattica dei docenti, con riferimento alla crescita e maturazione dei destinatari, all&#x27;adeguatezza del linguaggio adottato, all&#x27;utilizzazione di strumenti sussidiari. L&#x27;Università provvede alla valutazione dell&#x27;efficacia e della qualità della didattica attraverso il Nucleo di Valutazione di Università; la valutazione nelle singole Facoltà è effettuata dai Nuclei di Valutazione di Facoltà.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81f8-bae5-ccff5cb85cc0" class="">Finalità della didattica è quella di far sì che il numero maggiore di studenti consegua il titolo finale nel periodo di durata legale del corso, avendo acquisito un atteggiamento scientifico ed un ampio ed approfondito patrimonio di conoscenze/competenze, anche tenendo conto delle condizioni all&#x27;ingresso del percorso formativo.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81b8-a5f8-fadffdb65cdb" class="">L&#x27;Università attiva iniziative volte a ridurre i fenomeni della dispersione e dell&#x27;abbandono.</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-815e-8cf9-e606f201786b" class="toggle"><li><details open=""><summary><strong>Art. 11 - L&#x27;impegno degli studenti</strong></summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8177-a785-d1fc5a8ea73b" class="">L&#x27;Università favorisce una formazione critica complessiva, contenendo il numero delle verifiche di profitto a quanto indispensabile ed evitando la frammentazione dei corsi e delle verifiche di profitto, che di norma non devono superare 8 prove d&#x27;esame per ciascun anno di corso (20 in tutto il triennio). Il sistema dei crediti definisce l&#x27;impegno richiesto agli studenti per frequentare con profitto l&#x27;università; il superamento della prova d&#x27;esame certifica l&#x27;impegno di studio corrispondente al numero di crediti attribuito al corso. Gli studenti sono corresponsabili del successo o dell&#x27;insuccesso del processo formativo.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81bc-ae93-f75eece0cae7" class="">Ad essi si richiede costanza nell&#x27;applicazione, rigore nello studio, spirito critico e curiosità scientifica, partecipazione alla vita culturale e sociale dell&#x27;Università, inserimento nelle attività di ricerca. Gli studenti hanno il diritto/dovere di informarsi per tempo della programmazione didattica e di partecipare quindi alle attività didattiche previste.</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8139-b7ec-eb6fc8537d6d" class="toggle"><li><details open=""><summary><strong>Art. 12 - Spazi, servizi, attrezzature</strong></summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8163-a1d6-f059df41164d" class="">L&#x27;Università mette a disposizione degli studenti spazi attrezzati e servizi (biblioteche, aule studio, aule informatiche, centri copie, mense, bar, ecc.) che consentano lo svolgimento adeguato delle attività di studio, di formazione e ricerca. Le strutture destinate ad attività culturali, sociali, sportive e ricreative sono aperte a tutte le componenti dell&#x27;Università, secondo la regolamentazione approvata dagli organi centrali dell&#x27;Università.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81b4-8e67-ff9e16c104a7" class="">Negli eventuali organi di programmazione o di governo devono trovare rappresentanza gli studenti insieme con le altre componenti dell&#x27;Università. L&#x27;Università tramite il CUS provvede a destinare spazi all&#x27;attività sportiva e ricreativa e di aggregazione tra le diverse componenti dell&#x27;Università.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8111-8fbc-cc549192caab" class="">L&#x27;Università favorisce per gli studenti forme di assistenza al disagio, d&#x27;intesa con le istituzioni pubbliche competenti in tema di diritto allo studio e di tutela socio-sanitaria.</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8179-99ef-eba18e87f3b9" class="toggle"><li><details open=""><summary><strong>Art. 12 bis – Gestione ed utilizzazione spazi destinati agli studenti</strong></summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81f0-b321-f99959cb21e9" class="">Compatibilmente con la disponibilità di spazi, in ogni Facoltà vengono messi a disposizione uno o più locali adibiti sia a sala di lettura che a spazio di aggregazione. La gestione di detti locali è affidata ad una Commissione di cinque rappresentanti degli studenti nei Consigli di Facoltà, identificati dal</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81fa-a7be-faf5e2bce778" class="">Preside in relazione ai voti riportati dalle singole liste con almeno il 5% dei voti validi; i nominativi sono identificati in relazione ai voti riportati nell’ambito delle singole liste.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81f0-b88e-eaad745c8d4e" class="">L’utilizzazione di detti locali avviene nel rispetto dell’orario di apertura e chiusura dell’edificio ove sono ubicati i locali. Attività extra-orario devono essere autorizzate dal dirigente della struttura (Preside o Direttore di Dipartimento), su richiesta sottoscritta da un rappresentante degli studenti nel Consiglio di Facoltà, protocollata in entrata dal dirigente della struttura e da questi autorizzata per iscritto.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81bf-a293-d072b4c5f90f" class="">La disponibilità di aule per riunioni proposte dagli studenti è subordinata al rispetto delle attività accademiche programmate (lezioni, seminari, didattica integrativa, esercitazioni). In ogni caso l’utilizzazione delle aule deve rispettare l’orario di normale apertura e chiusura, nonché il calendario accademico.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81a3-8f11-cfdbe747ab67" class="">L’utilizzazione delle aule al di fuori degli orari consentiti, così come l’utilizzazione per finalità diverse da quelle di studio o di riunione accademica o il danneggiamento di muri, suppellettili ed impianti comporta la revoca dell’autorizzazione alla disponibilità. Con specifici provvedimenti l’Università provvederà al ristoro dei danni e alla attribuzione di responsabilità.</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81be-875c-e478f6a3bb3b" class="toggle"><li><details open=""><summary><strong>Art. 13 - Stage esterni all&#x27;Università, riconoscimento dei crediti</strong></summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8182-abbf-ed9be94c7f74" class="">L&#x27;Università incentiva esperienze svolte al di fuori del Corso di Studio che presentino una valenza formativa coerente con l&#x27;indirizzo del corso medesimo. Le esperienze accreditabili riguardano tirocini, attività di ricerca, corsi ed iniziative culturali che abbiano contribuito a far acquisire conoscenze appropriate, coerenti con il curriculum formativo del Corso di Studio.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81e9-a33c-f26311bc9abd" class="">Le Facoltà provvedono a regolamentare le modalità di riconoscimento dei crediti maturati in esperienze extrauniversitarie. L&#x27;attività professionale o di servizio non è riconoscibile come credito formativo disciplinare.</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8137-971d-c09b11f0fbbf" class="toggle"><li><details open=""><summary><strong>Art. 14 - Inizio e svolgimento dei Corsi, pubblicità degli orari</strong></summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8165-8869-d4f67736c72b" class="">Le Facoltà hanno il dovere di iniziare corsi di studio in tempo utile e comunque entro il termine massimo stabilito dal Senato Accademico. Dell&#x27;inizio dei corsi, dei programmi, dei docenti, degli orari viene data opportuna comunicazione, controllata ed aggiornata, attraverso tutti i mezzi di comunicazione disponibili e più efficaci, privilegiando modalità rapide quali le pagine del sito nternet e il servizio personalizzato di mailing su posta elettronica per studenti iscritti.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-816b-abfe-ed49e3466e3b" class="">Gli studenti hanno diritto ad informazioni precise ed aggiornate sugli orari delle lezioni; il rispetto degli orari, salvo eventi eccezionali, costituisce obbligo organizzativo del Corso di Studio e del singolo docente. I Corsi di Studio dovranno curare - nei limiti del possibile - che la didattica “frontale” per ogni anno di corso sia concentrata in moduli orari tali da consentire allo studente di utilizzare per lo studio personale il tempo previsto dal sistema dei crediti. Gli studenti hanno diritto/dovere di frequentare, per quanto possibile, con regolarità e sequenzialità le lezioni del proprio Corso di Studio. Essi possono chiedere, in presenza di fondati motivi, il cambio del corso di riferimento. Gli studenti hanno diritto alla regolarità degli orari di ricevimento dei docenti e ad avere da questi, spiegazioni sugli argomenti trattati. I docenti sono tenuti a comunicare con tempestività ogni eventuale variazione al riguardo secondo le modalità previste. L&#x27;Università s&#x27;impegna a definire con gli studenti gli standard minimi di comunicazione che ogni docente deve rispettare. L&#x27;Università promuove azioni concertate con il Ministero della Giustizia, o con le sue strutture decentrate, per attivare forme d&#x27;istruzione anche a distanza, e per consentire di sostenere gli esami per coloro che abbiano restrizioni delle libertà personali.</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8192-b299-c46781bbbdc4" class="toggle"><li><details open=""><summary><strong>Art. 15 - Tempo parziale e frequenza</strong></summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8192-b655-d7c49d318037" class="">L&#x27;Università si impegna a favorire per quanto possibile opportunità di studio anche a quegli studenti che presentino difficoltà di frequenza per motivi di lavoro, attivando corsi a distanza, rendendo disponibili sussidi didattici anche in modalità e-learning e lezioni in orario serale.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81d3-980e-f90693ceebb2" class="">I docenti, accertate le ragioni della difficoltà di frequenza di uno studente, devono indicargli, nel rispetto della normativa sui crediti, il carico di studio integrativo del programma previsto per gli studenti frequentanti. L&#x27;Università favorisce forme articolate di organizzazione didattica, anche attraverso l&#x27;applicazione del tempo parziale, in particolare per gli studenti lavoratori.</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-813c-9ed4-c0c551d3807b" class="toggle"><li><details open=""><summary><strong>Art. 16 - Programmazione didattica di Facoltà, Sessioni e Appelli</strong></summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8109-85fe-d6346598eff2" class="">Gli studenti hanno diritto di sostenere prove d&#x27;esame in ogni sessione, avendo il dovere di prenotarsi e di disdire la prenotazione entro i termini prefissati. Le Facoltà provvedono a definire per tempo il calendario annuale delle sessioni e degli appelli, evitando eccessive concentrazioni delle prove d&#x27;esame, ma anche evitando la sovrapposizione tra lezioni ed esami. Le Facoltà curano che il numero delle sessioni e degli appelli siano omogenei tra i Corsi di Studio. Le Facoltà provvedono a definire minimo due appelli straordinari per studenti fuori corso, ripetenti e lavoratori. Non è consentito ai docenti anticipare la data delle prove rispetto a quella prevista dal calendario. L&#x27;eventuale variazione della data delle prove deve costituire un fatto eccezionale e deve essere comunque pubblicizzata tempestivamente.</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81b8-a6a3-cf8f002965d0" class="toggle"><li><details open=""><summary><strong>Art. 17 - Prove di valutazione del profitto ed esami</strong></summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81e5-b42c-dc5d6b2975ad" class="">La prova d&#x27;esame verte sul programma del corso, opportunamente divulgato all&#x27;inizio delle lezioni e reso pubblico sul sito di Facoltà e nell&#x27;Ordine degli Studi. Gli studenti hanno diritto a sostenere l&#x27;esame sul programma del corso che hanno frequentato, e col docente responsabile del corso stesso, purché sostengano la prova d&#x27;esame entro i tre anni accademici successivi a quello nel quale è stato tenuto il corso.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81a3-b4bb-ff0ea935af84" class="">Contenuto, modalità e numero delle prove d&#x27;esonero, qualora integralmente o parzialmente sostitutive della prova scritta e/o orale, sono comunicati all&#x27;inizio delle lezioni. Gli esami devono essere programmati in modo tale che lo studente possa sostenere tutte le prove d&#x27;esame previste nel periodo didattico (quadrimestre, semestre, anno).</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81c0-99e7-c864658af7df" class="">Se l’esito dell’esame non è soddisfacente per lo studente, questi ha diritto a ritirarsi senza conseguenze per il suo curriculum accademico (l’esame, in tal caso, può essere annotato come non concluso soltanto per fini statistici, garantendo l’anonimato dello studente). Lo stesso esame può essere ripetuto nell’appello successivo.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8144-ad99-d650f8314bea" class="">Lo studente avrà cura di programmare le sue prove d&#x27;esame in modo da evitare la sovrapposizione delle date d&#x27;appello di due o più esami. Nel caso di sovrapposizione inevitabile, lo studente ha il diritto di sostenere comunque l&#x27;esame all&#x27;interno della stessa sessione.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8197-8fec-cfac511fd024" class="">Sulla base delle prenotazioni o di altre modalità di stima preventiva degli esaminandi, i docenti devono essere in grado di pubblicizzare l&#x27;orario approssimativo di ogni prova. Gli esami sono pubblici. Al termine della prova d&#x27;esame lo studente ha diritto di conoscere gli elementi di giudizio che hanno determinato la formulazione del voto nonché di prendere visione della propria prova, qualora scritta. I docenti sono tenuti a limitare i loro giudizi alla preparazione espressa nel corso della prova dallo studente.</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8112-9401-f7af5969cd3d" class="toggle"><li><details open=""><summary><strong>Art. 18 - Prova scritta finale</strong></summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81ca-a59d-dfed01c129dd" class="">Ogni studente ha il diritto di scegliere il relatore e l&#x27;argomento della prova scritta finale più rispondente alle proprie aspettative, nel rispetto delle competenze e degli impegni di ciascun docente. Entro sei mesi dal termine del suo percorso di studio lo studente ha il diritto di avere assegnato un argomento con relativo relatore.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-818f-aff6-e9b3f9d1a283" class="">Nel caso che il relatore da lui scelto non sia disponibile, il Presidente del Corso di Studio è tenuto a sottoporgli una rosa di almeno tre docenti tra cui scegliere. Lo studente ha il dovere di produrre, sulla base delle indicazioni concordate, un elaborato originale, esplicitando le fonti utilizzate ed attenendosi alle convenzioni scientifiche dello specifico settore di studi. Nel periodo di preparazione dell&#x27;elaborato finale il docente-relatore è impegnato ad assistere lo studente nel suo lavoro. Tempi e modi degli incontri di revisione vengono concordati secondo norme generali stabilite dal Consiglio di Corso di Studio. La durata dell&#x27;impegno per la preparazione dell&#x27;elaborato finale deve essere commisurata al numero di crediti ad essa riservati.</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-810b-8bc8-c1c0453fcc8d" class="toggle"><li><details open=""><summary><strong>Art. 19 - Inserimento professionale degli studenti</strong></summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-811f-b09e-d55dc63be73a" class="">L&#x27;Università agevola l&#x27;inserimento professionale dei propri studenti sia durante il percorso di studi, attuando i tirocini ed ogni altra iniziativa atta a favorire il raccordo tra esperienza formativa e attività professionale, sia al termine del percorso di studi, realizzando l&#x27;incontro tra Università e mondo del lavoro e favorendo esperienze di confronto degli studenti con la realtà lavorativa. L&#x27;Università favorisce l&#x27;incontro tra domanda ed offerta di lavoro, anche preparando gli studenti ad usufruire delle misure previste dalle leggi nazionali, regionali e dagli interventi locali volti a favorire l&#x27;imprenditoria giovanile. In questo processo l&#x27;Università è impegnata a tutelare i diritti degli studenti sul lavoro, sulla dignità e sulla sicurezza del lavoro in tutte le sue forme.</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8103-9330-fb819cb9a1e5" class="toggle"><li><details open=""><summary><strong>Art. 20 - Tutela della privacy</strong></summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8100-9602-eb6442ef9378" class="">L&#x27;Università tutela, secondo la normativa vigente, la privacy degli studenti. Gli strumenti di sorveglianza audio-video possono essere attivati solo per giustificati motivi di sicurezza, secondo la vigente normativa in materia.</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-819b-b14d-f0ea1ae5f4a4" class="toggle"><li><details open=""><summary><strong>Art. 21 - Validità della Carta dello Studente</strong></summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8192-b712-fafdb42889a2" class="">La presente “Carta dei diritti e dei doveri delle studentesse e degli studenti” ha valore di riferimento in tutte le Facoltà dell&#x27;Università. Le singole Facoltà possono integrarla, nel rispetto dei principi stabiliti dalla Carta stessa. La presente Carta entra in vigore dall&#x27;anno accademico 2008/2009.</p></div></details></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8131-b479-ecd59ac6bd8c" class="toggle"><li><details open=""><summary>Carta dei diritti degli studenti</summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8124-a37d-e5f46399ce44" class="">Adunanza dell’8 settembre 2011, Il consiglio nazionale degli studenti universitari approva all’unanimità la seguente mozione: </p></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8109-82da-fac0c127ba2f" class="toggle"><li><details open=""><summary><strong>Art. 1 – Principi e Tutele</strong></summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8148-9ffa-e7842a9d215c" class="">Gli studenti e le studentesse, nella comunità universitaria, sono portatori di diritti senza distinzione di sesso, nazionalità, condizione familiare e sociale, provenienza territoriale, orientamento religioso, politico e sessuale e con pari dignità rispetto alle altre componenti universitarie. L&#x27;Università è una comunità umana e scientifica, di insegnamento e di ricerca. È suo compito contribuire all&#x27;innalzamento del livello delle conoscenze scientifiche e trasmettere il sapere disponibile alle nuove generazioni. È altresì suo compito formare le nuove generazioni al libero esercizio del pensiero e al senso della responsabilità sociale delle proprie funzioni attuali e future. Tutti gli studenti hanno il diritto di accedere a percorsi formativi di ogni livello, a prescindere dalle condizioni economiche e sociali.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81b7-acef-f69a54a3fd29" class="">Gli studenti hanno diritto ad una didattica qualificata e finalizzata al raggiungimento degli obiettivi formativi, culturali e professionalizzanti del corso di studio. Gli studenti hanno diritto ad accedere agli strumenti necessari per colmare eventuali lacune culturali, inerenti al percorso di studio. Gli studenti hanno diritto a partecipare alla vita universitaria secondo i principi di autonomia di pensiero e di libera espressione delle proprie opinioni. Gli studenti hanno il diritto di associarsi od organizzarsi collettivamente e riunirsi in assemblea nei luoghi dell’Università, manifestando le proprie opinioni pubblicamente. Gli studenti hanno il diritto di avere luoghi dell’Ateneo dedicati alle attività sociali, di studio e di confronto collettivo. Gli studenti diversamente abili hanno diritto a partecipare attivamente e pienamente ad ogni fase della vita universitaria. L’Ateneo provvede a rimuovere gli ostacoli all’integrazione nella comunità universitaria anche attraverso l’istituzione di un ufficio per l’accoglienza ed il supporto necessario per venire incontro agli specifici bisogni ed esigenze.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8193-9e73-e6ed8dcd6532" class="">Gli studenti, individualmente o attraverso le rappresentanze studentesche, hanno diritto di denunciare violazioni della presente carta agli organi competenti e al Rettore. Il Rettore vigila sul rispetto dei diritti sanciti dalla presente Carta.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81dd-b55f-ff8b181b6536" class="">Gli studenti hanno diritto a rivolgersi al Garante degli Studenti che è a disposizione di questi per assisterli nell’esercizio dei loro diritti e per ricevere eventuali reclami o doglianze.</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8170-939d-dd1337341f4d" class="toggle"><li><details open=""><summary><strong>Art. 2 – Didattica</strong></summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-818d-b1d3-e87d6e92a656" class="">Gli studenti hanno diritto ad una didattica organizzata e svolta dal titolare dell’insegnamento finalizzata al raggiungimento degli obiettivi formativi ed ai risultati attesi. Gli studenti hanno diritto di presentare piani di studio individuali e di inserire attività formative a loro scelta in base ai loro interessi all’interno degli stessi, nei limiti stabiliti dagli ordinamenti didattici, con la preventiva approvazione da parte della competente struttura didattica. Gli studenti hanno diritto di frequentare corsi di recupero organizzati dalle Facoltà di appartenenza nel caso vengano riscontrate lacune nella loro preparazione attraverso opportune valutazioni all’atto dell’iscrizione ai corsi di laurea, ai corsi di laurea magistrale e quelli a ciclo unico. Tali corsi devono essere tenuti in orari compatibili con l’orario di lezione e fuori dalla sessione d’esame. Gli studenti possono scegliere se sostenere la prova di verifica, ove prevista, subito dopo la conclusione del corso o durante le sessioni d’esame nell’arco del primo anno. Se lo studente non supera la valutazione ha diritto ad ulteriori prove e comunque non viene preclusa la possibilità di sostenere gli esami previsti dal piano degli studi ad eccezione di quelli per i quali sia propedeutico il recupero del debito formativo, fermo restando il rispetto delle propedeuticità ove esistenti. Gli studenti hanno diritto di organizzare attività formative, culturali e seminariali con l’appoggio materiale dell’Università, nel rispetto della normativa vigente. Gli studenti hanno diritto ad attività di orientamento e tutorato. I Corsi di studio e le Facoltà provvedono a distribuire tali attività tra il personale docente, quale parte integrante dei rispettivi carichi didattici.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8169-9aa1-db918f353bbb" class="">Gli studenti hanno diritto di vedersi assegnato, al momento dell’iscrizione, un tutor-docente che li segua per tutto il percorso di studio. Gli studenti diversamente abili hanno diritto ad essere affiancati da personale qualificato. Gli studenti hanno diritto ad essere ricevuti dai docenti presso le strutture dell’Ateneo, in orari di ricevimento comunicati ad inizio anno, almeno un giorno di ricevimento la settimana, per una durata non inferiore a due ore, da tenersi nelle strutture dell’Ateneo nell’arco dell’anno accademico ed in caso di necessità a prendere appuntamento con i docenti per essere ricevuti in orari diversi. Tali orari devono essere affissi in bacheca e pubblicati sui siti internet della Facoltà o dei Corsi di Studio.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-819f-895f-d17061eb3913" class="">Gli studenti hanno il diritto di seguire le lezioni, le esercitazioni di laboratorio senza sovrapposizione con le attività di tirocini. Le lezioni ed i tirocini devono svolgersi preferibilmente nella fascia oraria 8.00-20.00. Gli studenti hanno diritto ad una pausa pranzo di almeno un’ora. I Presidi vigilano sul rispetto di tale norma. La rilevazione della frequenza con firme o altro sistema alle lezioni è consentita esclusivamente nei casi previsti dall’Ateneo.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81b8-b249-db45e6ba0a46" class="">Gli studenti hanno diritto a strutture didattiche idonee che consentano una reale fruizione dei corsi, delle biblioteche e dei laboratori. In particolare devono essere garantite aule con un numero sufficiente di posti a sedere, biblioteche e spazi studio convenientemente attrezzati, laboratori funzionanti e accessibili. L’Ateneo deve attrezzare un numero sufficiente di aule informatiche e adeguata copertura WI-FI per garantire agli studenti l’accesso alle reti telematiche. </p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-813c-b6fa-e316f099a0db" class="">Deve essere rimossa ogni barriera architettonica che possa impedire la frequenza dei corsi, la partecipazione agli esami, l’accesso alla biblioteca e agli spazi universitari.<br/>Gli studenti hanno diritto ad ottenere i certificati relativi alla propria carriera, avendoa accesso a tale servizio tramite i mezzi informatici. Le segreterie studenti devono avere una casella di posta elettronica dedicata alla corrispondenza con gli studenti.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81ba-96be-e96e662f896f" class="">Gli studenti che partecipano ad attività di seminari, convegni o progetti riconosciuti affini dal Consiglio di Corso di Laurea di appartenenza, hanno diritto di chiederne il riconoscimento in CFU delle ore svolte secondo i rispettivi ordinamenti didattici. Gli studenti, che per tale attività hanno accumulato un ritardo nella consegna dei compiti inerenti i laboratori hanno diritto ad una proroga dei termini stabiliti, da concordare con il docente responsabile del laboratorio, previo parere della struttura didattica competente.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8145-b5b6-da7663336713" class="">In caso di prove d’esame integrate tra diversi insegnamenti, ciascun insegnamento non può essere inferiore a 3 CFU né prevedere frammentazione decimale dei crediti. Nel caso in cui le competenti strutture didattiche, in corso d’anno, apportino modifiche all’offerta formativa o all’erogazione dei corsi, gli studenti interessati hanno diritto di modificare il piano di studi, nella parte interessata dalla modifica, durante un qualsiasi momento dell’A.A. in corso, senza costi. Gli studenti hanno il diritto di concordare l’argomento della prova finale con il docente relatore, autonomamente scelto dallo studente.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-810a-9f49-dd9b3268a830" class="">Gli studenti hanno diritto a portare a compimento il lavoro per la prova finale in tempi proporzionati al numero di CFU per essa previsti dall’ordinamento didattico del proprio corso di studi.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-814d-ac2f-c24523787c19" class="">La valutazione della prova finale dello studente in ogni caso non deve essere vincolata ai tempi di completamento effettivo del percorso di studio.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-817a-be09-d75c12f6237f" class="">Gli studenti hanno diritto di valutare in maniera anonima, attraverso apposite schede di<br/>valutazione, i corsi frequentati. La distribuzione di tali schede avviene all’interno di ogni periodo didattico. Le schede sono esaminate dal Nucleo di Valutazione che garantisce la pubblicità dei risultati in forma disaggregata per ciascun insegnamento.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8192-a1db-eaaba42f1061" class="">Gli studenti hanno diritto di accedere ai dati statistici, elaborati dal centro di calcolo d’Ateneo, relativi agli esiti dei percorsi formativi, nel rispetto della normativa vigente.</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-819c-911a-f5f2cac4fea8" class="toggle"><li><details open=""><summary><strong>Art. 3 – Modalità d’esame e valutazione</strong></summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81b5-a8eb-c452da645f2f" class="">Per ogni anno accademico per ciascun insegnamento ogni studente ha diritto ad un numero minimo di 7 appelli e ad un ulteriore appello straordinario per gli studenti fuori corso.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81b6-b6e0-fc4c83c7c205" class="">È diritto degli studenti poter sostenere tutti gli esami, per i quali abbiano acquisito la frequenza, in ogni sessione e in tutti gli appelli, nel rispetto delle propedeuticità e delle eventuali attestazioni di presenza previste dall’ordinamento degli studi Tali appelli devono essere posti ad intervalli di almeno due settimane. Le date degli appelli d’esame relativi a corsi appartenenti allo stesso semestre e allo stesso anno di corso non possono sovrapporsi.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8195-9ae9-f6be09fa011d" class="">Gli studenti hanno diritto, prima dell’inizio del corso, di avere tutte le informazioni relative alla prova d’esame e al materiale didattico. L’accesso a tale materiale, attraverso la biblioteca, centro servizi delle Facoltà e/o siti internet deve essere garantito e gratuito. In ogni caso la preparazione ed il sostenimento dell’esame non possono essere legati alla verifica dell’utilizzo, da parte dello studente, di uno specifico libro di testo. La prova d’esame deve vertere sul programma del corso, opportunamente divulgato. Il programma del corso e i relativi contenuti devono essere presenti nel materiale didattico indicato dal docente e pubblicato nella Guida dello studente. Nel caso in cui lo studente non condivida la valutazione della commissione esaminatrice ha diritto di ritirarsi, senza che sia trascritto negli atti relativi alla propria carriera . L’esame in tal caso può essere annotato come “non concluso” soltanto per fini statistici, garantendo l’anonimato dello studente.  Gli studenti hanno diritto di conoscere, fermo restando il giudizio della commissione, gli elementi di giudizio che hanno portato all’esito della prova d’esame e, in caso di prova scritta, a prendere visione del proprio elaborato e di conoscere le modalità di correzione. La valutazione del profitto degli studenti non deve essere in alcun modo effettuata sul rendimento di precedenti esami. È diritto dello studente consegnare il libretto alla conclusione dell’esame per l’identificazione e, in caso di esito positivo, per la verbalizzazione dello stesso. 7. Gli studenti hanno diritto ad iscriversi all’anno di corso successivo indipendentemente dal tipo di esami sostenuti e dal numero di crediti acquisiti ferma restando la possibilità di iscriversi come studente ripetente.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-817b-a00f-ebbb6584e8ea" class="">Gli studenti hanno diritto di conoscere il calendario degli esami di profitto, non oltre il 30 ottobre di ogni anno. Le date degli appelli, che devono essere pubblicate almeno trenta giorni prima dell’inizio della sessione, non possono essere in nessun caso anticipate. La data di un appello può essere posticipata solo previa autorizzazione del Preside. Gli studenti hanno diritto, nei casi di difficoltà amministrativa nell’attestazione dell’acquisizione della frequenza, a fornire tale attestazione attraverso autocertificazione, con verifica successiva da parte delle strutture amministrative.</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81bc-9b8c-d385516e88a0" class="toggle"><li><details open=""><summary><strong>Art. 4 – Tirocini e Stage</strong></summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-818b-b6c9-d02f2b5d2c38" class="">Gli studenti hanno diritto ad effettuare stage e tirocini secondo le finalità didattiche stabilite dalle strutture competenti, nel rispetto dei tempi di studio, di vita e delle condizioni socio-economiche dello studente. Le convenzioni stipulate con le strutture di tirocinio devono attenersi alla presente carta e devono prevedere orari compatibili con le esigenze degli studi e devono escludere i turni di notte. Nel caso di tirocinio gli studenti non possono in ogni caso essere utilizzati per sostituire personale della struttura ospitante. Il Preside della Facoltà, in accordo con il responsabile della struttura, vigila sul rispetto di tale norma. Gli studenti hanno diritto di essere seguiti e guidati, nello svolgimento delle mansioni e delle attività formative presso le strutture ospitanti il tirocinio o lo stage, da un tutore individuato tra i docenti universitari indicato dalle competenti strutture didattiche e da un tutore individuato dalla struttura ospitante. Gli studenti nelle strutture di tirocinio ospitanti, siano esse pubbliche o private, hanno diritto a: </p></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-810a-900c-e23cba3f9ec6" class="bulleted-list"><li style="list-style-type:disc">a. copertura assicurativa per infortuni e verso terzi; </li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-815f-90da-d531990877a4" class="bulleted-list"><li style="list-style-type:disc">b. svolgere il tirocinio nei giorni feriali, all’interno del periodo didattico Settembre-Luglio; </li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8164-9bc4-d089921c8afd" class="bulleted-list"><li style="list-style-type:disc">c. svolgere le attività di tirocinio in orari diversi da quelli destinati alla didattica frontale;</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8148-a5d6-fe1c3fdb1f65" class="bulleted-list"><li style="list-style-type:disc">d. svolgere un monte ore corrispondente al numero di crediti indicato nell’ordinamento didattico del corso; </li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-813f-9e68-ebf0a374c375" class="bulleted-list"><li style="list-style-type:disc">e. Lo studente può richiedere di svolgere non più di 5 ore di tirocinio al giorno. Il raggiungimento dei luoghi di tirocinio obbligatori fuori dalla sede dell’Ateneo deve essere garantito dall’Università.</li></ul></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-815b-8e9a-c3d712246c01" class="">Gli studenti hanno diritto ad una sospensione dai turni di tirocinio di almeno 5 giorni feriali prima dell’appello d’esame. Il controllo del regolare svolgimento delle attività di tirocinio è affidato alla commissione paritetica della Facoltà interessata.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8170-bf8a-fd36c0ebeda8" class="">Gli studenti hanno diritto di valutare le strutture e le attività di tirocinio attraverso questionari anonimi, distribuiti in ciascun periodo didattico dalla Facoltà di appartenenza. I risultati dei questionari anonimi riferiti anche alla struttura ospitante, esaminati dal Nucleo di Valutazione dell’Ateneo, sono resi pubblici presso le strutture dell’Ateneo. Gli studenti hanno diritto ad una valutazione del tirocinio, ove previsto, basata esclusivamente sugli obiettivi raggiunti. Qualora siano previsti obiettivi relativi a periodi di tempo definiti, gli stessi sono certificati dai docenti o dai responsabili delle strutture di tirocinio al termine di ogni periodo prestabilito.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81e6-90a9-c944ab74b9f6" class="">Qualora una particolare tipologia di tirocinio non renda possibile il rispetto delle norme prescritte in materia di giorni e di orari di svolgimento, può essere stipulata una convenzione apposita. La stipula, l’approvazione e l’attivazione di una convenzione che deroghi dalle norme prescritte dal presente articolo sono subordinate al parere favorevole del Consiglio Studentesco o di una sua apposita commissione. In questi casi lo schema di convenzione deve riportare esplicitamente le ragioni che giustificano la introdotta deroga.</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8173-8aaa-da8a1aca6bee" class="toggle"><li><details open=""><summary><strong>Art. 5 – Studenti lavoratori</strong></summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8122-b4b5-dff1a177f8a5" class="">Gli studenti che attestino, con opportuna certificazione, la loro condizione di lavoratori, possono concordare con le strutture didattiche competenti le modalità di didattica, di studio, d’esame, adeguate alle loro esigenze Gli studenti-lavoratori hanno diritto di vedersi riconosciute le attività lavorative svolte come attività di tirocinio, purché attinenti alle finalità didattiche del Corso di Laurea di appartenenza, previo parere della struttura didattica competente. Nessuna distinzione né riguardo al programma né alla modalità d’esame può essere operata fra studenti lavoratori e non. 4. Gli studenti lavoratori hanno diritto di concordare con il docente un orario di ricevimento, che tenga conto delle esigenze di entrambi.</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8178-ad2e-f1e8e2d5393f" class="toggle"><li><details open=""><summary><strong>Art. 6 – Studenti stranieri</strong></summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-815d-9a2c-f9c5c4cc68d0" class="">Gli studenti stranieri hanno diritto di partecipare attivamente e pienamente a tutte le fasi della vita universitaria all’interno delle Facoltà. L’Ateneo ne garantisce l’integrazione nella comunità universitaria, nel rispetto delle diversità religiose e culturali dello studente. Gli studenti stranieri hanno diritto a migliorare il loro livello di conoscenza della lingua italiana; a tal fine l’Università gratuitamente organizza appositi corsi anche per gli studenti ERASMUS e di altri programmi di scambio internazionale e per studenti provenienti da paesi in via di sviluppo.</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81a8-b778-dac3bfeb3ae1" class="toggle"><li><details open=""><summary>Art. 7 – Rappresentanti degli studenti</summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81d8-9a0b-d562ec5a3a3c" class="">Gli studenti hanno diritto ad essere rappresentati in tutti i consessi dell’Ateneo, secondo le norme di legge dello Statuto. I rappresentanti eletti dagli studenti hanno diritto di partecipare ai lavori dei Consigli o Commissioni in cui sono stati eletti o nominati. In caso di concomitanza con lezioni o attività di laboratorio e tirocinio con frequenza obbligatoria, l’assenza viene giustificata e non rientra nel computo delle assenze dello studente, purché il rappresentante partecipi ai suddetti consessi. In caso di concomitanza con esami il rappresentante può concordare con il presidente della commissione esaminatrice il rinvio dell’appello, purché partecipi al consesso di appartenenza.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81dd-98c2-da51938f9673" class="">La rappresentanza studentesca ha diritto a spazi dedicati ed attrezzature all’interno di ogni Facoltà. La rappresentanza studentesca ha diritto all’accesso gratuito agli atti relativi alle proprie funzioni, ferma restando la normativa vigente.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81d8-a7f3-d9bd6df9b8cf" class="">I rappresentanti degli studenti hanno diritto ad essere informati preventivamente sui contenuti, sugli orari e sulla sede dei consessi in cui sono stati eletti.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8189-a0ed-f5413a6f49d3" class=""><em><strong>Il Presidente. </strong></em></p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8121-b27f-fb1f129c292f" class="">
+</p></div></details></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81e2-a549-efa8dc2e6318" class="toggle"><li><details open=""><summary>Codice di comportamento del Docente tutor e dello studente nello svolgimento delle attività didattiche cliniche tutoriali</summary><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-81ae-bbba-c581378c3e21" class="numbered-list" start="1"><li>Premessa<div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-81af-b44a-ca23212a2dc7" class="numbered-list" start="1"><li>Un reale rinnovamento curriculare e organizzativo del Corso di Laurea Magistrale in Medicina e Chirurgia non può prescindere dalla valorizzazione di alcune fondamentali scholarships (ricerca scientifica traslazionale, integrazione orizzontale e verticale delle discipline, applicazione costante delle conoscenze alla pratica clinica, insegnamento/apprendimento centrato sulla didattica di tipo tutoriale) nelle quali è richiesto un impegno forte e costante dei docenti e degli studenti, all’interno<br/>di una vera e propria comunità educante che sappia condividere uno spirito di piena collaborazione nell’interesse superiore del doversi prendere cura di una persona e del suo pieno benessere psico-fisico e sociale. </li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8120-b658-ca8dad61a407" class="numbered-list" start="2"><li>Docenti e studenti, insieme, devono pertanto condividere intenti, valori e doveri nello svolgimento delle atività tutoriali condotte all’interno delle strutture assistenziali e del territorio. Questi devono essere tali da inserirsi nella missione specifica del corso di laurea magistrale a ciclo unico in Medicina e Chirurgia, che si identifica con la formazione di un medico a livello professionale iniziale con una cultura integrata di tipo biomedico-psico-sociale. Tale figura di medico, come specificato nel Regolamento Didattico, dovrà possedere una visione multidisciplinare e integrata dei problemi più comuni della salute e della malattia, con un’educazione orientata alla comunità, al territorio e fondamentalmente alla prevenzione della malattia e alla promozione della salute, e con una cultura umanistica nei suoi risvolti di interesse medico.</li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8151-9b91-e0e75177b92f" class="numbered-list" start="3"><li>Le indicazioni contenute nel presente Codice di Comportamento, da osservare durante lo svolgimento delle attività didattiche di tipo tutoriale, vogliono dettare regole condivise che migliorino, ad ampio raggio, la formazione sul campo degli studenti, nel superiore interesse della cura della salute del singolo paziente e della comunità. Non dovrà inoltre essere mai dimenticato che l’esercizio della medicina è insieme scienza, missione e arte, e che tale esercizio deve essere svolto nella consapevolezza della sua alta valenza intrinseca: senza di essa la medicina si dimezza, perdendo la propria identità istituzionale di téchne al servizio dell’uomo.</li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-813a-98c9-e6c7930fcb97" class="numbered-list" start="2"><li>I fondamenti etici<div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8175-b4a6-f068c8ebb666" class="numbered-list" start="1"><li>L’etica come base di azione del docente e dello studente <div style="display:contents" dir="auto"><ol type="i" id="2b806772-f7fb-8179-b12d-fe252e3ecc9c" class="numbered-list" start="1"><li>La comunità accademica si dovrà avvalere di docenti che siano consapevoli della loro missione e osservino nel loro comportamento professionale l’etica dell’impegno, l’etica della responsabilità, l’etica della comunicazione, e l’etica della relazione; la dialettica tra le forme etiche troverà il giusto baricentro nella responsabilità, per poter essere organicamente costruttiva.</li></ol></div><div style="display:contents" dir="auto"><ol type="i" id="2b806772-f7fb-8106-a238-ee5a01d42167" class="numbered-list" start="2"><li>L’etica dell’impegno consisterà nell’assunzione di un compito, nel farlo proprio, nell’attivarlo in tutto il proprio agire e connetterlo allo scopo di quell’impegno, che è il formare, il partecipare attivamente a un processo che, insieme, deve coinvolgere il docente e l’allievo. Impegnarsi significa collaborare, pianificare obiettivi e darsi compiti. E tale impegno deve essere costruito sulla comprensione e sulla fedeltà, nella consapevolezza che senza impegno il processo formativo collassa a routine. L’etica della responsabilità, dovrà essere intesa sia come correlazione razionale tra mezzi e fini, quindi dovrà rendere il docente efficiente, controllabile, come investimento per lo studente, per il suo futuro e la sua integrità. Attenzione sarà data all’etica istituzionale da un lato, ma anche e soprattutto all’etica interpersonale dall’altro. L’etica della comunicazione dovrà essere intesa come capacità di ascolto, dialogo, argomentazione, conversazione, nella piena convinzione che tali capacità siano la dimensione tipica dell’insegnare, che si fonda sulla parola, sul confronto, sullo stare insieme, gestiti in forma e comunicativa.</li></ol></div><div style="display:contents" dir="auto"><ol type="i" id="2b806772-f7fb-8145-b42c-ca1aefac9468" class="numbered-list" start="3"><li>La comunicazione è parte essenziale del processo di relazione, ma quest’ultima ha un valore più ampio, fondante la persona umana: siamo ciò che gli altri ci donano attraverso la relazione che instaurano con noi. Ne deriva che docenti e studenti devono far propria un’etica della relazione che parte dal rispetto e dalla conferma dell’altro come interlocutore paritario (partner). I docenti devono essere testimoni di una relazione costruttiva e rispettosa con gli altri docenti, con tutti i professionistidella salute che collaborano al benessere del paziente, con gli studenti (evitando qualsiasi forma di “didattica per umiliazione”), e con i pazienti. I docenti devono mostrare e insegnare rispetto per il paziente, per la sua persona, e insegnare a vedere in lui un interlocutore competente del processo di cura. I docenti devono presentare gli studenti ai pazienti come futuri membri della professione medica, e responsabilizzarli a collaborare nel loro processo formativo. </li></ol></div><div style="display:contents" dir="auto"><ol type="i" id="2b806772-f7fb-813f-b534-cbd5d1004bbb" class="numbered-list" start="4"><li>Gli studenti devono sviluppare una relazione positiva e rispettosa con gli altri studenti (apprendimento cooperativo), con i docenti e i professionisti della salute ed, evidentemente, con i pazienti. Il Docente, sia esso medico o docente delle discipline che concorrono alla formazione del medico, sarà rappresentativo del paradigma della professione medica, nella piena consapevolezza della funzione complessa cui assolve, insieme con lo studente, in un contesto clinico e relazionale caratterizzato dalla presenza del paziente, che non sempre può trarre beneficio diretto nell’ambito della didattica tutoriale. Il Docente opererà nella consapevolezza che il rapporto tra formazione clinica, formazione medico-scientifica e formazione umanistica rappresenta un nodo cruciale nel campo della educazione medica, perché ne costituisce il costrutto epistemico e relazionale. Il Docente terrà come obiettivo formativo primario quello di dover far raggiungere allo studente, per livelli e gradi successivi, un’effettiva competenza clinica che contenga i valori della “professionalità”, considerata come apice della nostra formazione, all’interno di una struttura che deve essere solida ed efficiente, le cui basi sono rappresentate dalla competenza clinica, da buone capacità a saper comunicare e dalla ottima conoscenza dei principi etici, legali e deontologici, mentre i pilastri sono rappresentati dall’eccellenza, dall’umanità, dalla responsabilità e dell’altruismo; nella consapevolezza che una buona professionalità non possa esistere se non sia sostenuta da queste fondamenta e da queste colonne portanti.<div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-81e2-a432-de551cfac708" class="numbered-list" start="1"><li>Comportamenti scorretti dei docenti, evidenziati in forma significativa dai questionari anonimi di rilevazione della qualità della didattica, saranno considerati e valutati dal Consiglio di Area Didattica in sede di attribuzione degli affidamenti aggiuntivi delle attività didattiche, nell’anno accademico successivo a quello della rilevazione.</li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="i" id="2b806772-f7fb-811d-98bd-d71743daeebb" class="numbered-list" start="5"><li>Il Rapporto con il Paziente, norme di etica “essenziale” <div style="display:contents" dir="auto"><p id="2b806772-f7fb-81ba-beac-cc478e4c528d" class="">Nei rapporti con i pazienti, sia gli studenti che i docenti saranno ispirati ai diritti irrinunciabili dei pazienti stessi, come già detto in premessa. Questi comprendono non solo la salute come dirittoumano fondamentale e l’equa distribuzione di tale diritto pianificata dal Governo Nazionale, Regionale e dalle Istituzioni Universitarie e Ospedaliere, ma anche e soprattuto il rapporto individuale con il professionista che sia basato sui principi della beneficenza, della non maleficenza, del rispetto dell’autonomia del paziente e secondo le norme del codice deontologico e quelle più importanti dell’etica sociale. Questi principi dovranno essere quindi insegnati agli studenti da docenti che dovranno essere modello di comportamento professionale nell’evidenziare, oltre il corretto agire clinico, i diritti dei pazienti con particolare riferimento ai rischi di perdita della dignità personale o della fiducia, soprattutto quando il paziente è confinato all’interno di un reparto di degenza. Il tirocinio clinico, pertanto, oltre al raggiungimento degli obiettivi clinici specifici del “saper fare” previsti nel core curriculum, assicurerà anche le basi del “saper essere” attraverso una pratica clinica che sappia mettere in evidenza i diritti fondamentali dei pazienti e riguardante: La dignità della persona come riconoscimento dei valori individuali di ogni singolo paziente; Il rispetto del paziente come conoscenza di ogni singola individualità all’interno di un ambiente spersonalizzato come il contesto ospedaliero, soprattutto in considerazione della vulnerabilità che accompagna l’uomo ammalato, diminuendone l’autonomia; L’impegno ad agire nell’interesse del paziente, come base fondante della professionalità medica; La corretta informazione del paziente, come base irrinunciabile di ogni decisione di cura della salute, sia per il medico sia per il paziente; La fiducia del paziente come fiducia nella competenza, integrità, abilità e cortesia del medico e dello studente, prerequisiti essenziali che devono essere percepiti dal paziente per poter confidare i propri problemi personali di malattia, ma anche di condizione ambientale, esistenziale e socio-economica.</p></div></li></ol></div><div style="display:contents" dir="auto"><ol type="i" id="2b806772-f7fb-8136-939c-eb72bcc63bc2" class="numbered-list" start="6"><li>Aspetti didattici e pedagogici<div style="display:contents" dir="auto"><p id="2b806772-f7fb-8190-9dd8-faa876ef525e" class="">Competenza e responsabilità crescenti Gli studenti iscritti al corso di laurea magistrale in Medicina e Chirurgia, nel loro percorso formativo e sotto la guida attenta del docente tutore, devono essere in grado di assumersi un livello crescente di responsabilità di cura del paziente, in accordo con l’accrescersi del loro livello di preparazione teorica e della loro abilità clinica. Gli studenti non possono, in ogni caso, assumersi dirette responsabilità cliniche che eccedano il loro grado di autonomia, così come previsto nell’ordinamento didattico, né sostituirsi impropriamente in azioni cliniche di competenza dei docenti di ruolo o altro personale sanitario del SSN. Contemporaneamente alle opportunità legate all’incremento delle loro abilità cliniche e di competenza professionale, gli studenti devono poter avere ampie opportunità di consolidare le loro conoscenze attraverso la concessione di un tempo adeguato per la revisione critica di quanto appreso (il fine del CL è quello di formare un professionista riflessivo), per lo studio autonomo, e per la preparazione delle prove di esame, nonché del giusto tempo libero da dedicare alle attività extrauniversitarie ed alla cura della propria persona.</p></div></li></ol></div><div style="display:contents" dir="auto"><ol type="i" id="2b806772-f7fb-81bb-9edc-f6c534209c94" class="numbered-list" start="7"><li>Obblighi di frequenza <div style="display:contents" dir="auto"><p id="2b806772-f7fb-8122-8b38-d7ccc4b1cf78" class="">Gli studenti sono tenuti alla frequenza delle attività cliniche per le ore pianificate dal Consiglio di Facoltà e indicate nell’Ordine degli Studi e nel sito internet della Facoltà, nel rispetto delle turnazioni previste nelle singole attività ai Reparti Clinici. Essi sono inoltre tenuti a rispettare la loro assegnazione ai docenti tutor clinici, così come previsto nell’Ordine degli Studi e nel sito internet di Facoltà. Gli studenti sono tenuti al rispetto degli orari previsti, e lo stesso rispetto deve essere garantito da parte dei docenti tutor clinici. L’osservanza della puntualità agli impegni clinici pianificati è obbligatoria per studenti e docenti. Eventuali eccezioni devono essere limitate ed avere il carattere della circostanza unica o essere seriamente giustificate. Eccezioni da parte dei docenti devono essere parimenti giustificate e comunicate agli organi di coordinamento del corso ed agli stessi studenti interessati con anticipo, rispetto al calendario degli incontri previsti. L’impegno orario complessivo, pianificato settimanalmente, deve essere congruo con quanto previsto nell’Ordinamento didattico. Le attività di verifica non rientrano nel conteggio delle ore di attività clinica. In ogni caso, non possono essere superate frequenze cliniche superiori alle 24 ore settimanali, fatta salva la partecipazione a conferenze, round clinici pianificati, o la partecipazione/osservazione ad attività cliniche di particolare lunghezza e complessità, come, ad esempio, alcuni interventi chirurgici. Gli studenti devono godere di almeno un giorno di interruzione nella settimana, di norma sabato e domenica, o due giorni consecutivi dopo 15 giorni di attività consecutiva. Lezioni teoriche e prove di esame non possono essere considerate come giorni di interruzione.</p></div></li></ol></div></li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-810a-9de6-d49dc77c29db" class="numbered-list" start="3"><li>Per un Codice di condotta dello studente <div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-815d-a49f-ffe2fc73c844" class="numbered-list" start="1"><li>Gli studenti dovranno, durante la loro frequenza clinica e sotto la guida del docente tutor, sviluppare le capacità per saper condurre una relazione “medico-paziente” competente, che sappia riflettere il livello di pari dignità tra l’uno e l’altro, tenendo conto della naturale asimmetria, sia sul piano della competenza professionale che su quello del diverso coinvolgimento emotivo ed esistenziale. L’esercizio di tale attività dovrà condurre a un punto di sintesi che sappia far riconoscere allo studente i principi in cui ognuno veda rispettato il proprio ruolo e la propria dignità, senza che nessuno rinunci ad assumersi la propria responsabilità. Lo studente dovrà, nel suo percorso di attività clinica e sotto la diretta responsabilità del docente tutor cui è affidato, acquisire la consapevolezza che una corretta relazione “medico-paziente” deve essere raggiunta nell’ambito di una relazione di reciproca fiducia che sappia mentenere nello stesso tempo la sua stabilità e la sua flessibilità, senza oscillare tra l’incertezza degli obiettivi e la rigidità delle metodologie di lavoro. Al termine del loro percorso di formazione clinica, gli studenti dovranno quindi raggiungere la consapevolezza che nel rapporto medico-paziente il nucleo centrale dell’alleanza terapeutica è rappresentato da due elementi fondamentali: competenza e disponibilità del medico e all’essere in grado di suscitare la fiducia del paziente che quindi riconosce al medico capacità di cura e volontà di prendersi cura di lui e della sua malattia. </li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-811f-86d7-fc8819a26d0d" class="numbered-list" start="2"><li>Gli studenti dovranno dar prova del livello di competenza e consapevolezza professionale raggiunto nell’intero periodo della formazione clinica, nell’ambito degli esami relativi alle cliniche medico-chirurgiche I, II e III, attraverso la discussione delle esperienze raccolte nel portfolio, una prova pratica che sia oggettiva, strutturata e ripetibile(uso di pazienti standardizzati, uso di pazienti reali, esame clinico strutturato – OSCE, o altro indicato dal Consiglio di Corso di Studio) e l’esame orale. Nel periodo della formazione clinica gli studenti sono pertanto tenuti al rispetto delle seguenti norme di condotta generale: Saper rispettare il paziente e l’equipe sanitaria. Lo studente avrà rispetto per gli “altri”: pazienti, professionisti della salute, docenti e altri studenti. Ogni studente è tenuto a trattare i pazienti con considerazione e pieno rispetto del loro punto di vista, della loro privacy e della loro dignità, avendo ulteriore rispetto per i diritti dei pazienti che non acconsentono a partecipare in attività di insegnamento. </li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-81eb-aac1-e83099e049f1" class="numbered-list" start="3"><li>In tutte le attività riguardanti la relazione con i pazienti, i colleghi e i docenti, gli studenti agiranno senza alcuna discriminazione che possa riguardare l’età, la disabilità, il genere, la malattia, la nazionalità, le etnie, lo stato socio-economico, la razza, l’orientamento sessuale, il credo religioso. In ogni caso, nel rapporto con i pazienti si osserveranno le regole della buona educazione: prima di entrare nelle stanze di degenza si chiederà il permesso al paziente e si aspetterà la sua risposta, si stringerà la mano al paziente, usando i guanti se necessario, si sorriderà se le circostanze lo permettono, e solo dopo ci si potrà sedere accanto al letto del paziente presentandosi e spiegando il proprio ruolo di studente in formazione. Si chiederà al paziente se ha avuto dei problemi e come si trova nella struttura, prima di iniziare qualsiasi tipo di domanda o di procedura clinica consentita dal regolamento e sotto il diretto controllo del docente tutore. Saper essere un efficace e attento comunicatore. </li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8147-a4d1-d3bf90add81c" class="numbered-list" start="4"><li>Lo studente dovrà sempre tenere bene a mente di essere uno studente e non un medico abilitato alla professione. Dovrà pertanto essere consapevole delle proprie limitazioni e non eccedere dalle proprie prerogative quando si forniscono informazioni ai pazienti. </li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-81c1-b5a7-df335af5584f" class="numbered-list" start="5"><li>Lo studente accetterà e osserverà strettamente il principio della confidenzialità dei dati che riguardano i pazienti, così come quelli riguardanti lo staff medico o gli altri studenti, e si renderà facilmente contattabile dallo staff medico cui fa riferimento, pronto a rispondere a qualsiasi motivata richiesta di informazione riguardante l’ambito professionale frequentato. Lo studente non discuterà dei pazienti con altri studenti o professionisti, al di fuori del proprio reparto clinico, se non in forma del tutto anonima. Quando lo studente riporterà o riferirà su casistiche cliniche al di fuori del proprio reparto dovrà porre la massima attenzione a che i pazienti non possano essere identificati in alcun modo. Non userà dispositivi elettronici (macchine fotografiche, telefonini o altri mezzi) per riprendere o immagazzinare immagini e/o dati sensibili dei pazienti, così come non utilizzerà E-mail, siti di social networking, blogs, twitter, facebook o altri sistemi informatici o cartacei per diffondere dati e informazioni riguardanti i pazienti neppure in forma anonima. </li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-812b-b68e-dfb9518ee1ca" class="numbered-list" start="6"><li>Saper osservare e rispettare i regolamenti, le procedure e le linee guida.<div style="display:contents" dir="auto"><ol type="i" id="2b806772-f7fb-81a4-a941-eaddd89397d3" class="numbered-list" start="1"><li> Lo studente dovrà essere a conoscenza, osservandone il pieno rispetto, dei regolamenti e delle procedure prescritte dall’Università e dall’Azienda Ospedaliera. In particolare, conoscerà le norme e le procedure riguardanti la sicurezza, così come previsto dalle leggi vigenti e come indicato dal Servizio di Radioprotezione, dal Servizio di Sicurezza nei Luoghi di Lavoro e Prevenzione Infortuni, dal Medico Competente e dal Servizio di Igiene e Organizzazione Sanitaria dell’Ateneo Sapienza e delle Aziende Ospedaliere “Policlinico Umberto I”, “Sant’Andrea” e “Polo di Latina”. Osserverà gli obblighi sulle prescrizioni vaccinali, avendo cura di contattare prontamente il servizio del Medico Competente in caso di ogni tipo di incidente o di infrazione delle procedure corrette. </li></ol></div><div style="display:contents" dir="auto"><ol type="i" id="2b806772-f7fb-8108-908c-cf7a8d6f75f3" class="numbered-list" start="2"><li>In caso di eventi a rischio di infezione da virus a trasmissione ematica o da bacillo tubercolare si sottometterà alle relative procedure di accertamento da parte del Medico Competente, avendo cura di seguirne le prescrizioni sino al completamento dell’iter diagnostico. Acquisire un comportamento aperto, chiaro ed onesto. </li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-81a4-9da0-f9070e859fce" class="numbered-list" start="7"><li>Lo studente non infrangerà la legge per alcun motivo, non avrà per nessun motivo atteggiamenti violenti, o userà la violenza contro altri o agirà disonestamente. <div style="display:contents" dir="auto"><ol type="i" id="2b806772-f7fb-817f-94d7-d7f90e2d2b9f" class="numbered-list" start="1"><li>Sono assolutamente esecrabili anche i comportamenti truffaldini durante gli esami: tale tipo di comportamento non corretto, a qualsiasi livello, distrugge la fiducia in se stessi e coloro che superano le prove d’esame con tali pratiche non sono assolutamente idonei alla professione medica. Violazioni accertate saranno segnalate alla Ripartizione Studenti ed al Magnifico Rettore che valuterà l’ipotesi di somministrazione di sanzioni disciplinari o la denuncia all’autorità giudiziaria. Uno studente sottoposto ad indagine penale è tenuto a darne informazione al Preside della Facoltà. A titolo di esempio, nascondere il coinvolgimento in fatti di violenza o di infrazioni in stato di etilismo acuto sarà interpretato come ancor più grave dello stesso incidente in sé. </li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8101-a158-e6dce70dc411" class="numbered-list" start="8"><li>Aver cura del proprio aspetto. <div style="display:contents" dir="auto"><ol type="i" id="2b806772-f7fb-811d-91fa-e01ab71d95b9" class="numbered-list" start="1"><li>Lo studente dovrà avere cura del proprio aspetto, della propria igiene personale e del proprio comportamento che dovrà essere improntato alla modestia, alla sobrietà e ai costumi correnti. L’aspetto dello studente, così come quello del docente, dovrà essere tale da non influire negativamente sulla fiducia del paziente. Deve sempre essere indossato il badge identificativo in modo tale da poter essere facilmente identificabili dai pazienti, dai docenti e dal personale. Il capo coperto, così come richiesto da alcune religioni, non dovrebbe coprire il volto, in quanto la espressione del viso è parte importante della comunicazione con il paziente, così come è importante per alcuni pazienti affetti da sordità poter leggere i movimenti labiali. Quando si esamina un paziente, in qualsiasi setting clinico, è importante indossare gli indumenti prescritti dall’Azienda Sanitaria. </li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-81f2-a41b-e208839321cd" class="numbered-list" start="9"><li>Saper agire con prontezza in risposta a qualsiasi problema. <div style="display:contents" dir="auto"><ol type="i" id="2b806772-f7fb-815e-b348-e85425a8a048" class="numbered-list" start="1"><li>Lo studente dovrà immediatamente informare il Responsabile medico del Reparto e/o il docente tutor cui è affidato su qualsiasi tipo di problema personale o del paziente che possa presentarsi e che sia tale da mettere a rischio la propria salute e quella del paziente stesso. Lo studente è tenuto inoltre a riferire e chiedere consiglio al proprio docente tutor se pensa che altri studenti o medici non abbiano agito correttamente. Alcuni esempi di comportamento scorretto possono essere: compiere errori seri e/o ripetuti nella diagnosi e/o trattamento del paziente; condurre esami obiettivi dei pazienti in modo superficiale; gestire con negligenza le informazioni riguardanti i pazienti; trattare i pazienti senza averne preventivamente acquisito il consenso informato secondo le regole e i criteri appresi nel corso della formazione clinica; osservare comportamenti scorretti nella diffusione dei dati riguardanti i pazienti o sulla ricerca scientifica; osservare comportamenti scorretti nei confronti dei pazienti; l’abuso di alcool e di sostanze stupefacenti. Tali comportamenti saranno discussi con il docente tutor che si assumerà l’onere di riferire, se del caso, al Responsabile di Reparto. </li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-81cb-94c9-f9d0469c27bc" class="numbered-list" start="10"><li>Non abusare di alcolici; non assumere sostanze stupefacenti, evitare il fumo di sigaretta. <div style="display:contents" dir="auto"><ol type="i" id="2b806772-f7fb-81d9-814c-e93914647101" class="numbered-list" start="1"><li>L’abuso di alcolici come pure l’assunzione di sostanze stupefacenti, da parte di docenti e studenti, può comportare rischio grave per i pazienti; le problematiche legate a tali abusi ed ai comportamenti aggressivi e scorreti che ne conseguono possono essere tali da compromettere la futura carriera professionale. È severamente vietato, per tutti gli studenti, chiedere qualsiasi tipo di sostanza o farmaco che possano configurare situazione di abuso e/o dipendenza. Si osserveranno scrupolosamente, parimenti, le leggi vigenti sul divieto di fumo all’interno dell’Ospedale. Anche se non espressamente vietato dalla legge, sarebbe auspicabile evitare il fumo di sigaretta negli spazi aperti antistanti gli edifici luogo di cura: in primo luogo perché la tossicità personale non si modifica fumando in spazi aperti, in secondo luogo per non offrire esempio negligente di condotta non conforme alle norme igieniche e di prevenzione della salute, nel rispetto dei pazienti che transitano in questi luoghi.</li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8198-b233-d403587d5971" class="numbered-list" start="11"><li>Aspetti normativi finali<div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-814f-ad3d-c467f36bff79" class="numbered-list" start="1"><li>Tutti i docenti, con incarichi didattici a diverso titolo, e gli studenti iscritti al Corso di Laurea Magistrale a ciclo unico in Medicina e Chirurgia (LM-41/LS-46), che sono impegnati nelle attività didattiche di tipo tutoriale, sono tenuti al rispetto individuale di tali norme e a indicarne la loro palese e ripetuta violazione al Presidente del Consiglio del Corso di Laurea in Medicina e Chirurgia, che ne riferirà al Consiglio e al Preside della Facoltà. Il Preside, sulla base della sua personale valutazione, riferirà al Senato Accademico e al Magnifico Rettore, in caso ravvisasse gli estremi per la irrogazione di sanzioni disciplinari e/o gli estremi di violazione delle leggi vigenti. </li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-817a-8f91-d264d8a77391" class="numbered-list" start="2"><li>Tali norme sono condivise con i Direttori Generali delle Aziende Ospedaliero-Universitarie di riferimento, dando pieno riconoscimento e valore alle attività assistenziali di tali Aziende, che hanno la finalità primaria di indispensabile supporto alle inscindibili attività didattiche, assistenziali e scientifiche delle Facoltà di Farmacia e Medicina, Medicina ed Odontoiatria, Medicina e Psicologia di Sapienza Università di Roma. Sarà cura diretta dei Direttori Generali la diffusione di tali norme al personale sanitario, infermieristico, tecnico e amministrativo delle relative Aziende da essi dirette. Le presenti norme, approvate dai Consigli di Facoltà e dai Direttori delle Aziende Sanitarie, fanno parte integrante del Regolamento Didattico del Corso di Laurea Magistrale a ciclo unico in Medicina e Chirurgia (LM-41) di Sapienza Università di Roma.</li></ol></div></li></ol></div></li></ol></div></details></li></ul></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

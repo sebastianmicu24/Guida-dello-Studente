@@ -1,0 +1,713 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Struttura del Canale C</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="2b806772-f7fb-81b8-8a6e-d2b4162ca6e2" class="page sans"><header><img class="page-cover-image" src="rr_page-0001%201.jpg" style="object-position:center 50%"/><div class="page-header-icon page-header-icon-with-cover"><span class="icon">🏣</span></div><h1 class="page-title" dir="auto">Struttura del Canale C</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="ltr"><figure class="block-color-yellow_background callout" style="white-space:pre-wrap;display:flex" id="2b806772-f7fb-814c-9814-f7c2d357db14"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%">A meno di trasferimento ad altro Corso, lo studente rimane incardinato per tutta la durata del corso di studi (compresi eventuali annualità “fuori corso”) nel Corso di Laurea nel quale è stato immatricolato.</div></figure></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81cd-b754-c60f8d55aaff" class="toggle"><li><details open=""><summary>Struttura organizzativa del Canale C </summary><div style="display:contents" dir="ltr"><figure class="block-color-yellow_background callout" style="white-space:pre-wrap;display:flex" id="2b806772-f7fb-8111-a53b-e0c687c0c925"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%">Preside di facoltà: <strong>prof. </strong><strong><a href="mailto:presidenza-medicinaodontoiatria@uniroma1.it">Domenico Alvaro</a></strong><div style="display:contents" dir="auto"><p id="2b806772-f7fb-818f-bbbc-e8378931bc07" class="">Presidente del CL “C”: <strong>prof.ssa </strong><strong><a href="mailto:roberta.misasi@uniroma1.it">Roberta Misasi</a></strong></p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8127-898d-c541f168b0ad" class="">Vicepresidenti del CL “C”: </p></div></div></figure></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81f1-a316-dd4ea2a549e0" class="">Il Corso di Laurea Magistrale in Medicina e Chirurgia “C” è inserito nella Facoltà di Medicina e Odontoiatria dell’Università di Roma “La Sapienza” (Preside: prof. Domenico Alvaro).</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81f1-bb15-f56109f758a0" class="">Sono organi del Corso di Laurea “C” il Presidente, il Vicepresidente, la Commissione Tecnica di Programmazione didattico-pedagogica (C.T.P.), e il Consiglio di Corso di Laurea Magistrale<br/>(C.C.L.M.).</p></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-81f6-be91-ec5597ac4edc" class="numbered-list" start="1"><li>Presidente<div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8189-9408-dff4b50b694e" class="numbered-list" start="1"><li>Il Presidente del CL “C” è <strong>la prof.ssa </strong><strong><a href="mailto:roberta.misasi@uniroma1.it">Roberta Misasi</a></strong><strong>. </strong></li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8124-ab00-c7b9e87fe8af" class="numbered-list" start="2"><li>Il Presidente ha il compito di rappresentare il Corso di Laurea nelle istanze collegiali allargate (la Conferenza Permanente dei Presidenti di Consiglio di Corso di Laurea Magistrale in Medicina a livello nazionale, e le Commissioni Didattiche di Facoltà e interfacoltà a livello locale) <strong>e di convocare e presiedere il C.C.L.M. e la C.T.P.</strong></li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-81d2-9a31-e4f6a653a1cb" class="numbered-list" start="3"><li>Il Presidente riceve gli studenti su appuntamento tutti<mark class="highlight-yellow"><strong> i martedì dalle ore 13 alle 14 </strong></mark>presso il suo Ufficio. </li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-81e1-8422-ed67853f4a8b" class="numbered-list" start="2"><li>Vicepresidente </li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-8150-bbc4-f0cac159d0d8" class="numbered-list" start="3"><li><strong>CTP - Commissione Tecnica di Programmazione didattico-pedagogica</strong><div style="display:contents" dir="auto"><div style="display:contents" dir="ltr"><figure id="2b806772-f7fb-8176-a85b-d3aa11337eae" class="link-to-page"><a href="CTP%20-%20Commissione%20Tecnica%20di%20Programmazione%20didatt%202b806772f7fb8176a85bd3aa11337eae.html"><span class="icon">🧑🏽‍💼</span>CTP - Commissione Tecnica di Programmazione didattico-pedagogica</a></figure></div></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-8195-b1b5-f1fe79c2963f" class="numbered-list" start="4"><li>CCLM - Consiglio di Corso di Laurea Magistrale<div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-810c-81e3-c31033373069" class="numbered-list" start="1"><li>Il Consiglio di Corso di Laurea Magistrale è costituito dai docenti che svolgono compiti didattici nel Corso e dai rappresentanti degli studenti.<div style="display:contents" dir="auto"><ol type="i" id="2b806772-f7fb-8137-a256-e3b3e6f984b0" class="numbered-list" start="1"><li>Non rientrano nel corpo docente i <em>cultori della materia</em>, esperti autorizzati dal Presidente di CLM a far parte delle commissioni di esame di profitto, né altre figure, come i dottorandi e gli assegnisti di ricerca, ai quali sono attribuiti compiti didattici integrativi di tipo seminariale.</li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-81c2-827a-dce9c691cf90" class="numbered-list" start="2"><li> Il Consiglio è l’organo collegiale che ha potere sovrano di delibera su tutti gli argomenti che riguardano la didattica.</li></ol></div></li></ol></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8182-98bb-dcd8a4464932" class="toggle"><li><details open=""><summary>Struttura pedagogica del Canale C </summary><div style="display:contents" dir="auto"><blockquote id="2b806772-f7fb-81fd-8a59-f0accb047fd2" class="">Competence in medicine has been defined as “<strong>the habitual and judicious use of</strong><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8186-bbc1-c7683c1d8f9e" class=""><strong>communication, knowledge, technical skills, clinical reasoning, emotions, values, andreflection in daily practice for the benefit of the individuals and communities being served.”</strong></p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81c7-b8e1-e1b8a61dc842" class=""><em>Epstein RM, Hundert EM. Defining and assessing professional competence. JAMA 2002;287:226-35</em></p></div></blockquote></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81ed-8a6c-cac7d0f449c3" class="toggle"><li><details open=""><summary>Sviluppo delle conoscenze</summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81a2-bae6-d8107566cfd6" class="">Il CL “C” è da sempre impegnato in un tasso elevato d’integrazione interdisciplinare orizzontale che consiste nel porre nel medesimo Corso Integrato <mark class="highlight-yellow"><strong>moduli didattici riconducibili a discipline diverse</strong></mark>, e nell’articolare il corso in <em><mark class="highlight-yellow"><strong>unità didattiche complesse</strong></mark></em> che si compongono di unità didattiche elementari gestite dai singoli docenti. </p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8129-a81f-ceb33b8d0708" class="">Gli strumenti di questa integrazione sono i cosidetti “<mark class="highlight-yellow"><strong>Corsi Integrati</strong></mark>” in cui diverse discipline (es. patologie medico/chirurgica; anatomia patologica, farmacologia, radiologia) vengono integrate strettamente in modo da <mark class="highlight-yellow"><strong>far apprezzare fin da subito l’unitarietà del processo patologico e del suo studio.</strong></mark></p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-818d-ad04-fda5b0a463c0" class="">L’integrazione verticale consiste invece nell’identificazione di percorsi verticali di apprendimento. Per ogni tipologia di apprendimento (abilità pratiche, metodologiche e diagnostiche, competenze cliniche) sono stati identificati fra gli obiettivi dei corsi dal primo al sesto anno tutte quelle abilità il cui apprendimento porta al risultato finale di preparare il medico alla sua professione.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8114-aa49-e32cc8f116c8" class="">Questi obiettivi sono contenuti in un apposito libretto (<em><strong>Core Curriculum nella formazione di base del medico</strong></em>) che può essere scaricato in pdf dalla pagina web del CCLM, o che può essere fornito dalla Segreteria Didattica del CCLM caricandolo sul pen-drive dello studente.</p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8191-ba44-fa09cce68463" class="toggle"><li><details open=""><summary>Sviluppo delle abilità pratiche essenziali </summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8153-b963-f8c3336f524e" class="">Il CLM “C”, in accordo con la Conferenza Permanente dei Presidenti del CLM in Medicina e Chirurgia, ha identificato una <mark class="highlight-yellow"><strong>serie di abilità essenziali</strong></mark> che ciascuno studente di medicina deve essere in grado di <mark class="highlight-yellow"><strong>svolgere in autonomia o deve aver visto fare</strong></mark> <mark class="highlight-yellow"><strong>almeno una volta nel corso dei suoi studi.</strong></mark></p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81d8-a107-d89b543ae01b" class="">Tali abilità sono state selezionate da un numero molto più alto di abilità proprie della nostra disciplina ma che possono essere acquisite dal medico nell’ambito della successiva specializzazione delle proprie competenze che avviene a seguito del proseguimento dei propri studi in ambito specialistico ovvero attraverso la propria pratica professionale. La selezione delle abilità essenziali ha anche preso in considerazione l’effettiva disponibilità di strumenti di simulazione adeguati all’acquisizione da  parte dello studente dell’abilità stessa e la possibilità di esercitarsi fino a saper svolgere l’abilità in autonomia (Skill lab).</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81a2-9aa0-d768424d0707" class=""><mark class="highlight-yellow"><strong>Le abilità essenziali sono elencate nel libretto-diario</strong></mark> e dovranno essere tutte come certificate alla fine del percorso di studi mediante timbro e firma del tutore a cui le abilità sono affidate. </p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-817f-af85-cd0aca5b132c" class="">A questo scopo e varie abilità di dividono in:</p></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-815b-8daa-fd7fbdd44bc5" class="numbered-list" start="1"><li><strong>Abilità manuali</strong>: <em>Es. Montare un ecg</em><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81f1-b5b7-e382491af622" class="">L’acquisizione da parte dello studente di queste abilità sarà <mark class="highlight-yellow">valutata mediante </mark><mark class="highlight-yellow"><strong>prova pratica </strong></mark>(valutazione di performance). Il superamento della prova pratica relativa all’abilità è pre-requisito per l’ammissione all’esame a cui la prova pratica è stata abbinata.</p></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-817f-af5c-f362a53796ce" class="numbered-list" start="2"><li><strong>Abilità interpretative</strong>: <em>Es. Interpretare un ecg</em><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8176-8638-ed85bed3c307" class="">L’acquisizione da parte dello studente di queste competenze sarà valutata nel corso dell’esame a cui sono abbinate, con modalità (Esame scritto, casi clinici simulati, esame orale strutturato, Mini CEX e Long Case) stabilite dalla commissione d’esame del corso a cui le abilità sono abbinate.</p></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-8180-9a5a-fee86a67f3d6" class="numbered-list" start="3"><li><strong>Aver visto fare</strong>: <em>Es. Aver assistito a un parto.</em><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81c9-bac2-f2fec44f32d4" class="">Queste attività non verranno valutate ma solo certificate dal docente a cui sono attribuite. Prevedono un’<mark class="highlight-yellow"><strong>attività a piccoli gruppi</strong></mark> in cui lo studente assiste allo svolgimento di una pratica medico-chirurgica o diagnostica <mark class="highlight-yellow"><strong>allo scopo di far conoscere allo studente metodiche che non svolge in prima persona</strong></mark>. ma che potrà far fare ai propri pazienti nel corso della sua pratica professionale.</p></div></li></ol></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81e7-97bc-d17b7dc4f925" class="">Ciascun corso a cui l’attività è attribuita organizzerà gli incontri compatibilmente con le risorse e gli spazi a disposizione.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81a6-ae8d-ed8453dabeb1" class=""><strong>La suddetta impostazione comporta l’abbinamento tra abilità e i corsi che diventano responsabili della valutazione o certificazione dell’avvenuto apprendimento/svolgimento dell’abilità</strong></p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-818d-966e-c4f5d568357e" class="toggle"><li><details open=""><summary>Sviluppo della professionalità medica</summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-819b-9ba4-e1c7152745de" class="">Un professionista oggi deve saper affrontare in maniera <mark class="highlight-yellow"><strong>eticamente, scientificamente e socialmente giustificata i problemi di salute</strong></mark>. Il processo di cura infatti non si esaurisce nell&#x27;incontro clinico fra malato e medico, ma si estende alle pratiche di prevenzione e di promozione della salute a livello individuale, dei gruppi e della comunità. </p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-813f-8a82-f5f19dd59a17" class="">Deve inoltre prendere in considerazione la pluralità dei punti di vista e dei valori che una società ormai multiculturale presenta. In definitiva, un buon professionista è in grado di <mark class="highlight-yellow"><strong>operare scelte professionalmente competenti anche quando sono in gioco elementi dilemmatici o di complessità, </strong></mark>situazione che non è l’eccezione ma la regola quando si affrontano i problemi di salute delle persone e delle comunità.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81de-a3b2-dcd95f6e4b9b" class="">Per questo è stato<mark class="highlight-yellow"><strong> strutturato un percorso che porti gradualmente lo studente allo sviluppo della professionalità medica</strong></mark>. L’obiettivo di fondo è quello di mettere lo studente in grado di affrontare problemi di complessità crescente, mettendone a fuoco via via tutti gli aspetti di carattere scientifico, tecnico-professionale, etico, storico, socio-culturale, relazionale, organizzativo e legale e imparando ad integrarli in una visione unitaria della cura.<mark class="highlight-yellow"><strong> I contenitori istituzionali di questo percorso sono i corsi di Metodologia, che con varia denominazione si sviluppano dal primo giorno fino alla laurea.</strong></mark> </p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81cd-8b97-cdc344250bd0" class="">Il vostro compagno di viaggio sarà il “Portfolio delle competenze”, raccoglitore dei materiali che di volta in volta sarete chiamati a produrre sotto forma di esercizi, di brevi testi riflessivi, di rapporti sulle attività formative e pratiche svolte: lo dovrete esibire a molti degli esami che vi attendono.</p></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8141-b148-e88e57992b27" class="toggle"><li><details open=""><summary>Valutazioni nel percorso della professionalità</summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8104-8c88-f849af787a47" class="">Il percorso si avvale di una serie ripetuta di momenti e strumenti valutativi, ora con funzione formativa, ora con funzione certificativa. Si precisa però che i compiti di natura formativa, anche se non soggetti a valutazione con voto, sono condizione per l’ammissione all’esame finale dei Corsi. La tabella seguente riassume l’organizzazione complessiva del percorso formativo.</p></div><div style="display:contents" dir="ltr"><figure id="2b806772-f7fb-81e3-a9ab-f78581339fa0" class="image"><a href="Screenshot_2024-06-23_alle_12.23.41.png"><img style="width:773px" src="Screenshot_2024-06-23_alle_12.23.41.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2b806772-f7fb-8128-a40a-ea92d5401c9e" class="image"><a href="Screenshot_2024-06-23_alle_12.23.58.png"><img style="width:771px" src="Screenshot_2024-06-23_alle_12.23.58.png"/></a><figcaption>MMSB: Metodologia Medico-Scientifica di base MMSC: Metodologia Medico-Scientifica clinica MMSI: Metodologia Medico-Scientifica Integrata</figcaption></figure></div></details></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81ec-be99-cd0a64f8f1e0" class="toggle"><li><details open=""><summary>Sviluppo della competenza clinica </summary><div style="display:contents" dir="ltr"><figure class="block-color-yellow_background callout" style="white-space:pre-wrap;display:flex" id="2b806772-f7fb-81c6-bc62-e05901567e31"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%">I PCE - Problemi Clinici essenziali sono  definiti come <em><strong>tali da dover essere affrontati da tutti i laureati in Medicina e Chirurgia almeno una volta nel corso dei propri studi primari</strong></em>.</div></figure></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81db-a20d-dd9049d842d7" class="">Coerentemente con tale definizione non è possibile assicurare con certezza che, attraverso la sola didattica professionalizzante in reparto, tutti i suddetti <em>problemi essenziali</em> siano affrontati, a causa della contingenza dei pazienti presenti nei vari reparti al momento in cui questi saranno frequentati dai singoli studenti. </p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-818c-b0cd-cdd38b9c0d52" class="">Di conseguenza, la didattica riguardante tali problemi essenziali verrà svolta attraverso metodi di attività professionalizzante interattiva in aula, in particolare attraverso la <em><strong>“discussione dei casi clinici” e il “metodo delle differenze”</strong></em>.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-814e-90ef-f2b94892d57c" class="">Si è partiti da 90 problemi applicando il metodo PUIGER per identificare i PCE con la massima <strong>P</strong>revalenza, <strong>U</strong>rgenza, <strong>I</strong>ntervento efficace, <strong>G</strong>ravità, <strong>E</strong>semplarità pedagogica, <strong>R</strong>ilevanza sociale.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8110-af03-fc65f62fbb61" class="">Si è inoltre tenuto in considerazione i PCE in cui sia disponibile almeno una linea guida. </p></div><div style="display:contents" dir="auto"><blockquote id="2b806772-f7fb-81c2-a702-d4fd6b10019f" class=""><strong>PCE identificati (in neretto quelli dove sono disponibili Linee guida) </strong><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81e4-9b89-cdf5386243c1" class=""><strong>1. Dolore toracico</strong></p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8121-9323-d0f145815ccf" class="">2. Dolore addominale</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81e2-b541-cc56804fc2ae" class=""><strong>3. Gestione del paziente iperteso</strong></p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8170-9dbb-c42a5c3d7026" class="">4. Emorragie digestive</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8122-a752-f3e6de384b0b" class="">5. Gestione del paziente con polipatologie e/o anziano</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-814d-af00-d0ac21c8be36" class=""><strong>6. Scompenso cardiaco, edema polmonare e versamento pleurico</strong></p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8140-8dd9-c8b68bd57f41" class=""><strong>7. Insufficienza renale acuta e cronica</strong></p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81de-ada0-ec26d4f140c7" class=""><strong>8. Gestione del paziente diabetico e delle sue complicanze</strong></p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81d8-83d3-c1ae5461d20c" class=""><strong>9. Gestione del paziente con cardiopatia coronarica cronica</strong></p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81f9-b351-fccf1453f91f" class=""><strong>10. Gestione del paziente con insufficienza respiratoria</strong></p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81b0-920c-fd2cbff4d42e" class=""><strong>11. Rischio cardiovascolare e sindrome metabolica</strong></p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81a8-8cf6-df48595bd500" class="">12. Tosse e dispnea</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81e9-a3fd-cbdcb65e9b6b" class="">13. Approccio alla patologia neoplastica: mammella, utero, prostata,</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8199-b011-fde73c68d0c8" class="">14. Approccio alla patologia neoplastica: colon-retto, polmone, tiroide</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8156-a4b0-e348c3368df8" class=""><strong>15. Gestione del paziente con epatopatia cronica</strong></p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8193-8129-fb07cbdea7a8" class="">16. Addome acuto</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8110-8458-e12d915e2cee" class="">17. Febbre e FUO</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81ff-aad3-e73c4c9951fb" class=""><strong>18. Ictus/emorragia cerebrale</strong></p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81fd-95f3-f8ba3ce50305" class=""><strong>19. Gestione delle dislipidemie</strong></p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-815d-9131-d88b407e3400" class=""><strong>20. Embolia polmonare e trombosi venosa profonda</strong></p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81e8-8d37-e2946f8af3e7" class="">21. Sindrome anemica</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8166-9282-efe0a97ce327" class="">22. Ittero</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8164-9491-d8fd7f98c457" class=""><strong>23. Sincope lipotimia</strong></p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81c0-8789-e1ceab600754" class="">24. Pneumotorace</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8102-b2bb-d4626eb72bbc" class="">25. Consumo e abuso di sostanze voluttuarie (alcol, tabacco, stupefacenti)</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8182-8181-c56adc9cf73b" class=""><strong>26. Gestione della patologia tiroidea</strong></p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81ce-890c-cdbd75135a15" class="">27. Gestione dell’iter ospedaliero dall’accettazione alla dimissione</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-815c-ae2c-fa9109c80c57" class="">28. Riduzione dell’autosufficienza e demenze</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8146-8e13-e4e16ad38509" class="">29. Cefalea</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-813c-a73f-f6da8c74f898" class="">30. Gestione del paziente nel post-operatorio</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8115-84b0-e2c0f0b4bc27" class=""><strong>Emergenze</strong> <div class="indented"><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81d6-a922-f73fde72bea4" class=""><strong>1. Infarto miocardico</strong></p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8165-86dc-ef4fa5cc81ca" class=""><strong>2. Arresto cardiaco/morte improvvisa</strong></p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81ac-bb41-fa98e5347527" class="">3. Terapia del dolore</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81dd-b278-c6512fa893c2" class="">4. Shock</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81d7-83a0-c12e773df833" class="">5. Coma</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81f6-a290-ceb2ff80666c" class="">6. Tachiaritmie e bradicardie</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81b2-a43c-e45fc7eafceb" class="">7. Disturbi elettrolitici e Equilibrio Acido Base</p></div></div></p></div></blockquote></div></details></li></ul></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81b9-bdcc-d2699ae64544" class="toggle"><li><details open=""><summary><strong><span style="border-bottom:0.05em solid">Ruolo delle figure istituzionali</span></strong></summary><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-810d-a64c-d71d91d09407" class="toggle"><li><details open=""><summary>Preside di facoltà </summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-813d-bf81-c68beba69939" class="">Il Preside rappresenta la Facoltà, coordina, convoca e presiede le riunioni dell’Assemblea di facoltà e della Giunta. Svolge inoltre funzioni di rappresentanza e presiede le sedute di laurea. </p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8134-be3c-c36b0292c493" class="toggle"><li><details open=""><summary>Presidente di Corso di Laurea (CL) </summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8130-9b42-da4721916551" class="">Il Presidente ha il compito di rappresentare il Corso di Laurea nelle istanze collegiali allargate (la Conferenza Permanente dei Presidenti di Consiglio di Corso di Laurea Magistrale in Medicina a livello nazionale, e le Commissioni Didattiche di Facoltà e interfacoltà a livello locale)</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-811f-b5a6-c92b8ac22515" class=""><strong>Inoltre convoca, determina l’ordine del giorno e presiede il C.C.L.M e la C.T.P e rappresenta il corso di laurea in tutte le attività. </strong></p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81c3-9e3f-edf2dd63fa55" class="">Il presidente ha tuttavia non solo un ruolo istituzionale ma anche un ruolo a forte caratterizzazione pedagogica. Infatti organizza la didattica e determina in accordo con il/i Dipartimento/i coinvolto/i le coperture dei singoli insegnamenti, tenendo conto delle esigenze di continuità didattica, del piano degli studi, delle attività formative professionalizzanti e delle attività didattiche elettive. </p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-810c-870a-e0db4b912c8e" class="">Inoltre il presidente predispone il rapporto del riesame annuale riguardante il sistema di accreditamento iniziale e periodico dei corsi di studio. </p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8198-90ea-de7c28a80465" class="">Il ruolo “multifunzionale” del presidente può essere descritto da queste definizioni:<div class="indented"><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-813c-b729-c5fafbf0be5d" class="numbered-list" start="1"><li>saper organizzare e coordinare le attività didattiche con attenzione alla realtà internazionale, seguendo le giuste innovazioni e suscitando il dibattito corretto tra Docenti e Studenti;</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-819a-9de1-f40798eb2b7f" class="numbered-list" start="2"><li>saper promuovere comportamenti eticamente corretti sia nei Docenti che negli Studenti;</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-8175-b0e7-dec2a262d3da" class="numbered-list" start="3"><li>costituire il primo esempio di correttezza professionale, competenza e comportamento nei confronti degli Studenti e dei Docenti;</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-8112-8547-d5ec7ce387b2" class="numbered-list" start="4"><li>essere in grado di risolvere con equilibrio le problematiche, invece di alimentare discordie, che dovessero porsi nella gestione del corso.</li></ol></div></div></p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8174-9600-fedc949433b2" class="toggle"><li><details open=""><summary>Coordinatore di semestre </summary><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8124-9b55-f3038bd2746f" class="block-color-orange_background toggle"><li><details open=""><summary>I coordinatori di semestre sono: </summary><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-8114-a37f-f2f88c571428" class="numbered-list" start="1"><li>I anno <div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-81ed-af92-c50de595b597" class="numbered-list" start="1"><li>I semestre: <a href="mailto:giulio.caracciolo@uniroma1.it">Giulio Caracciolo</a></li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-814b-97da-c837800f262a" class="numbered-list" start="2"><li>II semestre: <a href="mailto:alessandra.marchetti@uniroma1.it">Alessandra Marchetti</a></li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-8146-9079-c9e431daddf7" class="numbered-list" start="2"><li>II anno <div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8135-87be-e2820f7f74cb" class="numbered-list" start="1"><li>I semestre: <a href="mailto:giuseppina.mignogna@uniroma1.it">Giuseppina Mignogna</a></li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8160-b3d5-ff0bcbff40ec" class="numbered-list" start="2"><li>II semestre <a href="mailto:eleonora.palma@uniroma1.it">Eleonora Palma</a></li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-8159-bfc7-f796e570b08d" class="numbered-list" start="3"><li>III anno <div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8189-9e25-d508720eda96" class="numbered-list" start="1"><li>I semestre: <a href="mailto:maurizio.sorice@uniroma1.it">Maurizio Sorice</a></li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-81ea-afc2-f9f28f7b4383" class="numbered-list" start="2"><li>II semestre: <a href="mailto:carla.giordano@uniroma1.it">Carla Giordano</a></li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-8100-ac35-c7606d10c035" class="numbered-list" start="4"><li>IV anno <div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-810f-bc05-ccd58b95d4b7" class="numbered-list" start="1"><li>I semestre: <a href="mailto:cira.digioia@uniroma1.it">Cira Di Gioia</a></li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8125-9706-c18abdfadf09" class="numbered-list" start="2"><li>II semestre: <a href="mailto:fabrizio.conti@uniroma1.it">Fabrizio Conti</a></li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-819a-83ac-f802307c2aab" class="numbered-list" start="5"><li>V anno <div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-81e7-870c-faecb4c609f5" class="numbered-list" start="1"><li>I semestre: <a href="mailto:Marco.marenco@uniroma1.it">Marco Marenco</a></li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-81ac-98b3-d2f2a9d28b0b" class="numbered-list" start="2"><li>II semestre: <a href="mailto:cristiano.alessandri@uniroma1.it">Cristiano Alessandri</a></li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2b806772-f7fb-81d9-9cef-e159db524006" class="numbered-list" start="6"><li>VI anno <div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-810f-8e8d-ccc841f58ba8" class="numbered-list" start="1"><li>I semestre:<a href="mailto:riccardo.lubrano@uniroma1.it"> Riccardo Lubrano</a></li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="2b806772-f7fb-8153-9295-caff4c314196" class="numbered-list" start="2"><li>II semestre: <a href="mailto:Cosimo.durante@uniroma1.it">Cosimo Durante</a></li></ol></div></li></ol></div></details></li></ul></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8178-b9fb-ee6d79c1057a" class="">I Coordinatori Didattici di Semestre convocano i Coordinatori di Corso Integrato e una rappresentanza degli studenti del proprio semestre con funzioni organizzative e di proposta per la Commissione Tecnica di Programmazione didattico-pedagogica (CTP).</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8167-8ec9-c65c58a15c88" class="">Il Coordinatore Didattico di semestre rappresenta la figura ponte tra i Coordinatori Didattici di Corso Integrato, gli studenti del semestre e la CTP.</p></div><div style="display:contents" dir="auto"><blockquote id="2b806772-f7fb-819a-9ac3-c76caa849999" class="">In particolare le sue funzioni sono principalmente quelle di <div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81dc-96e1-f1508621855b" class="bulleted-list"><li style="list-style-type:disc">Convocare i Docenti dei Corsi Integrati del relativo semestre almeno 1 volta l’anno e 30 giorni prima dell’inizio delle lezioni del relativo semestre;</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8113-b5fb-fc4db4eb7781" class="bulleted-list"><li style="list-style-type:disc">definire l’orario didattico relativo ad ogni anno accademico, in accordo con i Coordinatori di Corso Integrato e nel rispetto dei crediti formativi (comprensivi delle prove in itinere) assegnati alle rispettive attività;</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81c5-8bcf-c342c76769e6" class="bulleted-list"><li style="list-style-type:disc">definire il calendario annuale delle prove di esame relative al proprio semestre in accordo con i Coordinatori dei singoli Corsi Integrati (CI), nel rispetto di una logica di propedeuticità e della sequenza temporale;</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8130-b47e-fe237ed48b06" class="bulleted-list"><li style="list-style-type:disc">definire le modalità relative alle prove di esame, sentiti i Coordinatori dei CI;</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8171-ac60-fc44510fdcc9" class="bulleted-list"><li style="list-style-type:disc">proporre alla CTP eventuali modifiche dell’organizzazione dei Corsi Integrati del semestre, sentiti i docenti interessati;</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8102-be52-e7f6531403c9" class="bulleted-list"><li style="list-style-type:disc">proporre modalità didattiche innovative; </li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81e8-b6bc-eea593b89520" class="bulleted-list"><li style="list-style-type:disc">proporre annualmente la conferma/nomina dei Coordinatori di CI alla C.T.P., che ne investe il C.C.L.S.</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8154-a9de-e2d9cc679b8e" class="bulleted-list"><li style="list-style-type:disc"><em><strong><span style="border-bottom:0.05em solid">Per gli studenti, il Coordinatore Didattico di semestre deve essere </span></strong></em><strong><span style="border-bottom:0.05em solid">il referente per eventuali richieste di modifica della didattica dell’intero semestre </span></strong>(es: la modifica del calendario di esami, una maggiore interazione/integrazione tra i diversi corsi, variazioni dell’orario dell’intero semestre etc) o per segnalazioni di eventuali carenze didattiche rilevate durante il semestre.</li></ul></div></blockquote></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81ff-9c3e-f4a8a041de39" class=""><strong>Compiti del Coordinatore Didattico di semestre nell’anno accademico:</strong><div class="indented"><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8123-9da7-f7932bdcddd7" class="bulleted-list"><li style="list-style-type:disc">Organizzare un elenco aggiornato di tutti i docenti con relativi indirizzi, e-mail e telefono fisso e mobile per ogni comunicazione</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-814e-9811-f786e49fc267" class="bulleted-list"><li style="list-style-type:disc">Impostare una lista di distribuzione di posta elettronica di tutti i docenti, ed una dei coordinatori di CI, comprensive dell’indirizzo del Presidente e del Vice-Presidente del Corso di Laurea per tutte le comunicazioni dirette o copia conoscenza.</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81fe-93dc-c43dcfe98e14" class="bulleted-list"><li style="list-style-type:disc">Verificare la disponibilità dell’aula assegnatagli per il successivo semestre e la presenza di tutti i supporti didattici.</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8152-ab85-e353983b63d0" class="bulleted-list"><li style="list-style-type:disc"> Individuare il referente dell’aula e chiedere una mutua informazione su ogni problema relativo alla stessa.</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8155-bd9c-ceec244dadb1" class="bulleted-list"><li style="list-style-type:disc">Fornire alla fine dell’AA (giugno-luglio) un orario generale al Presidente di Corso di Laurea per poter occupare l’aula nelle ore necessarie allo svolgimento del semestre successivo.</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81c0-b936-e3343bbc53df" class="bulleted-list"><li style="list-style-type:disc">Essere rintracciabile durante tutto lo svolgimento del semestre garantendo una disponibilità entro le 24 ore a mezzo telefono od e-mail per i coordinatori di corso integrato e per i rappresentanti degli studenti del semestre.</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-811d-9880-c5dd81920370" class="bulleted-list"><li style="list-style-type:disc">Curare ed aggiornare l’informazione relativa alle attività del semestre tramite una bacheca virtuale.</li></ul></div></div></p></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-818c-ad45-f1e9dc0ef88f" class="toggle"><li><details open=""><summary>Coordinatore di corso integrato </summary><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8117-a749-d81f307040f2" class="">Le funzioni del Coordinatore Didattico di Corso Integrato sono la preparazione del:<div class="indented"><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81e4-93d8-f911dac8a50a" class="bulleted-list"><li style="list-style-type:disc">calendario didattico</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8145-ae82-fc70b9ebe0e2" class="bulleted-list"><li style="list-style-type:disc">orario e contenuti analitici delle lezioni</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8177-b862-d75fa4954342" class="bulleted-list"><li style="list-style-type:disc">organizzazione dei tirocini</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81c8-8a2a-c65a0833a455" class="bulleted-list"><li style="list-style-type:disc">raccolta e diffusione delle Attività Didattiche Elettive (ADE) offerte dai docenti</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81fb-968e-fb015d8e0982" class="bulleted-list"><li style="list-style-type:disc">pianificazione delle date di esame o delle prove in itinere</li></ul></div></div></p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-8148-bb02-e3132cfbe523" class="">Tramite un contatto continuo e diretto con docenti e studenti, il Coordinatore deve inoltre percepire i bisogni formativi dei docenti e le loro proposte ed esigenze didattiche, e farsene portavoce – per il tramite del Coordinatore Didattico di Semestre – presso la C.T.P. </p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-81ef-9714-e2c19fab7c56" class="">Il Coordinatore Didattico di Corso Integrato ha come referente principale il Coordinatore Didattico di Semestre, che rappresenta per lui la figura ponte con la Commissione Tecnica di Programmazione didattico-pedagogica (CTP). Egli è il riferimento per tutti i docenti del Corso Integrato sia per l’organizzazione che per la programmazione. È inoltre unico riferimento per gli studenti per eventuali revisioni o modifiche del Corso Integrato o per la segnalazione di eventuali carenze didattiche.</p></div><div style="display:contents" dir="auto"><p id="2b806772-f7fb-815f-a0ce-d926169e7721" class="">Le sue funzioni sono raccolte nella <em>check-list</em> successiva ma possono essere riassunte in questi punti principali:<div class="indented"><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8109-89fb-cbcb4bbb2a01" class="bulleted-list"><li style="list-style-type:disc">Organizzare un elenco aggiornato di tutti i docenti con relativi indirizzi (e-mail e telefono fisso e mobile) per ogni comunicazione;</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-813c-b637-e5fc8506d61f" class="bulleted-list"><li style="list-style-type:disc">Garantire la disponibilità per docenti e discenti a mezzo telefono o e-mail (con risposta entro 24 ore);</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8152-b1f7-e91886747d45" class="bulleted-list"><li style="list-style-type:disc">Impostare una lista di distribuzione di posta elettronica di tutti i docenti, comprensiva dell’indirizzo del Coordinatore di Semestre (GRUPPO DOCENTI);</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-816f-bac5-cd5758eb26bd" class="bulleted-list"><li style="list-style-type:disc">Convocare i Docenti del Corso Integrato per pianificare e/o modificare il Corso, almeno 2 volte l’anno (ad inizio e fine semestre);</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-812d-b626-d0b9b4bd8eb0" class="bulleted-list"><li style="list-style-type:disc">Definire l’orario didattico relativo ad ogni anno accademico, nel rispetto dei crediti formativi (comprensivi delle prove in itinere) assegnati alle rispettive attività e discipline;</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8153-8f0a-dfdbb5b88fc0" class="bulleted-list"><li style="list-style-type:disc">Curare ed aggiornare l’informazione relativa alle attività del Corso Integrato tramite una bacheca fisica ed una virtuale;</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8150-b73f-c9e0cc2037f4" class="bulleted-list"><li style="list-style-type:disc">Proporre un’adeguata offerta di Attività Didattiche Elettive (all’inizio del semestre) e coordinare quelle che saranno state approvate dal Coordinatore Didattico di Semestre;</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81ee-89bf-d2551a27dcdf" class="bulleted-list"><li style="list-style-type:disc">Definire le modalità relative alle prove di esame, o in itinere, d’intesa con il Presidente della Commissione d’esame e con la C.T.P.</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-81ae-953b-e4621caf803d" class="bulleted-list"><li style="list-style-type:disc">Definire il calendario annuale delle prove di esame, o in itinere, relative al Corso Integrato (in accordo con il Coordinatore di Semestre e d’intesa con il Presidente della commissione d’esame);</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8132-be8b-d0d420edb56e" class="bulleted-list"><li style="list-style-type:disc"> Proporre al Coordinatore di Semestre eventuali modifiche dell’organizzazione del Corso o del corpo docente;</li></ul></div><div style="display:contents" dir="auto"><ul id="2b806772-f7fb-8118-98e2-d51a5a743d5d" class="bulleted-list"><li style="list-style-type:disc">Proporre al Coordinatore di Semestre eventuali modalità didattiche innovative.</li></ul></div></div></p></div></details></li></ul></div></details></li></ul></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
